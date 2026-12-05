@@ -1,0 +1,30 @@
+# Letöltött PDF dokumentumok (nagy méretű bináris fájlok)
+letoltott_pdfek/
+*.pdf
+*.pdf.part
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Környezeti változók és esetleges hitelesítő adatok
+.env
+.env.*
+*credentials*.json
+*token*.json
+*secret*.json
+*.pem
+*.key
+
+# Node / Frontend build (későbbi dashboard fejlesztéshez)
+node_modules/
+
+# Operációs rendszer és szerkesztő fájlok
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
