@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Kormányülés-elemző (2010–2012) – Vanilla JS Interaktivitás
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  function stripAccents(str) {
+    return (str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Olvasási folyamatjelző és aktív fejezet követése
+     ------------------------------------------------------------------------ */
+  const progressBar = document.getElementById('reading-progress-bar');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  function updateScrollState() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    if (progressBar) {
+      progressBar.style.width = pct.toFixed(1) + '%';
+    }
+
+    let currentId = '';
+    const offset = scrollTop + 140;
+    for (const sec of sections) {
+      if (sec.offsetTop <= offset) {
+        currentId = '#' + sec.id;
+      }
+    }
+    for (const link of navLinks) {
+      link.classList.toggle('active', link.getAttribute('href') === currentId);
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
+
+  /* ------------------------------------------------------------------------
+     2. Kormánytag nézetváltó (Mindkettő / Csak egyéni / Összes)
+     ------------------------------------------------------------------------ */
+  const soloCard = document.getElementById('fig-card-member-solo');
+  const allCard = document.getElementById('fig-card-member-all');
+  const segButtons = Array.from(document.querySelectorAll('[data-member-view]'));
+
+  segButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-member-view');
+      segButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      if (soloCard && allCard) {
+        soloCard.classList.toggle('hidden-panel', mode === 'all');
+        allCard.classList.toggle('hidden-panel', mode === 'solo');
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     3. Teljes képernyős Lightbox nagyító minden diagramhoz
+     ------------------------------------------------------------------------ */
+  const lightbox = document.getElementById('figure-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-caption-title');
+  const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+  const lightboxBody = document.getElementById('lightbox-body-area');
+
+  function openLightbox(src, title) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    if (lightboxTitle) lightboxTitle.textContent = title || 'Diagram';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-title'));
+    });
+  });
+
+  if (lightboxCloseBtn) {
+    lightboxCloseBtn.addEventListener('click', closeLightbox);
+  }
+  if (lightboxBody) {
+    lightboxBody.addEventListener('click', (e) => {
+      if (e.target === lightboxBody) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+      closeLightbox();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     4. Interaktív Jegyzőkönyv-kereső (126 kormányülés)
+     ------------------------------------------------------------------------ */
+  const searchInput = document.getElementById('explorer-search-input');
+  const yearSelect = document.getElementById('explorer-year-select');
+  const ministrySelect = document.getElementById('explorer-ministry-select');
+  const resetBtn = document.getElementById('explorer-reset-btn');
+  const summaryEl = document.getElementById('explorer-results-summary');
+  const listEl = document.getElementById('explorer-meetings-list');
+  const loadMoreWrap = document.getElementById('explorer-load-more-wrap');
+  const loadMoreBtn = document.getElementById('explorer-load-more-btn');
+  const quickTagBtns = Array.from(document.querySelectorAll('[data-quick-query]'));
+
+  let allMeetings = [];
+  let filteredMeetings = [];
+  let visibleCount = 12;
+
+  function matchesQueryTerms(normText, orTerms) {
+    if (!orTerms.length) return true;
+    return orTerms.some((term) => normText.includes(term));
+  }
+
+  function applyFilters() {
+    const rawQ = (searchInput ? searchInput.value : '').trim();
+    const orTerms = rawQ
+      ? rawQ
+          .split('/')
+          .map((s) => stripAccents(s.trim()))
+          .filter(Boolean)
+      : [];
+    const yrVal = yearSelect ? yearSelect.value : 'all';
+    const minVal = ministrySelect ? ministrySelect.value : 'all';
+
+    let totalMatchedItems = 0;
+    filteredMeetings = [];
+
+    for (const m of allMeetings) {
+      if (yrVal !== 'all' && String(m.year) !== yrVal) continue;
+
+      const matchedItems = m.items.filter((it) => {
+        if (minVal !== 'all' && !(it.ministries || []).includes(minVal)) {
+          return false;
+        }
+        if (!orTerms.length) return true;
+        const hay = stripAccents(
+          it.title + ' ' + (it.domain || '') + ' ' + (it.decision || '') + ' ' + (it.ministries || []).join(' ')
+        );
+        return matchesQueryTerms(hay, orTerms);
+      });
+
+      const meetingHeaderMatch =
+        orTerms.length > 0 &&
+        matchesQueryTerms(stripAccents(m.date_label + ' ' + m.title), orTerms) &&
+        (minVal === 'all' || (m.ministries || []).includes(minVal));
+
+      if (orTerms.length === 0 && minVal === 'all') {
+        totalMatchedItems += m.items.length;
+        filteredMeetings.push({ meeting: m, itemsToShow: m.items, isFilteredSub: false });
+      } else if (matchedItems.length > 0 || meetingHeaderMatch) {
+        const chosen = matchedItems.length > 0 ? matchedItems : m.items;
+        totalMatchedItems += chosen.length;
+        filteredMeetings.push({
+          meeting: m,
+          itemsToShow: chosen,
+          isFilteredSub: orTerms.length > 0 || minVal !== 'all',
+        });
+      }
+    }
+
+    if (summaryEl) {
+      summaryEl.innerHTML =
+        'Találat: <strong>' +
+        filteredMeetings.length +
+        ' kormányülés</strong> (' +
+        totalMatchedItems +
+        ' napirendi blokk)';
+    }
+
+    visibleCount = 12;
+    renderList();
+  }
+
+  function renderList() {
+    if (!listEl) return;
+    if (!filteredMeetings.length) {
+      listEl.innerHTML =
+        '<div class="callout" style="margin:0.5rem 0;"><p>Nincs a szűrési feltételeknek megfelelő kormányülés. Próbálj meg rövidebb kulcsszót megadni vagy töröld a szűrőket.</p></div>';
+      if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+      return;
+    }
+
+    const slice = filteredMeetings.slice(0, visibleCount);
+    const htmlParts = slice.map((entry, idx) => {
+      const m = entry.meeting;
+      const openByDefault = idx === 0 && entry.isFilteredSub ? ' open' : '';
+      const durText = m.duration_hours ? m.duration_hours.toFixed(1).replace('.', ',') + ' óra' : null;
+
+      const itemsHtml = entry.itemsToShow
+        .map((it) => {
+          const minBadges = (it.ministries || [])
+            .map((ms) => '<span class="mini-tag ministry-tag">' + escapeHtml(ms) + '</span>')
+            .join('');
+          return (
+            '<li class="agenda-li">' +
+            '<div class="agenda-li-title">' +
+            escapeHtml(it.title) +
+            '</div>' +
+            '<div class="agenda-li-tags">' +
+            minBadges +
+            '<span class="mini-tag">' +
+            escapeHtml(it.domain) +
+            '</span>' +
+            '<span class="mini-tag">' +
+            escapeHtml(it.decision) +
+            '</span>' +
+            '</div>' +
+            '</li>'
+          );
+        })
+        .join('');
+
+      const pdfLinkHtml = m.pdf_url
+        ? '<a class="btn-chip" href="' +
+          escapeHtml(m.pdf_url) +
+          '" target="_blank" rel="noopener">Eredeti PDF (kormany.hu) ↗</a>'
+        : '';
+
+      return (
+        '<div class="meeting-card' +
+        openByDefault +
+        '">' +
+        '<button type="button" class="meeting-summary">' +
+        '<div class="meeting-left">' +
+        '<span class="meeting-date-badge">' +
+        escapeHtml(m.date_label) +
+        '</span>' +
+        '<span class="meeting-title-text">' +
+        escapeHtml(m.title) +
+        '</span>' +
+        '</div>' +
+        '<div class="meeting-meta">' +
+        '<span class="meta-pill">' +
+        (entry.isFilteredSub
+          ? entry.itemsToShow.length + ' találat / ' + m.topics_count + ' téma'
+          : m.topics_count + ' téma') +
+        '</span>' +
+        '<span class="meta-pill">' +
+        m.pages +
+        ' oldal</span>' +
+        (durText ? '<span class="meta-pill">' + durText + '</span>' : '') +
+        '</div>' +
+        '</button>' +
+        '<div class="meeting-details">' +
+        '<div class="meeting-details-top">' +
+        '<span>Érintett tárcák az ülésen: <strong>' +
+        escapeHtml((m.ministries || []).join(', ') || '–') +
+        '</strong>' +
+        (m.attendees ? ' · Címlapon jelen: ' + m.attendees + ' fő' : '') +
+        '</span>' +
+        pdfLinkHtml +
+        '</div>' +
+        '<ul class="agenda-items-ul">' +
+        itemsHtml +
+        '</ul>' +
+        '</div>' +
+        '</div>'
+      );
+    });
+
+    listEl.innerHTML = htmlParts.join('');
+
+    listEl.querySelectorAll('.meeting-summary').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.meeting-card');
+        if (card) card.classList.toggle('open');
+      });
+    });
+
+    if (loadMoreWrap && loadMoreBtn) {
+      if (filteredMeetings.length > visibleCount) {
+        loadMoreWrap.style.display = 'block';
+        loadMoreBtn.textContent =
+          'További ülések megjelenítése (' + (filteredMeetings.length - visibleCount) + ' maradt)';
+      } else {
+        loadMoreWrap.style.display = 'none';
+      }
+    }
+  }
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      visibleCount += 18;
+      renderList();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      quickTagBtns.forEach((b) => b.classList.remove('active'));
+      applyFilters();
+    });
+  }
+  if (yearSelect) yearSelect.addEventListener('change', applyFilters);
+  if (ministrySelect) ministrySelect.addEventListener('change', applyFilters);
+
+  quickTagBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.getAttribute('data-quick-query') || '';
+      const isAlready = btn.classList.contains('active');
+      quickTagBtns.forEach((b) => b.classList.remove('active'));
+      if (searchInput) {
+        searchInput.value = isAlready ? '' : q;
+      }
+      if (!isAlready) btn.classList.add('active');
+      applyFilters();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (yearSelect) yearSelect.value = 'all';
+      if (ministrySelect) ministrySelect.value = 'all';
+      quickTagBtns.forEach((b) => b.classList.remove('active'));
+      applyFilters();
+    });
+  }
+
+  fetch('data/meetings_explorer.json')
+    .then((res) => res.json())
+    .then((data) => {
+      allMeetings = Array.isArray(data) ? data : [];
+      applyFilters();
+    })
+    .catch(() => {
+      if (summaryEl) {
+        summaryEl.textContent = 'Nem sikerült betölteni a kereső adatfájlját.';
+      }
+    });
+})();

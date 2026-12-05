@@ -23,8 +23,14 @@ env/
 # Node / Frontend build (későbbi dashboard fejlesztéshez)
 node_modules/
 
+# R ideiglenes fájlok
+.Rhistory
+.RData
+Rplots.pdf
+
 # Operációs rendszer és szerkesztő fájlok
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
+.ocr_checkpoints/

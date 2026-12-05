@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A zárt ajtók mögött (2010–2012) – Magyar kormányülések jegyzőkönyveinek elemzése</title>
+  <meta
+    name="description"
+    content="A nyilvánosságra hozott 2010–2012. évi magyar kormányülési összefoglalók (126 ülés, 1 041 oldal, 2 885 téma) teljes szöveges OCR- és adatvizualizációs elemzése."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Crect x='6' y='18' width='4' height='8' fill='%23440154'/%3E%3Crect x='14' y='12' width='4' height='14' fill='%2321918c'/%3E%3Crect x='22' y='6' width='4' height='20' fill='%23fde725'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- Sticky Navigation + Reading Progress -->
+  <nav class="site-nav" id="top-nav" aria-label="Fő navigáció">
+    <div class="reading-progress-track">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" id="nav-brand-link">Kormányülés-elemző · 2010–2012</a>
+      <div class="nav-links" id="nav-links-container">
+        <a href="#bevezeto" class="nav-link">Háttér</a>
+        <a href="#idovonal" class="nav-link">I. Ritmus</a>
+        <a href="#szereplok" class="nav-link">II. Kormánytagok</a>
+        <a href="#dontesek" class="nav-link">III. Témák és döntések</a>
+        <a href="#korszak" class="nav-link">IV. Korszakhatárok</a>
+        <a href="#kereso" class="nav-link">V. Kereső</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Editorial Hero Header -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <p class="hero-kicker">Adatújságírás és szövegbányászat · Második Orbán-kormány (2010–2012)</p>
+      <h1>A zárt ajtók mögött: 126 magyar kormányülés nyilvánosságra hozott összefoglalóinak elemzése</h1>
+      <p class="hero-lead">
+        Hosszú éveken át nem voltak kutathatók a magyar kormányülések belső emlékeztetői. A nemrég közzétett,
+        eredetileg átlós <em>„NEM NYILVÁNOS”</em>&nbsp;pecséttel ellátott szkennelt dokumentumokból magyar nyelvű
+        optikai karakterfelismeréssel (OCR) és R&nbsp;(<code>ggplot2</code>) adatvizualizációval tártuk fel,
+        mikor, milyen hosszan, kiknek az előterjesztésében és miről döntött a Kormány 2010 májusa és 2012 decembere között.
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-value">126</div>
+          <div class="kpi-label">közzétett kormányülés<br />(2010. máj. 31. – 2012. dec. 19.)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">1 041</div>
+          <div class="kpi-label">feldolgozott érdemi jegyzőkönyvi oldal<br />(2,01 millió karakter OCR-szöveg)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">2 885</div>
+          <div class="kpi-label">tárgyalt napirendi téma és alpont<br />(évről évre növekvő terheléssel)</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">2 614</div>
+          <div class="kpi-label">miniszteri előterjesztés<br />(2 323 egyéni + 291 tárcaközi közös)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Háttér & Módszertan -->
+    <section class="chapter" id="bevezeto">
+      <div class="prose-block">
+        <span class="chapter-number">Módszertan és források</span>
+        <h2>Hogyan váltak olvasható adattá a szkennelt dokumentumok?</h2>
+        <p>
+          A <code>kormany.hu</code> felületén évszám szerinti bontásban megjelent dokumentumok nem kereshető szöveges
+          PDF-ek, hanem papíralapú példányokról készült szkennelt képfájlok, amelyeken minden oldalt átlósan átszel
+          a nagy méretű <strong>„NEM NYILVÁNOS”</strong> felirat, a címlapon pedig kézzel írt iktatószámok szerepelnek.
+          Az érdemi elemzéshez így először egy többlépcsős feldolgozó pipeline-t kellett felépítenünk.
+        </p>
+        <p>
+          A képfeldolgozás során szürkeárnyalatos kontrasztnyújtással elhalványítottuk a világosabb tónusú pecséteket
+          a fekete nyomtatott betűk élsimításának megtartása mellett, kiszűrtük a kétoldalas szkennelésből maradt
+          69 üres hátoldalt, majd <strong>Tesseract 5 magyar nyelvi modellel</strong> teljes szöveges OCR-t futtattunk
+          mind az <strong>1 041 érdemi oldalon</strong>. Az így kinyert szövegből strukturáltan azonosítottuk az ülések
+          dátumát, az óra-perces időtartam-lábjegyzeteket, a jelenléti íveket, a napirendi pontokat, az
+          <em>Előterjesztő</em> minisztereket és a Kormány döntési formuláit.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Tipp az ábrák böngészéséhez</div>
+        <p>
+          Minden diagram R-ben (<code>ggplot2</code>, <code>viridis</code> színskála és <code>patchwork</code>) készült.
+          Bármelyik ábrára rákattintva teljes képernyős, nagyítható nézet nyílik meg, a fejléc gombjaival pedig
+          letölthető a vektorgrafikus <strong>SVG</strong>, a nagy felbontású <strong>PNG</strong>, valamint a mögöttes
+          <strong>CSV</strong> adattábla is.
+        </p>
+      </div>
+    </section>
+
+    <!-- I. FEJEZET: Ülésezési ritmus és intenzitás -->
+    <section class="chapter" id="idovonal">
+      <div class="prose-block">
+        <span class="chapter-number">I. fejezet · Ülésezési ritmus</span>
+        <h2>Három év egymás alatt: gyorsuló törvénygyár és őszi csúcsidőszakok</h2>
+        <p>
+          A második Orbán-kormány 2010. május 29-én lépett hivatalba, az első nyilvánosságra hozott összefoglaló
+          pedig két nappal később, <strong>2010. május 31-én</strong> született. Ha a három évet közös,
+          januártól decemberig tartó naptári tengelyre vetítjük, azonnal kirajzolódik két alapvető mintázat:
+          egyrészt a kormányzati munka <strong>évről évre növekvő napirendi sűrűsége</strong>, másrészt az
+          országgyűlési ülésszakokhoz igazodó <strong>erős szezonalitás</strong>.
+        </p>
+        <p>
+          A jobb oldali <em>hegedűdiagramok (violin plot)</em> és a belsejükben látható <em>boxplotok</em> jól mutatják
+          az eloszlás felfelé tolódását: míg 2010-ben egy átlagos kormányülés medián témaszáma még <strong>11 téma</strong>
+          volt (összesen 31 ülésen 482 téma), addig 2011-ben a medián pontosan a duplájára, <strong>22 témára</strong>
+          ugrott (48 ülésen 1 131 téma), 2012-ben pedig már elérte a <strong>27 témát ülésenként</strong>
+          (47 ülésen 1 272 téma).
+        </p>
+      </div>
+
+      <!-- 1. ÁBRA -->
+      <figure class="figure-card" id="fig-card-1">
+        <div class="figure-header">
+          <span class="figure-badge">1. ÁBRA · ÉVES IDŐVONALAK ÉS VIOLIN PLOT</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/kormanyulesek_idovonal_2010_2012.png" data-zoom-title="1. ábra – Kormányülések idővonala és témaszáma (2010–2012)">Nagyítás</button>
+            <a class="btn-chip" href="assets/kormanyulesek_idovonal_2010_2012.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/kormanyulesek_idovonal_2010_2012.png" download>PNG</a>
+            <a class="btn-chip" href="assets/kormanyulesek_2010_2012_temak.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/kormanyulesek_idovonal_2010_2012.png" data-zoom-title="1. ábra – Kormányülések idővonala és témaszáma (2010–2012)">
+          <img src="assets/kormanyulesek_idovonal_2010_2012.png" alt="Magyarországi kormányülések idővonala és az ülésenként tárgyalt témák száma 2010 és 2012 között violin plottal" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          A bal oldali idővonalakon minden pálcika egy-egy kormányülést jelöl (rombusz alakkal kiemelve a kétnapos üléseket),
+          míg a jobb oldali szinkronizált Y-tengelyű hegedűdiagramok az ülésenkénti témaszám sűrűségét és mediánját mutatják.
+          2010. október 6-án (a vörösiszap-katasztrófa másnapján) egyetlen napon délelőtti és délutáni ülést is tartottak.
+        </figcaption>
+      </figure>
+
+      <div class="prose-block">
+        <p>
+          Ha ugyanezt az aktivitást <strong>Hónap × Év hőtérképpé</strong> sűrítjük, még élesebben látszik a
+          kormányzati ciklus belső naptára. Minden évben két nagy törvényalkotási csúcshullám emelkedik ki:
+          a nyári parlamenti szünet előtti <strong>június–júliusi zárás</strong> (2012. július 4–5-én egyetlen kétnapos
+          ülésen 60 témát tárgyaltak!), valamint a költségvetési és év végi jogszabálydömpinget hozó
+          <strong>november–december</strong>.
+        </p>
+      </div>
+
+      <!-- 2. ÁBRA (3B) -->
+      <figure class="figure-card" id="fig-card-2">
+        <div class="figure-header">
+          <span class="figure-badge">2. ÁBRA · HÓNAP × ÉV INTENZITÁSI HŐTÉRKÉP</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_3b_honap_ev_hoterkep.png" data-zoom-title="2. ábra – A kormányzati munka intenzitási hőtérképe (Hónap × Év)">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_3b_honap_ev_hoterkep.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_3b_honap_ev_hoterkep.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_3b_honap_ev_hoterkep.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_3b_honap_ev_hoterkep.png" data-zoom-title="2. ábra – A kormányzati munka intenzitási hőtérképe (Hónap × Év)">
+          <img src="assets/fig_3b_honap_ev_hoterkep.png" alt="Hónap és év szerinti intenzitási hőtérkép a kormányülések témaszámáról és oldalszámáról" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Felső panel: az adott hónapban tárgyalt összes téma és a megtartott ülések száma (rekord: 2011. november, 208 téma 5 ülésen).
+          Alsó panel: egy ülésre jutó átlagos témaszám és a havi jegyzőkönyvek összesített oldalszáma (rekord: 2012. december, 52,7 téma/ülés!).
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- II. FEJEZET: Kormánytagok és minisztériumok erőtere -->
+    <section class="chapter" id="szereplok">
+      <div class="prose-block">
+        <span class="chapter-number">II. fejezet · Személyek, tisztségek és tárcák</span>
+        <h2>Kik vitték a legtöbb ügyet a Kormány elé – és kik dolgoztak együtt?</h2>
+        <p>
+          A kormányülési jegyzőkönyvek minden formális napirendi pont címének alatt feltüntetik az
+          <em>Előterjesztő</em> tisztségét – gyakran egyetlen minisztert, máskor azonban két, három vagy akár négy
+          tárcavezetőt közösen. Mivel 2010 és 2012 között több fontos <strong>személyi változás és intézményi
+          átalakítás</strong> is történt a kabinetben, az előterjesztéseket az ülés pontos dátuma alapján
+          <strong>személyre és tisztségre bontva</strong> oldottuk fel.
+        </p>
+        <p>
+          Az alábbi két hőtérkép egymással szinkronizált sorrendben mutatja mind a 126 ülést: az első ábrán
+          <strong>kizárólag az egyéni előterjesztések</strong> szerepelnek, a másodikon pedig <strong>az összes
+          (egyéni + társ-előterjesztett)</strong> téma. A halvány szürkéskék sávok látványosan kirajzolják a
+          minisztercserék napra pontos határvonalait.
+        </p>
+      </div>
+
+      <!-- Segmented Switcher for Solo vs All -->
+      <div class="view-switcher-bar" id="member-switcher">
+        <span class="switcher-label">Nézet kiválasztása a kormánytag-diagramokhoz:</span>
+        <div class="segmented-group" role="tablist" aria-label="Kormánytag diagram nézetváltó">
+          <button type="button" class="seg-btn active" id="btn-view-both" data-member-view="both">Mindkettő egymás alatt</button>
+          <button type="button" class="seg-btn" id="btn-view-solo" data-member-view="solo">Csak egyéni (3. ábra)</button>
+          <button type="button" class="seg-btn" id="btn-view-all" data-member-view="all">Összes: egyéni + közös (4. ábra)</button>
+        </div>
+      </div>
+
+      <!-- 3. ÁBRA: EGYÉNI -->
+      <figure class="figure-card" id="fig-card-member-solo">
+        <div class="figure-header">
+          <span class="figure-badge">3. ÁBRA · KORMÁNYTAGOK EGYÉNI ELŐTERJESZTÉSEI</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/kormanytagok_egyeni_2010_2012.png" data-zoom-title="3. ábra – Kormánytagok egyéni előterjesztései kormányülésenként (2010–2012)">Nagyítás</button>
+            <a class="btn-chip" href="assets/kormanytagok_egyeni_2010_2012.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/kormanytagok_egyeni_2010_2012.png" download>PNG</a>
+            <a class="btn-chip" href="assets/kormanytagok_ulesenkent.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/kormanytagok_egyeni_2010_2012.png" data-zoom-title="3. ábra – Kormánytagok egyéni előterjesztései kormányülésenként (2010–2012)">
+          <img src="assets/kormanytagok_egyeni_2010_2012.png" alt="Kormánytagok egyéni előterjesztései ülésenként 2010 és 2012 között" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Csak az egyetlen előterjesztő által jegyzett napirendi témák (n = 2 323). Figyelemre méltó, hogy Németh Lászlóné
+          mindössze 49 ülés alatt (205 egyéni téma) megelőzte elődjét, a 77 ülésen át hivatalban lévő Fellegi Tamást (200 egyéni téma).
+        </figcaption>
+      </figure>
+
+      <!-- 4. ÁBRA: ÖSSZES -->
+      <figure class="figure-card" id="fig-card-member-all">
+        <div class="figure-header">
+          <span class="figure-badge">4. ÁBRA · KORMÁNYTAGOK ÖSSZES (EGYÉNI + KÖZÖS) ELŐTERJESZTÉSE</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/kormanytagok_osszes_2010_2012.png" data-zoom-title="4. ábra – Kormánytagok összes (egyéni + közös) előterjesztése (2010–2012)">Nagyítás</button>
+            <a class="btn-chip" href="assets/kormanytagok_osszes_2010_2012.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/kormanytagok_osszes_2010_2012.png" download>PNG</a>
+            <a class="btn-chip" href="assets/kormanytagok_osszesito.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/kormanytagok_osszes_2010_2012.png" data-zoom-title="4. ábra – Kormánytagok összes (egyéni + közös) előterjesztése (2010–2012)">
+          <img src="assets/kormanytagok_osszes_2010_2012.png" alt="Kormánytagok összes egyéni és társ-előterjesztése ülésenként 2010 és 2012 között" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          A több kormánytag által közösen jegyzett 291 előterjesztést mindegyik érintett félnél beszámítva. A jobb oldali sávdiagram
+          sárga szegmense mutatja a társ-előterjesztések többletét: Navracsics Tibor (+173) és Matolcsy György (+142) szinte minden
+          második héten közös előterjesztésekben is szerepelt.
+        </figcaption>
+      </figure>
+
+      <div class="prose-block">
+        <h3>Két kormányzati szuperközpont és a 2012-es tempóváltás</h3>
+        <p>
+          Az adatokból élesen kirajzolódik a kabinet két legfőbb döntés-előkészítő motorja:
+          <strong>Navracsics Tibor</strong> (KIM – 694 összes előterjesztés, 5,51 téma/ülés) mint az államigazgatási és
+          igazságügyi kodifikáció központja, valamint <strong>Matolcsy György</strong> (NGM – 634 előterjesztés,
+          5,03 téma/ülés) mint a költségvetési, adó- és gazdaságpolitika irányítója. Kettejük nevéhez kötődik az összes
+          kormányülési anyag közel fele.
+        </p>
+        <p>
+          Legalább ilyen beszédes a minisztercserék utáni dinamika: 2012 májusában <strong>Réthelyi Miklóst</strong>
+          (NEFMI, átlagosan 2,39 téma/ülés) <strong>Balog Zoltán</strong> váltotta az átnevezett Emberi Erőforrások
+          Minisztériuma (EMMI) élén, akinél az ülésenkénti előterjesztési átlag azonnal <strong>5,30 témára</strong>
+          ugrott (a köznevelési, felsőoktatási és egészségügyi struktúraátalakítások csúcsán). Ugyanígy nyomon követhető
+          2012. június 2-án <strong>Varga Mihály</strong> átlépése a nemzetközi pénzügyi szervezetekkel folytatott
+          tárgyalásokért felelős tárca nélküli miniszteri posztra (Fellegi Tamás helyére), miközben a Miniszterelnökséget
+          vezető államtitkári széket <strong>Lázár János</strong> vette át.
+        </p>
+      </div>
+
+      <!-- Summary Table of Top Cabinet Members -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kormánytag</th>
+              <th>Tisztség</th>
+              <th class="num-col">Aktív ülések</th>
+              <th class="num-col">Egyéni (db)</th>
+              <th class="num-col">Közös (+db)</th>
+              <th class="num-col">Összes (db)</th>
+              <th class="num-col">Átlag / ülés</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Navracsics Tibor</strong></td><td>közigazgatási és igazságügyi miniszter</td><td class="num-col">126</td><td class="num-col">521</td><td class="num-col">+173</td><td class="num-col"><strong>694</strong></td><td class="num-col">5,51</td></tr>
+            <tr><td><strong>Matolcsy György</strong></td><td>nemzetgazdasági miniszter</td><td class="num-col">126</td><td class="num-col">492</td><td class="num-col">+142</td><td class="num-col"><strong>634</strong></td><td class="num-col">5,03</td></tr>
+            <tr><td><strong>Fellegi Tamás</strong></td><td>nemzeti fejlesztési miniszter (2011. dec-ig)</td><td class="num-col">77</td><td class="num-col">200</td><td class="num-col">+69</td><td class="num-col"><strong>269</strong></td><td class="num-col">3,49</td></tr>
+            <tr><td><strong>Pintér Sándor</strong></td><td>belügyminiszter</td><td class="num-col">126</td><td class="num-col">190</td><td class="num-col">+58</td><td class="num-col"><strong>248</strong></td><td class="num-col">1,97</td></tr>
+            <tr><td><strong>Réthelyi Miklós</strong></td><td>nemzeti erőforrás miniszter (2012. máj-ig)</td><td class="num-col">99</td><td class="num-col">185</td><td class="num-col">+52</td><td class="num-col"><strong>237</strong></td><td class="num-col">2,39</td></tr>
+            <tr><td><strong>Németh Lászlóné</strong></td><td>nemzeti fejlesztési miniszter (2011. dec-től)</td><td class="num-col">49</td><td class="num-col">205</td><td class="num-col">+20</td><td class="num-col"><strong>225</strong></td><td class="num-col">4,59</td></tr>
+            <tr><td><strong>Fazekas Sándor</strong></td><td>vidékfejlesztési miniszter</td><td class="num-col">126</td><td class="num-col">161</td><td class="num-col">+39</td><td class="num-col"><strong>200</strong></td><td class="num-col">1,59</td></tr>
+            <tr><td><strong>Martonyi János</strong></td><td>külügyminiszter</td><td class="num-col">126</td><td class="num-col">136</td><td class="num-col">+56</td><td class="num-col"><strong>192</strong></td><td class="num-col">1,52</td></tr>
+            <tr><td><strong>Balog Zoltán</strong></td><td>emberi erőforrások minisztere (2012. máj-tól)</td><td class="num-col">27</td><td class="num-col">133</td><td class="num-col">+10</td><td class="num-col"><strong>143</strong></td><td class="num-col">5,30</td></tr>
+            <tr><td><strong>Hende Csaba</strong></td><td>honvédelmi miniszter</td><td class="num-col">126</td><td class="num-col">32</td><td class="num-col">+13</td><td class="num-col"><strong>45</strong></td><td class="num-col">0,36</td></tr>
+            <tr><td><strong>Semjén Zsolt</strong></td><td>miniszterelnök-helyettes, tárca nélküli miniszter</td><td class="num-col">126</td><td class="num-col">18</td><td class="num-col">+3</td><td class="num-col"><strong>21</strong></td><td class="num-col">0,17</td></tr>
+            <tr><td><strong>Orbán Viktor</strong></td><td>miniszterelnök</td><td class="num-col">126</td><td class="num-col">5</td><td class="num-col">+3</td><td class="num-col"><strong>8</strong></td><td class="num-col">0,06</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose-block">
+        <p>
+          Ha személyektől elvonatkoztatva <strong>intézményi (minisztériumi) szinten</strong> vizsgáljuk a
+          koordinációt – beleértve azokat az eseteket is, amikor egy tárca egyéni előterjesztéséhez a Kormány
+          más minisztériummal folytatandó <em>utóegyeztetést vagy átdolgozást</em> rendelt el –, kirajzolódik a
+          kormányzás belső egyeztetési mátrixa.
+        </p>
+      </div>
+
+      <!-- 5. ÁBRA (2A) -->
+      <figure class="figure-card" id="fig-card-5">
+        <div class="figure-header">
+          <span class="figure-badge">5. ÁBRA · MINISZTÉRIUMI AKTIVITÁS ÉS TÁRCAKÖZI EGYEZTETÉSI MÁTRIX</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_2a_tarcak_aktivitas_es_egyeztetes.png" data-zoom-title="5. ábra – Tárcák aktivitása és tárcaközi egyeztetési kapcsolatok">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_2a_tarcak_aktivitas_es_egyeztetes.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_2a_tarcak_aktivitas_es_egyeztetes.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_2a_tarcakozi_matrix.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_2a_tarcak_aktivitas_es_egyeztetes.png" data-zoom-title="5. ábra – Tárcák aktivitása és tárcaközi egyeztetési kapcsolatok">
+          <img src="assets/fig_2a_tarcak_aktivitas_es_egyeztetes.png" alt="Minisztériumok előterjesztői aktivitása és tárcaközi együttműködési mátrixa" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Bal oldalon a piros rombuszok jelzik azoknak az előterjesztéseknek a számát, amelyeknél vita, első olvasat, feladat-meghatározás
+          vagy tárcaközi utóegyeztetés szerepelt a jegyzőkönyvben (arányaiban a NEFMI/EMMI 37,4%-kal és az NGM 31,8%-kal vezet).
+          Jobb oldalon a tárcapárok közötti közös ügyek száma látható (KIM ↔ NGM: 129 ügy).
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- III. FEJEZET: Témák, döntéstípusok és üléshossz -->
+    <section class="chapter" id="dontesek">
+      <div class="prose-block">
+        <span class="chapter-number">III. fejezet · Tartalom, döntések és munkarend</span>
+        <h2>Miről tárgyaltak, milyen döntések születtek, és meddig tartottak az ülések?</h2>
+        <p>
+          A 2 508 strukturált napirendi blokk szakterületi osztályozása megmutatja, hogyan alakult át a kormányzás
+          tematikus fókusza két és fél év alatt. 2010 nyarán és őszén az <strong>államigazgatás és alkotmányozás</strong>
+          vitte a napirend <strong>37%-át</strong>, miközben a borsodi árvizek és az októberi vörösiszap-katasztrófa miatt
+          2010 második negyedévében a <strong>válság- és katasztrófakezelés</strong> is 11% fölé emelkedett.
+          2011 első felében a <strong>magyar EU-elnökség</strong> növelte meg a kül- és Európa-politikai pontok súlyát,
+          2012-re viszont az <strong>oktatás, egészségügy és szociális ügyek</strong> részaránya közel a háromszorosára
+          (7%-ról <strong>19%-ra</strong>, évi 207 napirendi pontra) bővült.
+        </p>
+      </div>
+
+      <!-- 6. ÁBRA (1A) -->
+      <figure class="figure-card" id="fig-card-6">
+        <div class="figure-header">
+          <span class="figure-badge">6. ÁBRA · SZAKTERÜLETEK NEGYEDÉVES ÉS ÉVES MEGOSZLÁSA</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_1a_temakorok_dinamika.png" data-zoom-title="6. ábra – Témák megoszlása szakterületenként és időbeli dinamikája">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_1a_temakorok_dinamika.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_1a_temakorok_dinamika.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_1a_temakorok.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_1a_temakorok_dinamika.png" data-zoom-title="6. ábra – Témák megoszlása szakterületenként és időbeli dinamikája">
+          <img src="assets/fig_1a_temakorok_dinamika.png" alt="Témák megoszlása szakterületenként negyedéves és éves bontásban" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Nyolc szakterület negyedéves aránymegoszlása (balra) és évenkénti darabszáma/részaránya (jobbra). Az államigazgatási
+          és a gazdasági-költségvetési ügyek együttesen mindhárom évben a napirend több mint felét adták.
+        </figcaption>
+      </figure>
+
+      <div class="prose-block">
+        <p>
+          Nem minden napirendre tűzött előterjesztésből lett azonnal kihirdethető kormányhatározat. A jegyzőkönyvek
+          aláhúzott döntési mondatai alapján az ügyek <strong>42,8%-át</strong> fogadták el változtatás nélkül,
+          <strong>4,5%-át</strong> módosító feltételekkel, <strong>2,0%-nál</strong> pedig úgy határoztak, hogy a
+          jogszabály utólagos pontosítás után <em>„a Kormány két ülése között kiadható”</em>. Közel <strong>38%</strong>
+          első olvasatú vitával vagy jelentés tudomásul vételével zárult, míg <strong>13,2%-ot</strong> (330 ügyet!)
+          levettek a napirendről, elnapoltak, visszavontak vagy elutasítottak.
+        </p>
+      </div>
+
+      <!-- 7. ÁBRA (1B) -->
+      <figure class="figure-card" id="fig-card-7">
+        <div class="figure-header">
+          <span class="figure-badge">7. ÁBRA · KORMÁNYÜLÉSI DÖNTÉSTÍPUSOK ALAKULÁSA</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_1b_dontestipusok.png" data-zoom-title="7. ábra – Kormányülési döntéstípusok megoszlása (2010–2012)">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_1b_dontestipusok.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_1b_dontestipusok.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_1b_dontestipusok.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_1b_dontestipusok.png" data-zoom-title="7. ábra – Kormányülési döntéstípusok megoszlása (2010–2012)">
+          <img src="assets/fig_1b_dontestipusok.png" alt="Kormányülési döntéstípusok megoszlása negyedévenként és évenként" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          A napirendről levett, elnapolt vagy elutasított előterjesztések aránya 2010-ről (9,1%) 2011–2012-re 14% közelébe emelkedett,
+          2011 harmadik negyedévében pedig átmenetileg a 25%-ot is elérte.
+        </figcaption>
+      </figure>
+
+      <div class="prose-block">
+        <h3>Reggel 8-tól késő estig: az ülések hossza és a jelenléti fegyelem</h3>
+        <p>
+          <strong>2010. november 3-tól</strong> kezdődően a címlapok lábjegyzete rögzíti a kormányülések pontos
+          óra-perces kezdési és befejezési időpontját is (összesen 99 ülésnél). Ebből kiderül, hogy a kabinet
+          jellemzően reggel 8:15 és 9:30 között kezdte a munkát, és egy átlagos ülés <strong>6,7 órán át</strong>
+          tartott – 2012-re azonban a medián üléshossz megközelítette a <strong>8 órát</strong>. Tucatnyi ülés nyúlt
+          este 20–23 óráig (2011. szeptember 5-én éjfél után 0 óra 35 percig!), a kétnapos kihelyezett ülések pedig
+          15–27 órányi tárgyalási időt öleltek fel.
+        </p>
+        <p>
+          A címlapok jelenléti ívein átlagosan <strong>14–17 állandó résztvevő</strong> (miniszterek, a Miniszterelnökséget,
+          a KIM-et és az NGM-et képviselő államtitkárok, valamint a kormányszóvivő) szerepel. 2010 végén és 2011-ben
+          percre pontosan feljegyezték a tárcavezetők résidős távozását és visszatérését (pl. parlamenti felszólalás vagy
+          külföldi út miatt), míg 2012 elején látványosan megugrott az egyes napirendi pontokhoz külsőként
+          <strong>meghívott szakállamtitkárok és intézményvezetők</strong> száma.
+        </p>
+      </div>
+
+      <!-- 8. ÁBRA (2B) -->
+      <figure class="figure-card" id="fig-card-8">
+        <div class="figure-header">
+          <span class="figure-badge">8. ÁBRA · NAPSZAKI IDŐTARTAM-SÁVOK, VIOLIN PLOT ÉS JELENLÉT</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_2b_jelenlet_es_idotartam.png" data-zoom-title="8. ábra – Kormányülések időtartama és jelenléti mintázatai">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_2b_jelenlet_es_idotartam.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_2b_jelenlet_es_idotartam.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_2b_jelenlet_idotartam.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_2b_jelenlet_es_idotartam.png" data-zoom-title="8. ábra – Kormányülések időtartama és jelenléti mintázatai">
+          <img src="assets/fig_2b_jelenlet_es_idotartam.png" alt="Kormányülések napszaki sávja, időtartam violin plotja és jelenléti mutatói" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Fent balra: az egyes ülések napszaki elhelyezkedése a kezdő- és záróidőpont között (piros szaggatott vonal: 18:00).
+          Fent jobbra: az üléshossz eloszlása évenként (violin plot). Lent: a címlapon szereplő jelenlévők, a meghívottak és a résidős jelenlét idősora.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- IV. FEJEZET: Korszakhatárok és kulcsügyek -->
+    <section class="chapter" id="korszak">
+      <div class="prose-block">
+        <span class="chapter-number">IV. fejezet · Politikatörténeti ív (2010–2012)</span>
+        <h2>Korszakhatárok: mi került a kormányülés elé – és mi dőlt el azon kívül?</h2>
+        <p>
+          A 2010 és 2012 közötti három esztendő a rendszerváltás utáni magyar politikatörténet egyik legsűrűbb
+          időszaka volt. Ha a korszak nagy bel-, gazdaság- és külpolitikai vitáit rávetítjük a 126 kormányülés
+          idővonalára, pontosan kirajzolódnak az egymást követő intézményi és pénzügyi hullámok:
+        </p>
+      </div>
+
+      <div class="era-grid">
+        <div class="era-card">
+          <div class="era-year">2010 · ALAPVETÉS ÉS UNORTODOX FORDULAT</div>
+          <h4>Különadók, magánnyugdíjpénztár és kormányhivatalok</h4>
+          <p>
+            Az IMF/EU-hitelmegállapodás meghosszabbításának elutasítása után ősszel megjelennek az ágazati különadók
+            (bankadó, válságadók), a magánnyugdíjpénztári rendszer átalakítása, a kettős állampolgársághoz kapcsolódó
+            egyszerűsített honosítás előkészítése és a megyei kormányhivatalok felállítása.
+          </p>
+        </div>
+        <div class="era-card">
+          <div class="era-year">2011 · ALAPTÖRVÉNY, EU-ELNÖKSÉG, VÉGTÖRLESZTÉS</div>
+          <h4>Struktúraátalakítás és devizahiteles csomagok</h4>
+          <p>
+            Az első félévet a magyar EU-elnökség (Duna- és romastratégia), a közalapítványok tömeges felülvizsgálata
+            és a Széll Kálmán Terv uralja, míg az őszi üléseken a devizahiteles végtörlesztés, az Alaptörvényhez
+            kapcsolódó sarkalatos törvények és a 2011 végi újabb IMF-puhatolózás kerül előtérbe.
+          </p>
+        </div>
+        <div class="era-card">
+          <div class="era-year">2012 · KÖZPONTOSÍTÁS ÉS UNIÓS VITÁK</div>
+          <h4>EU-eljárások, IMF-tárgyalások, KLIK és járások</h4>
+          <p>
+            2012 első felében sűrűsödnek az Európai Bizottság kötelezettségszegési eljárásai (MNB-törvény, bírák
+            nyugdíjazása, adatvédelmi hatóság) és az elővigyázatossági IMF-hitelkeret tárgyalásai, miközben belföldön
+            a felsőoktatási keretszámok, a KLIK (iskolaállamosítás) és a járási rendszer kiépítése dominál.
+          </p>
+        </div>
+      </div>
+
+      <!-- 9. ÁBRA (3A) -->
+      <figure class="figure-card" id="fig-card-9">
+        <div class="figure-header">
+          <span class="figure-badge">9. ÁBRA · 15 KIEMELT POLITIKAI, PÉNZÜGYI ÉS INTÉZMÉNYI ÜGY IDŐVONALA</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_3a_kiemelt_ugyek_idovonala.png" data-zoom-title="9. ábra – 15 kiemelt politikai, pénzügyi és intézményi ügy idővonala (2010–2012)">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_3a_kiemelt_ugyek_idovonala.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_3a_kiemelt_ugyek_idovonala.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_3a_kiemelt_ugyek.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_3a_kiemelt_ugyek_idovonala.png" data-zoom-title="9. ábra – 15 kiemelt politikai, pénzügyi és intézményi ügy idővonala (2010–2012)">
+          <img src="assets/fig_3a_kiemelt_ugyek_idovonala.png" alt="15 kiemelt politikai, pénzügyi és intézményi ügy megjelenése a kormányülések idővonalán" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          A körök mérete és színe az adott ülésen előforduló szöveges említések intenzitását jelöli (beleértve a „Napirend előtt”
+          elhangzott szóbeli miniszteri beszámolókat is, például az IMF-tárgyalások vagy a honosítás állásáról).
+        </figcaption>
+      </figure>
+
+      <div class="callout callout-historical">
+        <div class="callout-title">A „beszélő hiány” – ami nem a kormányülésen dőlt el</div>
+        <p>
+          Legalább olyan tanulságos, ami <strong>hiányzik</strong> a 126 kormányülés több mint ezer oldalából.
+          <strong>Schmitt Pál plágiumügye, lemondása és Áder János államfővé választása 0 alkalommal</strong> szerepel
+          a jegyzőkönyvekben; név szerint <strong>0 említést kap a Milla és az első Békemenet</strong> is (utcai tüntetés
+          mindössze kétszer kerül szóba érintőlegesen, például a 2012. január 4-i ülésen a Kossuth téri zárószavazásnál
+          indult eljárásokhoz kapcsolódó közkegyelmi javaslatnál). Ugyanígy feltűnően ritka a <strong>választójogi
+          törvény</strong> (4 napirendi pont) és maga a <strong>Nemzeti Együttműködés Rendszere</strong> kifejezés is
+          (1 említés) – pontos lenyomataként annak, hogy a korszak alkotmányos-politikai sarokköveinek jelentős részét
+          nem kormány-előterjesztésként, hanem a parlamenti frakción keresztül, <strong>egyéni képviselői
+          indítványokként</strong> nyújtották be az Országgyűlésnek.
+        </p>
+      </div>
+    </section>
+
+    <!-- V. FEJEZET: Interaktív Jegyzőkönyv-kereső -->
+    <section class="chapter" id="kereso">
+      <div class="prose-block">
+        <span class="chapter-number">V. fejezet · Interaktív adatböngésző</span>
+        <h2>Keresés a 126 kormányülés és a 2 508 napirendi pont között</h2>
+        <p>
+          Az alábbi böngészőben kulcsszóra (ékezetfüggetlenül is), évszámra és előterjesztő minisztériumra szűrve
+          közvetlenül átkutatható az összes feldolgozott kormányülés, megtekinthetők az adott ülés napirendi pontjai,
+          döntéstípusai, valamint egyetlen kattintással megnyitható az eredeti hivatalos <code>kormany.hu</code> PDF is.
+        </p>
+      </div>
+
+      <div class="explorer-box" id="meetings-explorer-app">
+        <div class="explorer-controls">
+          <input
+            type="search"
+            id="explorer-search-input"
+            class="search-input"
+            placeholder="Keresés témában (pl. devizahitel, Klebelsberg, Malév, IMF, vörösiszap, járás)..."
+            aria-label="Keresés a kormányülések napirendi pontjai között"
+          />
+          <select id="explorer-year-select" class="select-input" aria-label="Szűrés év szerint">
+            <option value="all">Összes év (2010–2012)</option>
+            <option value="2010">2010 (31 ülés)</option>
+            <option value="2011">2011 (48 ülés)</option>
+            <option value="2012">2012 (47 ülés)</option>
+          </select>
+          <select id="explorer-ministry-select" class="select-input" aria-label="Szűrés tárca szerint">
+            <option value="all">Minden minisztérium</option>
+            <option value="KIM">KIM (Közigazgatás és Igazságügy)</option>
+            <option value="NGM">NGM (Nemzetgazdaság)</option>
+            <option value="NFM">NFM (Nemzeti Fejlesztés)</option>
+            <option value="NEFMI/EMMI">NEFMI / EMMI (Erőforrások)</option>
+            <option value="BM">BM (Belügy)</option>
+            <option value="VM">VM (Vidékfejlesztés)</option>
+            <option value="KÜM">KÜM (Külügy)</option>
+            <option value="HM">HM (Honvédelem)</option>
+            <option value="ME / TNM">Miniszterelnökség / Tárca nélküli</option>
+          </select>
+        </div>
+
+        <div class="quick-tags" id="explorer-quick-tags">
+          <span class="quick-tags-label">Gyors szűrők:</span>
+          <button type="button" class="tag-pill" data-quick-query="felsőoktatás">Felsőoktatás</button>
+          <button type="button" class="tag-pill" data-quick-query="Klebelsberg">KLIK / Klebelsberg</button>
+          <button type="button" class="tag-pill" data-quick-query="devizahitel">Devizahitel</button>
+          <button type="button" class="tag-pill" data-quick-query="magánnyugdíj">Magánnyugdíjpénztár</button>
+          <button type="button" class="tag-pill" data-quick-query="kormányhivatal">Kormányhivatalok</button>
+          <button type="button" class="tag-pill" data-quick-query="járási">Járások</button>
+          <button type="button" class="tag-pill" data-quick-query="Alaptörvény">Alaptörvény</button>
+          <button type="button" class="tag-pill" data-quick-query="Valutaalap">IMF / Valutaalap</button>
+          <button type="button" class="tag-pill" data-quick-query="Malév">Malév / MÁV / BKV</button>
+          <button type="button" class="tag-pill" data-quick-query="árvíz">Árvíz / Veszélyhelyzet</button>
+        </div>
+
+        <div class="explorer-status">
+          <span id="explorer-results-summary">Adatok betöltése...</span>
+          <button type="button" class="btn-chip" id="explorer-reset-btn">Szűrők törlése</button>
+        </div>
+
+        <div class="meetings-list" id="explorer-meetings-list"></div>
+
+        <div class="load-more-wrap" id="explorer-load-more-wrap" style="display: none;">
+          <button type="button" class="btn-chip btn-primary-chip" id="explorer-load-more-btn">További ülések megjelenítése</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div class="lightbox" id="figure-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption-title">
+    <div class="lightbox-bar">
+      <span class="lightbox-title" id="lightbox-caption-title">Diagram</span>
+      <button type="button" class="lightbox-close" id="lightbox-close-btn">Bezárás (Esc)</button>
+    </div>
+    <div class="lightbox-body" id="lightbox-body-area">
+      <img src="" alt="Nagyított diagram" id="lightbox-img" />
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Kormányülés-elemző (2010–2012)</strong><br />
+        Forrásadatok: Magyarország Kormánya (<a href="https://kormany.hu/nyilvanossagra-hozzuk-az-orban-kormanyok-uleseinek-osszefoglaloit" target="_blank" rel="noopener">kormany.hu</a>) ·
+        Feldolgozás: Python, Tesseract OCR, SQLite FTS5 és R (<code>ggplot2</code>, <code>viridis</code>, <code>patchwork</code>).
+      </div>
+      <div>
+        GitHub repository: <a href="https://github.com/bboti86/kormanyules-elemzo" target="_blank" rel="noopener">bboti86/kormanyules-elemzo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
