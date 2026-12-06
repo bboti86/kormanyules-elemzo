@@ -2,11 +2,11 @@
 
 Ez a mappa egy **Model Context Protocol (MCP)** szervert tartalmaz, amelyen keresztül bármely MCP-kompatibilis AI-asszisztens (**Claude Desktop, Claude Code, Cursor, VS Code Copilot, Antigravity, Windsurf** stb.) közvetlenül lekérdezheti a feldolgozott 2010–2012. évi magyar kormányülési adatbázist (`data/kormanyulesek.sqlite`).
 
-## Mit tud a szerver? (14 MCP Tool + 2 Resource)
+## Mit tud a szerver? (15 MCP Tool + 2 Resource)
 
 | MCP Tool neve | Mit csinál? |
 | :--- | :--- |
-| `overview_summary` | Teljes áttekintés a korpuszról (126 ülés, 1 041 oldal, 2 885 téma, éves bérköltségek, leghosszabb/legrövidebb ülés, 29 SQL tábla). |
+| `overview_summary` | Teljes áttekintés a korpuszról (126 ülés, 1 041 oldal, 2 885 téma, éves bérköltségek, leghosszabb/legrövidebb ülés, 33 SQL tábla). |
 | `search_meetings_fulltext` | Teljes szöveges **SQLite FTS5** (+ ékezetfüggetlen tartalék) keresés az eredeti (`v1`) OCR-szövegben. |
 | `search_meetings_v2_corrected` | Teljes szöveges **SQLite FTS5** keresés a párhuzamos, nagy felbontású (`185–200 DPI`) és **AI-lektorált (`v2`)** szövegváltozatban (`data/kormanyulesek_v2.sqlite` – javított nevekkel és 90 szkenről újraolvasott vízjeles oldallal). |
 | `get_meeting_details` | Egy konkrét kormányülés (`1..126` sorszám vagy `YYYY-MM-DD` dátum) összes adata: óra-perces idősáv, jelenléti ív, helyettesítések, bérköltség, előterjesztések és opcionálisan a teljes szöveg. |
@@ -19,6 +19,7 @@ Ez a mappa egy **Model Context Protocol (MCP)** szervert tartalmaz, amelyen kere
 | `query_closed_decisions_and_instruments` | Jogforrási szerkezet (Magyar Közlöny vs. belső döntések) és a 29 zárt (`2000-es` / `3000-es`) vagy minősített/nemzetbiztonsági ügy katalógusa. |
 | `query_preagenda_briefings` | *„Napirend előtt”* elhangzó írásos előterjesztés nélküli szóbeli tájékoztatók (69/126 ülés, 166 megszólalás) felszólaló, téma vagy év szerint. |
 | `query_budget_allocations` | A jegyzőkönyvekben szereplő forintösszegek (`millió Ft`, `milliárd Ft`) tárcánként, szakterületenként és konkrét tételek szerint. |
+| `query_who_is_who_places_and_countries` | „Ki kicsoda” prozopográfiai adattár (116 személy pontos tisztséggel), magyarországi települések/megyék GPS-koordinátákkal (88 település) és külföldi országok (44 ország) lekérdezése. |
 | `run_readonly_sql` | Csak olvasható (`mode=ro`, `query_only=ON`) egyedi `SELECT` lekérdezés közvetlenül a `data/kormanyulesek.sqlite` adatbázison (`NORM_HU()` ékezetfüggetlen SQL-függvénnyel). |
 
 ## Gyors indítás és telepítés

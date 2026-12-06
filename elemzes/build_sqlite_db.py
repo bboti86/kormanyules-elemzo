@@ -204,6 +204,10 @@ def main() -> None:
         ("stat_5d_penzosszegek_egyedi.csv", "budget_items_catalog"),
         ("stat_5d_penzosszegek_tarca.csv", "budget_by_ministry"),
         ("stat_5d_penzosszegek_szakterulet.csv", "budget_by_domain"),
+        ("stat_7a_ki_kicsoda.csv", "who_is_who"),
+        ("stat_7b_magyar_telepulesek.csv", "hungary_places"),
+        ("stat_7b_megyek_osszesito.csv", "hungary_counties"),
+        ("stat_7c_kulfoldi_orszagok.csv", "foreign_countries"),
     ]
     for fname, tname in extra_tables:
         load_csv_into_table(cur, ELEMZES_DIR / fname, tname)

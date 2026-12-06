@@ -2,7 +2,7 @@
 
 A nemrég nyilvánosságra hozott magyar **kormányülési összefoglalók** (második Orbán-kormány, 2010. május – 2012. december) letöltését, teljes szöveges OCR-feldolgozását, statisztikai elemzését, vizualizációját és **AI/MCP-szerveres lekérdezhetőségét** tartalmazó projekt.
 
-Az eredmény egy **GitHub Pages**-en közzétehető, magyarázó szövegekkel összekötött adatújságírói weboldal (`docs/`), amely **17 darab R (`ggplot2` + `viridis`) diagramon** és egy interaktív ülés-keresőn keresztül mutatja be, mikor, milyen hosszan, kiknek az előterjesztésében, kiknek a helyettesítésével, milyen határidőkkel, milyen zárt (`2000/3000-es`) határozatokkal, miről és mennyi adófizetői bérköltséggel tárgyalt a Kormány – kiegészítve egy **MCP szerverrel** (`mcp_server/`), amelyen keresztül AI-eszközök közvetlenül lekérdezhetik a teljes adatbázist.
+Az eredmény egy **GitHub Pages**-en közzétehető, magyarázó szövegekkel összekötött adatújságírói weboldal (`docs/`), amely **19 darab R (`ggplot2` + `viridis`) diagramon**, három új interaktív név- és térinformatikai táblázaton és egy teljes ülés-keresőn keresztül mutatja be, mikor, milyen hosszan, kiknek az előterjesztésében, kiknek a helyettesítésével, milyen határidőkkel, milyen zárt (`2000/3000-es`) határozatokkal, mely magyar településekről, mely külföldi országokról és mennyi adófizetői bérköltséggel tárgyalt a Kormány – kiegészítve egy **MCP szerverrel** (`mcp_server/`), amelyen keresztül AI-eszközök közvetlenül lekérdezhetik a teljes adatbázist (`v1` + AI-lektorált `v2`).
 
 ## Az adatállomány számokban
 
@@ -11,10 +11,13 @@ Az eredmény egy **GitHub Pages**-en közzétehető, magyarázó szövegekkel ö
 | Közzétett kormányülések | **126** (2010: 31 · 2011: 48 · 2012: 47) |
 | Időszak | 2010. május 31. – 2012. december 19. |
 | PDF-oldalak összesen | 1 110 (ebből 1 041 érdemi, 69 üres hátoldal) |
-| OCR-rel kinyert szöveg | ~2,01 millió karakter + 200 DPI címlapi jelenléti OCR |
+| OCR-korpuszok (`v1` érintetlen + párhuzamos `v2`) | `v1` (98 DPI) + `v2` (185–200 DPI + 90 képi oldalátirat + AI-lektori javítás) |
 | Tárgyalt napirendi témák és alpontok | 2 885 |
 | Strukturált napirendi blokkok (döntéstípussal) | 2 508 |
 | Miniszteri előterjesztések | 2 614 (2 323 egyéni + 291 közös) |
+| „Ki kicsoda” prozopográfiai névtár | **116** valós személy pontos tisztséggel (7 kategóriában) |
+| Magyarországi települések a hőtérképen | **88** település GPS-koordinátával (**474** tartalmi említés 20 megyében/fővárosban) |
+| Említett külföldi országok | **44** ország (**178** ülés-szintű előfordulás, **284** említés) |
 | Határidős jegyzőkönyvi feladatok (`Határidő:`) | **581** (33,9%-uk ≤7 napos, 48 db szó szerint `azonnal`) |
 | Zárt (`2000/3000-es`) és minősített/NB ügyek | **29** (köztük 5 db `3000-es` zárt vagyoni/banki/műkincs határozat) |
 | *„Napirend előtt”* szóbeli tájékoztatók | **69/126 ülésen (54,8%)**, összesen **166** szóbeli megszólalás |
@@ -43,7 +46,9 @@ Az eredmény egy **GitHub Pages**-en közzétehető, magyarázó szövegekkel ö
 | | 15. ábra | Nyilvános jogforrások vs. belső döntések és a 29 zárt (`2000/3000-es`) / minősített ügy idővonala |
 | | 16. ábra | *„Napirend előtt”* szóbeli miniszteri tájékoztatók felszólalói, témái, éves aránya (0–100%) és idővonala |
 | | 17. ábra | Forintösszegek szövegbányászata: tárcánkénti `log10` *violin plot*, szakterületi összegek és top 10 tétel |
-| VII. Adatböngésző | – | Ékezetfüggetlen kereső mind a 126 ülés napirendi pontjai, idősávjai és bérköltsége között, linkkel az eredeti PDF-re |
+| VII. Ki kicsoda, Magyarország-hőtérkép és külföld | 18. ábra | **Ki kicsoda interaktív táblázat** (116 személy) + **Magyarország földrajzi hőtérkép (heatmap overlay)** és 88 település interaktív listája |
+| | 19. ábra | **Külföldi országok térképe és toplistája** + mind a **44 említett külföldi ország** kereshető táblázata |
+| VIII. Adatböngésző | – | Ékezetfüggetlen kereső mind a 126 ülés napirendi pontjai, idősávjai és bérköltsége között, linkkel az eredeti PDF-re |
 
 Minden ábra nagyítható, és letölthető SVG, PNG, valamint a mögöttes CSV formátumban is. A weboldal tisztán statikus (HTML + CSS + JavaScript, build lépés nélkül).
 
@@ -58,27 +63,29 @@ kormanyules-elemzo/
 │   ├── sources.json                 #   forrásoldalak (kormany.hu)
 │   └── README.md
 ├── elemzes/                         # 2–4. lépés: OCR, kinyerés, R-diagramok
-│   ├── full_ocr_pipeline.py         #   vízjel-szűrés + Tesseract (hun) OCR
+│   ├── full_ocr_pipeline.py         #   vízjel-szűrés + Tesseract (hun) OCR (v1)
 │   ├── cover_hires_ocr.py           #   200 DPI második OCR a 126 címlap jelenléti ívére
+│   ├── hires_ocr_v2_pipeline.py     #   párhuzamos v2 nagy felbontású (185–200 DPI + Gauss) OCR
+│   ├── build_ai_corrected_v2.py     #   párhuzamos v2 AI-lektorált korpusz és kormanyulesek_v2.sqlite építő
 │   ├── extract_topics.py            #   ülésenkénti témaszám
 │   ├── extract_presenters.py        #   előterjesztők (személy + tisztség, egyéni/közös)
 │   ├── extract_deep_analytics.py    #   szakterület, döntéstípus, időtartam, jelenlét, kulcsügyek
 │   ├── extract_extremes_and_costs.py #  rekordok, helyettesítések, meghívottak és bérköltségek
 │   ├── extract_four_extras.py       #   határidők, zárt 2000/3000-es határozatok, napirend előtt, milliárdok
-│   ├── hires_ocr_v2_pipeline.py     #   párhuzamos v2 nagy felbontású (185–200 DPI + Gauss) OCR
-│   ├── build_ai_corrected_v2.py     #   párhuzamos v2 AI-lektorált korpusz és kormanyulesek_v2.sqlite építő
-│   ├── build_sqlite_db.py           #   SQLite + FTS5 teljes szöveges és analitikai adatbázis (29 tábla)
+│   ├── extract_entities_geo_countries.py # Ki kicsoda (116 fő), magyar települések (88 db) és külföldi országok (44 db)
+│   ├── build_sqlite_db.py           #   SQLite + FTS5 teljes szöveges és analitikai adatbázis (33 tábla)
 │   ├── build_web_data.py            #   ábrák és kereső-adatok másolása a docs/ alá
 │   ├── plot_idovonal_ggplot.R       #   1. ábra
 │   ├── plot_kormanytagok_ggplot.R   #   3–4. ábra
 │   ├── plot_deep_analytics_ggplot.R #   2., 5–9. ábra
 │   ├── plot_extremes_and_costs_ggplot.R # 10–13. ábra
 │   ├── plot_four_extras_ggplot.R    #   14–17. ábra
+│   ├── plot_geo_and_countries_ggplot.R  # 18–19. ábra (Magyarország-hőtérkép + külföldi országok térképe)
 │   ├── plot_ocr_v2_comparison_ggplot.R  # v1 vs. v2 OCR minőség-összevető ábra
 │   ├── *.png / *.svg / *.csv        #   generált ábrák és statisztikai táblák
 │   └── README.md
 ├── mcp_server/                      # AI / Model Context Protocol (MCP) szerver
-│   ├── kormanyules_mcp_server.py    #   14 lekérdező tool + 2 resource (v1 + párhuzamos v2 keresés)
+│   ├── kormanyules_mcp_server.py    #   15 lekérdező tool + 2 resource (v1 + párhuzamos v2 keresés)
 │   ├── requirements.txt
 │   └── README.md
 ├── data/                            # Feldolgozott adattermékek (v1 érintetlen + párhuzamos v2 kiadás)
@@ -87,16 +94,18 @@ kormanyules-elemzo/
 │   ├── kormanyulesek_2010_2012_ai_javitott_v2.json.gz # v2 AI-javított: 90 képi oldalrekonstrukció + 2 640 javítás
 │   ├── ai_visual_and_lexical_patches_v2.json          # tételes AI-lektori szabálykészlet és képi oldalátiratok
 │   ├── ocr_javitasi_naplo_v2.json                     # v1 -> v2 változásnapló és statisztika
+│   ├── hungary_counties_gadm41.geojson                # Magyarország 20 vármegyéjének/fővárosának GADM 4.1 határa
+│   ├── hungary_settlements_gazetteer.json.gz          # Magyar települések GPS-koordinátái és megyéi
 │   ├── cover_hires_ocr.json                           # 200 DPI címlapi OCR-korpusz
 │   ├── structured_meetings_2010_2012.json             # strukturált ülés- és napirendi adatok (v1)
 │   ├── orban_kormany_javadalmazas_2010_2026.json      # törvényi illetmények és KSH átlagbérek (2010–2026)
-│   ├── kormanyulesek.sqlite                           # v1 SQLite FTS5 adatbázis
+│   ├── kormanyulesek.sqlite                           # v1 + összes analitikai tábla SQLite FTS5 adatbázis (33 tábla)
 │   ├── kormanyulesek_v2.sqlite                        # v2 AI-javított SQLite FTS5 adatbázis
 │   └── manifest.json                                  # forrás-PDF-ek listája és URL-jei
 ├── docs/                            # GitHub Pages weboldal
 │   ├── index.html · index.css · app.js
-│   ├── assets/                      #   17 ábra (PNG/SVG) és összes CSV adattábla
-│   └── data/                        #   meetings_explorer.json, extremes_summary.json, extras_summary.json
+│   ├── assets/                      #   19 weboldali ábra (+ v2 jelentés ábra) PNG/SVG és összes CSV adattábla
+│   └── data/                        #   meetings_explorer, extremes_summary, extras_summary, who_is_who, hungary_places, foreign_countries (.json)
 └── .github/workflows/pages.yml      # automatikus Pages-telepítés a main ágról
 ```
 
@@ -107,7 +116,7 @@ kormanyules-elemzo/
 Az `mcp_server/kormanyules_mcp_server.py` külső függőség nélkül (`stdio` módban) vagy a hivatalos `mcp` csomaggal (`stdio` / `sse` / `streamable-http`) egyaránt futtatható:
 
 ```bash
-# Gyors önellenőrzés (mind a 13 MCP eszköz tesztelése)
+# Gyors önellenőrzés (mind a 15 MCP eszköz tesztelése)
 python3 mcp_server/kormanyules_mcp_server.py --self-test
 
 # Csatlakoztatási útmutató (Claude Desktop, Cursor, VS Code, Antigravity):
@@ -121,24 +130,29 @@ python3 mcp_server/kormanyules_mcp_server.py --self-test
 python3 letolto_program/kormanyulesek_letolto.py
 python3 letolto_program/evszam_osszeallito.py
 
-# 2. Teljes oldalas magyar OCR + 200 DPI címlap-OCR (megszakítás után folytatható)
+# 2. Teljes oldalas magyar OCR (v1 + v2) és 200 DPI címlap-OCR (megszakítás után folytatható)
 python3 elemzes/full_ocr_pipeline.py
 python3 elemzes/cover_hires_ocr.py
+python3 elemzes/hires_ocr_v2_pipeline.py
+python3 -m elemzes.build_ai_corrected_v2
 
-# 3. Strukturált kinyerés és SQLite FTS5 adatbázis
+# 3. Strukturált kinyerés és SQLite FTS5 adatbázis (33 tábla)
 python3 -m elemzes.extract_topics
 python3 -m elemzes.extract_presenters
 python3 -m elemzes.extract_deep_analytics
 python3 -m elemzes.extract_extremes_and_costs
 python3 -m elemzes.extract_four_extras
+python3 -m elemzes.extract_entities_geo_countries
 python3 -m elemzes.build_sqlite_db
 
-# 4. R-diagramok (1–17. ábra)
+# 4. R-diagramok (1–19. ábra + v2 OCR-összevetés)
 Rscript elemzes/plot_idovonal_ggplot.R
 Rscript elemzes/plot_kormanytagok_ggplot.R
 Rscript elemzes/plot_deep_analytics_ggplot.R
 Rscript elemzes/plot_extremes_and_costs_ggplot.R
 Rscript elemzes/plot_four_extras_ggplot.R
+Rscript elemzes/plot_geo_and_countries_ggplot.R
+Rscript elemzes/plot_ocr_v2_comparison_ggplot.R
 
 # 5. Weboldal-adatok frissítése és helyi előnézet
 python3 -m elemzes.build_web_data
@@ -154,11 +168,11 @@ A `.github/workflows/pages.yml` minden `main` ágra történő push után telep�
 ## Ütemterv
 
 - [x] Repository és PDF-letöltő publikálása (titok- és kulcsellenőrzéssel)
-- [x] Teljes oldalas magyar OCR mind az 1 041 érdemi oldalra + 200 DPI címlapi jelenléti OCR
-- [x] Strukturált kinyerés: témák, előterjesztők, döntéstípusok, időtartam, jelenlét, helyettesítések, meghívottak, adófizetői bérköltség, határidők, zárt `2000/3000-es` határozatok, *„Napirend előtt”* szóbeli blokkok és költségvetési milliárdok
-- [x] 17 R `ggplot2` + `viridis` diagram
-- [x] GitHub Pages weboldal magyarázó szövegekkel és interaktív keresővel
-- [x] MCP szerver (`mcp_server/` – 13 lekérdező tool), amelyen keresztül AI-eszközök lekérdezhetik a feldolgozott adatokat (`data/kormanyulesek.sqlite`)
+- [x] Teljes oldalas magyar OCR (`v1`) + párhuzamos nagy felbontású és AI-lektorált szövegkiadás (`v2`, 90 képi oldalrekonstrukcióval)
+- [x] Strukturált kinyerés: témák, előterjesztők, döntéstípusok, időtartam, jelenlét, helyettesítések, meghívottak, adófizetői bérköltség, határidők, zárt `2000/3000-es` határozatok, *„Napirend előtt”* szóbeli blokkok, költségvetési milliárdok, „Ki kicsoda” névtár (116 fő), magyar települések (88 db) és külföldi országok (44 db)
+- [x] 19 R `ggplot2` + `viridis` diagram a weboldalon (+ v2 OCR-minőségi ábra)
+- [x] GitHub Pages weboldal magyarázó szövegekkel, interaktív táblázatokkal és keresővel
+- [x] MCP szerver (`mcp_server/` – 15 lekérdező tool), amelyen keresztül AI-eszközök lekérdezhetik a feldolgozott adatokat (`data/kormanyulesek.sqlite` + `data/kormanyulesek_v2.sqlite`)
 - [ ] Újabb évek feldolgozása a közzétételüket követően
 
 ## Adatforrás

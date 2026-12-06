@@ -37,7 +37,8 @@
         <a href="#korszak" class="nav-link">IV. Korszakhatárok</a>
         <a href="#rekordok" class="nav-link">V. Rekordok és bérköltség</a>
         <a href="#kulisszak" class="nav-link">VI. Kulisszák és milliárdok</a>
-        <a href="#kereso" class="nav-link">VII. Kereső</a>
+        <a href="#kikicsoda" class="nav-link">VII. Ki kicsoda és térképek</a>
+        <a href="#kereso" class="nav-link">VIII. Kereső</a>
       </div>
     </div>
   </nav>
@@ -1040,10 +1041,233 @@
       </figure>
     </section>
 
-    <!-- VII. FEJEZET: Interaktív Jegyzőkönyv-kereső -->
+    <!-- VII. FEJEZET: Ki kicsoda, Magyarország hőtérképe és külföldi országok -->
+    <section class="chapter" id="kikicsoda">
+      <div class="prose-block">
+        <span class="chapter-number">VII. fejezet · Személyi lexikon, földrajzi hőtérkép és külpolitika</span>
+        <h2>Ki kicsoda a jegyzőkönyvekben, Magyarország-hőtérkép és említett külföldi országok</h2>
+        <p>
+          A nagy felbontású (<code>185–200 DPI</code>) és teljes szövegében AI-lektorált (<code>v2</code>) korpusz lehetővé
+          teszi, hogy személy- és helynévszinten is feltérképezzük a 2010–2012-es kormányülések világát: kik azok a
+          miniszterek, államtitkárok, kormánybiztosok, közjogi méltóságok, képviselők, gazdasági szereplők és külföldi
+          politikusok, akik név szerint megjelennek az iratokban; mely magyarországi településekre irányult a kabinet
+          figyelme; és mely külföldi államok kerültek szóba a tárgyalóasztalnál.
+        </p>
+
+        <h3>1. Ki kicsoda a 2010–2012-es kormányüléseken? (116 személy tisztséggel és szerepkörrel)</h3>
+        <p>
+          Az alábbi kereshető és szerepkör szerint szűrhető prozopográfiai adattár az összes azonosított, valós kortárs
+          szereplőt (<strong>116 főt</strong>: 13 kormánytagot, 34 államtitkárt és szóvivőt, 21 kormánybiztost és miniszteri
+          biztost, 12 közjogi méltóságot és független intézményvezetőt, 25 országgyűlési/EP-képviselőt és polgármestert,
+          9 gazdasági-tudományos szereplőt, valamint 2 külföldi/uniós politikust) sorolja fel a 2010–2012 közötti
+          tisztségükkel és jellemző ügykörükkel. <em>(A történelmi intézmény- és programnévadókat – mint Széll Kálmán,
+          Magyary Zoltán, Klebelsberg Kunó, Baross Gábor vagy Liszt Ferenc – különválasztottuk és kiszűrtük, hogy a lista
+          kizárólag valódi szereplőket tartalmazzon.)</em>
+        </p>
+      </div>
+
+      <!-- Interaktív Ki kicsoda táblázat -->
+      <div class="directory-box" id="who-is-who-app">
+        <div class="directory-controls">
+          <input
+            type="search"
+            id="who-search-input"
+            class="search-input"
+            placeholder="Keresés névre, tisztségre, tárcára vagy témára (pl. kormánybiztos, jegybank, Vajna, Vékás, vörösiszap)..."
+            aria-label="Keresés a Ki kicsoda táblázatban"
+          />
+          <select id="who-category-select" class="select-input" aria-label="Szűrés szerepkör szerint">
+            <option value="all">Minden szerepkör (összes személy)</option>
+            <option value="Kormánytag">Kormánytag (miniszterelnök / miniszter)</option>
+            <option value="Államtitkár / szóvivő">Államtitkár / helyettes államtitkár / szóvivő</option>
+            <option value="Kormánybiztos / biztos">Kormánybiztos / miniszterelnöki és miniszteri biztos</option>
+            <option value="Közjogi méltóság / intézményvezető">Közjogi méltóság / intézményvezető</option>
+            <option value="Képviselő / önkormányzati vezető">Országgyűlési / EP-képviselő és polgármester</option>
+            <option value="Gazdasági / tudományos szereplő">Gazdasági, tudományos és társadalmi szereplő</option>
+            <option value="Külföldi / EU-politikus">Külföldi és európai uniós politikus</option>
+          </select>
+          <a class="btn-chip" href="assets/stat_7a_ki_kicsoda.csv" download>CSV letöltés</a>
+        </div>
+        <div class="directory-status">
+          <span id="who-results-summary">Ki kicsoda adatok betöltése...</span>
+          <button type="button" class="btn-chip" id="who-reset-btn">Szűrők törlése</button>
+        </div>
+        <div class="directory-table-scroll">
+          <table class="data-table" id="who-table">
+            <thead>
+              <tr>
+                <th>Név</th>
+                <th>Kategória</th>
+                <th>Tisztség (2010–2012)</th>
+                <th>Tárca / Intézmény</th>
+                <th class="num-col">Ülések (említés)</th>
+                <th>Évek</th>
+                <th>Jellemző ügykör a jegyzőkönyvekben</th>
+              </tr>
+            </thead>
+            <tbody id="who-table-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose-block">
+        <h3>2. Földrajzi nevek és Magyarország-hőtérkép (88 hazai település)</h3>
+        <p>
+          Miután minden jegyzőkönyv végéről eltávolítottuk a formális <em>„Budapest, 2010–2012. ...”</em> keltezési
+          sorokat, és kiszűrtük a személynevekkel vagy közszavakkal egybeeső faluneveket, <strong>88 magyarországi város
+          és község</strong> tartalmi említését azonosítottuk GPS-koordinátákkal. A megyehatárokkal ellátott
+          <strong>hőtérkép-réteg (heatmap overlay)</strong> pontosan kirajzolja a korszak kormányzati gócpontjait:
+          <strong>Budapest (191 tartalmi említés, 70 ülésen)</strong> és agglomerációja (<strong>Gödöllő</strong> – kihelyezett
+          ülés és EU-elnökségi központ, <strong>Törökbálint, Esztergom, Vác, Tököl</strong>) mellett élesen kirajzolódik
+          a 2010. októberi vörösiszap-katasztrófa tengelye (<strong>Kolontár: 13, Devecser: 7, Ajka: 3, Veszprém: 8, Pápa: 7</strong>),
+          az észak-magyarországi árvízi és ipari övezet (<strong>Felsőzsolca: 8, Sajóecseg, Miskolc, Kazincbarcika, Ózd, Tokaj: 12</strong>),
+          a kelet-magyarországi agrár- és nagyvárosi pólus (<strong>Hortobágy: 22, Debrecen: 13</strong>), a nyugat-dunántúli
+          húsipari és műemléki zóna (<strong>Fertőd: 11, Kapuvár: 10, Győr, Szentgotthárd</strong>), valamint a déli határ- és
+          nagyvárosi tengely (<strong>Pécs: 9, Kecskemét: 9, Szeged: 5, Kaposvár: 5, Kulcs, Soltvadkert</strong>).
+        </p>
+      </div>
+
+      <!-- 18. ÁBRA (7A) -->
+      <figure class="figure-card" id="fig-card-18">
+        <div class="figure-header">
+          <span class="figure-badge">18. ÁBRA · MAGYARORSZÁG FÖLDRAJZI EMLÍTÉSI HŐTÉRKÉPE (HEATMAP OVERLAY)</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.png" data-zoom-title="18. ábra – Magyarország földrajzi említési hőtérképe (heatmap overlay) és a top 20 település">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_7b_magyar_telepulesek.csv" download>Település CSV (88 db)</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.png" data-zoom-title="18. ábra – Magyarország földrajzi említési hőtérképe (heatmap overlay) és a top 20 település">
+          <img src="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.png" alt="Magyarország megyehatáros hőtérképe az említett településekkel és a 20 legtöbbször említett hazai település rangsora" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Balra Magyarország határain belül számított Gauss-intenzitású hőtérkép-réteg (<code>heatmap overlay</code>) a 19 megye
+          határaival és az összes említett településsel; jobbra a 20 leggyakrabban előforduló hazai helyszín.
+        </figcaption>
+      </figure>
+
+      <!-- Kereshető hazai településtáblázat (mind a 88 település) -->
+      <div class="directory-box" id="places-table-app">
+        <div class="directory-controls">
+          <input
+            type="search"
+            id="places-search-input"
+            class="search-input"
+            placeholder="Keresés a 88 említett magyar település vagy megye között (pl. Kolontár, Veszprém, Felsőzsolca, Paks, Kulcs)..."
+            aria-label="Keresés a magyar települések között"
+          />
+          <select id="places-county-select" class="select-input" aria-label="Szűrés megye szerint">
+            <option value="all">Minden megye és Budapest</option>
+          </select>
+          <a class="btn-chip" href="assets/stat_7b_magyar_telepulesek.csv" download>CSV letöltés</a>
+        </div>
+        <div class="directory-status">
+          <span id="places-results-summary">Településlista betöltése...</span>
+          <button type="button" class="btn-chip" id="places-reset-btn">Szűrők törlése</button>
+        </div>
+        <div class="directory-table-scroll" style="max-height: 360px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Település</th>
+                <th>Megye</th>
+                <th class="num-col">Említések</th>
+                <th class="num-col">Ülések</th>
+                <th>Jegyzőkönyvi szövegkörnyezet (példa)</th>
+              </tr>
+            </thead>
+            <tbody id="places-table-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose-block">
+        <h3>3. Külpolitikai horizont: Magyarországon kívül említett 44 külföldi ország</h3>
+        <p>
+          A kormányülések jegyzőkönyveiben Magyarországon kívül összesen <strong>44 külföldi állam</strong> szerepel.
+          Az élmezőnyt a <strong>szomszédos országok</strong> és a legfőbb nyugati szövetségesek vezetik:
+          <strong>Románia (13 ülés)</strong> a schengeni csatlakozás és az M43-as autópálya-kapcsolat,
+          <strong>Németország (12 ülés)</strong> az autóipari nagyberuházások és az uniós gazdasági kormányzás,
+          <strong>Szlovákia (11 ülés)</strong> a határkeresztező infrastruktúra, a gázösszekötő és a minősített adatcsere,
+          <strong>Horvátország (10 ülés)</strong> pedig az EU-csatlakozási szerződés 2011-es magyar elnökségi lezárása és a
+          MOL–INA ügy révén került rendszeresen napirendre. Rajtuk kívül markánsan megjelenik az
+          <strong>Amerikai Egyesült Államok (8 ülés)</strong>, <strong>Svájc</strong> és <strong>Bulgária (6–6 ülés)</strong>,
+          a keleti nyitás korai célországai (<strong>Oroszország: 6, Kína: 4, Azerbajdzsán: 2, Kazahsztán, Vietnám, Dél-Korea</strong>),
+          valamint katonai és konzuli válsághelyszínek (<strong>Afganisztán: 4 ülés, Koszovó: 2, Egyiptom: 2, Szíria: 1</strong>).
+        </p>
+      </div>
+
+      <!-- 19. ÁBRA (7B) -->
+      <figure class="figure-card" id="fig-card-19">
+        <div class="figure-header">
+          <span class="figure-badge">19. ÁBRA · MAGYARORSZÁGON KÍVÜL EMLÍTETT KÜLFÖLDI ORSZÁGOK TÉRKÉPE ÉS RANGSORA</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_7b_kulfoldi_orszagok.png" data-zoom-title="19. ábra – Magyarországon kívül említett külföldi országok térképe és toplistája">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_7b_kulfoldi_orszagok.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_7b_kulfoldi_orszagok.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_7c_kulfoldi_orszagok.csv" download>Országlista CSV (44 db)</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_7b_kulfoldi_orszagok.png" data-zoom-title="19. ábra – Magyarországon kívül említett külföldi országok térképe és toplistája">
+          <img src="assets/fig_7b_kulfoldi_orszagok.png" alt="Európai és közeli országok említési térképe és a 26 leggyakrabban említett külföldi ország rangsora" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Balra az európai és környező államok színezett gyakorisági térképe; jobbra a 26 legtöbb kormányülésen említett
+          külföldi ország térség szerinti bontásban. Alább a teljes 44 országos lista kereshető formában olvasható.
+        </figcaption>
+      </figure>
+
+      <!-- Kereshető teljes külföldi országlista (mind a 44 ország) -->
+      <div class="directory-box" id="countries-table-app">
+        <div class="directory-controls">
+          <input
+            type="search"
+            id="countries-search-input"
+            class="search-input"
+            placeholder="Keresés a 44 külföldi ország vagy téma között (pl. Horvátország, Kína, Afganisztán, Schengen, gáz, ISAF)..."
+            aria-label="Keresés a külföldi országok listájában"
+          />
+          <select id="countries-region-select" class="select-input" aria-label="Szűrés térség szerint">
+            <option value="all">Minden világpolitikai térség (44 ország)</option>
+            <option value="Szomszédos országok">Szomszédos országok (7)</option>
+            <option value="EU és Nyugat-Európa">EU és Nyugat-Európa</option>
+            <option value="Közép- és Kelet-Európa (V4 / Balkán)">Közép- és Kelet-Európa (V4 / Balkán)</option>
+            <option value="Keleti nyitás és posztszovjet térség">Keleti nyitás és posztszovjet térség</option>
+            <option value="Keleti nyitás és Közel-Kelet">Közel-Kelet és Afganisztán</option>
+            <option value="Ázsia és Távol-Kelet">Ázsia és Távol-Kelet</option>
+            <option value="Amerika és Óceánia">Amerika és Óceánia</option>
+            <option value="Afrika és Közel-Kelet">Észak-Afrika</option>
+          </select>
+          <a class="btn-chip" href="assets/stat_7c_kulfoldi_orszagok.csv" download>CSV letöltés</a>
+        </div>
+        <div class="directory-status">
+          <span id="countries-results-summary">Országlista betöltése...</span>
+          <button type="button" class="btn-chip" id="countries-reset-btn">Szűrők törlése</button>
+        </div>
+        <div class="directory-table-scroll" style="max-height: 460px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="num-col">#</th>
+                <th>Ország</th>
+                <th>Térség</th>
+                <th class="num-col">Ülések</th>
+                <th class="num-col">Említések</th>
+                <th>Évek</th>
+                <th>Főbb témák a kormányüléseken</th>
+              </tr>
+            </thead>
+            <tbody id="countries-table-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIII. FEJEZET: Interaktív Jegyzőkönyv-kereső -->
     <section class="chapter" id="kereso">
       <div class="prose-block">
-        <span class="chapter-number">VII. fejezet · Interaktív adatböngésző</span>
+        <span class="chapter-number">VIII. fejezet · Interaktív adatböngésző</span>
         <h2>Keresés a 126 kormányülés és a 2 508 napirendi pont között</h2>
         <p>
           Az alábbi böngészőben kulcsszóra (ékezetfüggetlenül is), évszámra és előterjesztő minisztériumra szűrve

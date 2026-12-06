@@ -584,6 +584,60 @@ def tool_search_meetings_v2_corrected(
     }
 
 
+def tool_query_who_is_who_places_and_countries(
+    person_or_office: str | None = None,
+    hungarian_place: str | None = None,
+    foreign_country_or_region: str | None = None,
+) -> dict[str, Any]:
+    """Ki kicsoda (116 személy tisztséggel), magyarországi települések (88 db GPS-koordinátával) és külföldi országok (44 db) lekérdezése."""
+    with _connect_ro() as conn:
+        who = _rows_to_dicts(conn.execute("SELECT * FROM who_is_who").fetchall())
+        places = _rows_to_dicts(conn.execute("SELECT * FROM hungary_places").fetchall())
+        counties = _rows_to_dicts(conn.execute("SELECT * FROM hungary_counties").fetchall())
+        countries = _rows_to_dicts(conn.execute("SELECT * FROM foreign_countries").fetchall())
+
+    if person_or_office:
+        np_q = _strip_accents(person_or_office)
+        who = [
+            w
+            for w in who
+            if np_q in _strip_accents(w["person"])
+            or np_q in _strip_accents(w["office"])
+            or np_q in _strip_accents(w["category"])
+            or np_q in _strip_accents(w["institution"])
+            or np_q in _strip_accents(w["notable_context"])
+        ]
+    if hungarian_place:
+        nh_q = _strip_accents(hungarian_place)
+        places = [
+            p
+            for p in places
+            if nh_q in _strip_accents(p["place"])
+            or nh_q in _strip_accents(p["county"])
+            or nh_q in _strip_accents(p["sample_context"])
+        ]
+    if foreign_country_or_region:
+        nc_q = _strip_accents(foreign_country_or_region)
+        countries = [
+            c
+            for c in countries
+            if nc_q in _strip_accents(c["country"])
+            or nc_q in _strip_accents(c["iso3"])
+            or nc_q in _strip_accents(c["region"])
+            or nc_q in _strip_accents(c["key_topics"])
+        ]
+
+    return {
+        "who_is_who_count": len(who),
+        "who_is_who": who,
+        "hungary_places_count": len(places),
+        "hungary_places": places,
+        "hungary_counties_summary": counties,
+        "foreign_countries_count": len(countries),
+        "foreign_countries": countries,
+    }
+
+
 def tool_run_readonly_sql(sql: str) -> dict[str, Any]:
     """Csak olvasható SQL SELECT lekérdezés futtatása a kormanyulesek.sqlite adatbázison."""
     cleaned = (sql or "").strip()
@@ -614,7 +668,8 @@ def build_fastmcp_server():
             "Magyar kormányülések nyilvánosságra hozott összefoglalóinak (2010–2012, 126 ülés) "
             "teljes szöveges és statisztikai adatbázisa. Az eredeti v1 korpusz mellett elérhető a "
             "párhuzamos, nagy felbontású (185–200 DPI) + AI-lektorált v2 szövegváltozat is "
-            "(search_meetings_v2_corrected)."
+            "(search_meetings_v2_corrected), valamint a 'Ki kicsoda' személyi lexikon, a magyarországi "
+            "települések és az említett külföldi országok adatbázisa."
         ),
     )
 
@@ -669,6 +724,22 @@ def build_fastmcp_server():
     @mcp.tool(description="A jegyzőkönyvekben szereplő forintösszegek ('millió Ft', 'milliárd Ft') lekérdezése tárcánként, szakterületenként és konkrét tételek szerint.")
     def query_budget_allocations(ministry_or_domain: str | None = None, scale_tier: str | None = None, min_bn_huf: float | None = None) -> str:
         return json.dumps(tool_query_budget_allocations(ministry_or_domain=ministry_or_domain, scale_tier=scale_tier, min_bn_huf=min_bn_huf), ensure_ascii=False, indent=2)
+
+    @mcp.tool(description="'Ki kicsoda' személyi lexikon (116 személy tisztséggel), magyarországi települések (88 db GPS-szel) és említett külföldi országok (44 db) lekérdezése.")
+    def query_who_is_who_places_and_countries(
+        person_or_office: str | None = None,
+        hungarian_place: str | None = None,
+        foreign_country_or_region: str | None = None,
+    ) -> str:
+        return json.dumps(
+            tool_query_who_is_who_places_and_countries(
+                person_or_office=person_or_office,
+                hungarian_place=hungarian_place,
+                foreign_country_or_region=foreign_country_or_region,
+            ),
+            ensure_ascii=False,
+            indent=2,
+        )
 
     @mcp.tool(description="Csak olvasható egyedi SQL SELECT lekérdezés futtatása közvetlenül a kormanyulesek.sqlite adatbázison (NORM_HU ékezetfüggetlen függvénnyel).")
     def run_readonly_sql(sql: str) -> str:
@@ -826,6 +897,18 @@ STDLIB_TOOLS = [
         },
     },
     {
+        "name": "query_who_is_who_places_and_countries",
+        "description": "'Ki kicsoda' személyi lexikon (116 személy tisztséggel), magyar települések (88 db) és külföldi országok (44 db) lekérdezése.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "person_or_office": {"type": "string"},
+                "hungarian_place": {"type": "string"},
+                "foreign_country_or_region": {"type": "string"},
+            },
+        },
+    },
+    {
         "name": "run_readonly_sql",
         "description": "Csak olvasható SQL SELECT lekérdezés a kormanyulesek.sqlite adatbázison.",
         "inputSchema": {
@@ -876,6 +959,11 @@ TOOL_DISPATCH = {
         ministry_or_domain=args.get("ministry_or_domain"),
         scale_tier=args.get("scale_tier"),
         min_bn_huf=args.get("min_bn_huf"),
+    ),
+    "query_who_is_who_places_and_countries": lambda args: tool_query_who_is_who_places_and_countries(
+        person_or_office=args.get("person_or_office"),
+        hungarian_place=args.get("hungarian_place"),
+        foreign_country_or_region=args.get("foreign_country_or_region"),
     ),
     "run_readonly_sql": lambda args: tool_run_readonly_sql(sql=args["sql"]),
 }
@@ -989,7 +1077,10 @@ def main() -> None:
         ba = tool_query_budget_allocations(min_bn_huf=100)
         v1_bar = tool_search_meetings_fulltext("Barsiné")
         v2_bar = tool_search_meetings_v2_corrected("Barsiné")
-        print("[✓] MCP self-test sikeres (mind a 14 MCP eszköz üzemkész)!")
+        who_geo = tool_query_who_is_who_places_and_countries(
+            person_or_office="Vajna", hungarian_place="Kolontár", foreign_country_or_region="Horvátország"
+        )
+        print("[✓] MCP self-test sikeres (mind a 15 MCP eszköz üzemkész)!")
         print("  - Ülések száma:", ov["totals"]["meetings_count"], "| SQL táblák:", len(ov["available_tables"]))
         print("  - 'szerencsejáték' találatok (2012):", sr["count"], "db -> első:", sr["results"][0]["date_label"])
         print("  - #115 ülés idősávja:", mt["start_clock"], "–", mt["end_clock"])
@@ -1001,6 +1092,15 @@ def main() -> None:
         print("  - Matolcsy 'Napirend előtt' megszólalások:", pa["matching_interventions_count"], "db")
         print("  - >=100 Mrd Ft költségvetési tételek:", ba["matching_items_count"], "db")
         print(f"  - 'Barsiné' keresés: v1={v1_bar['count']} találat -> v2 (AI-javított)={v2_bar['count']} találat!")
+        print(
+            "  - Ki kicsoda / Települések / Országok:",
+            who_geo["who_is_who"][0]["person"],
+            "|",
+            who_geo["hungary_places"][0]["place"],
+            f"({who_geo['hungary_places'][0]['mentions_count']} említés) |",
+            who_geo["foreign_countries"][0]["country"],
+            f"({who_geo['foreign_countries'][0]['meetings_count']} ülés)",
+        )
         return
 
     if args.stdlib_stdio:

@@ -983,16 +983,134 @@ body {
   text-decoration: underline;
 }
 
+/* ==========================================================================
+   Interactive Directories (Ki kicsoda, Települések, Külföldi országok)
+   ========================================================================== */
+
+.directory-box {
+  margin: 1.6rem 0 2.6rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.directory-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, auto);
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  max-width: 100%;
+}
+
+.directory-controls input,
+.directory-controls select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.directory-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-600);
+  margin-bottom: 0.75rem;
+}
+
+.directory-table-scroll {
+  max-height: 540px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.directory-table-scroll .data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-subtle);
+  box-shadow: 0 1px 0 var(--border-medium);
+}
+
+.cat-badge {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: hsl(210, 25%, 93%);
+  color: var(--ink-800);
+}
+
+.cat-kormanytag {
+  background: hsl(268, 65%, 93%);
+  color: hsl(268, 75%, 28%);
+}
+
+.cat-allamtitkar {
+  background: hsl(184, 60%, 91%);
+  color: hsl(184, 80%, 24%);
+}
+
+.cat-biztos {
+  background: hsl(146, 55%, 91%);
+  color: hsl(146, 75%, 23%);
+}
+
+.cat-kozjogi {
+  background: hsl(42, 85%, 90%);
+  color: hsl(32, 85%, 26%);
+}
+
+.cat-kepviselo {
+  background: hsl(215, 65%, 92%);
+  color: hsl(215, 75%, 28%);
+}
+
+.cat-gazdasagi {
+  background: hsl(16, 75%, 92%);
+  color: hsl(16, 80%, 28%);
+}
+
+.cat-kulfoldi {
+  background: hsl(340, 65%, 92%);
+  color: hsl(340, 75%, 28%);
+}
+
+.context-cell {
+  font-size: 0.82rem;
+  color: var(--ink-600);
+  min-width: 175px;
+  max-width: 310px;
+  line-height: 1.45;
+}
+
+.office-cell {
+  min-width: 165px;
+  max-width: 265px;
+  line-height: 1.42;
+}
+
 @media (max-width: 900px) {
   .kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .era-grid,
   .records-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .explorer-controls {
-    grid-template-columns: 1fr;
+  .explorer-controls,
+  .directory-controls {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1003,7 +1121,8 @@ body {
   .main-content {
     padding: 1.6rem 1rem 3rem;
   }
-  .figure-card {
+  .figure-card,
+  .directory-box {
     padding: 0.85rem;
   }
   .kpi-strip {

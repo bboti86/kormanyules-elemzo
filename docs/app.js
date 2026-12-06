@@ -375,4 +375,247 @@
         summaryEl.textContent = 'Nem sikerült betölteni a kereső adatfájlját.';
       }
     });
+
+  /* ------------------------------------------------------------------------
+     5. Interaktív 'Ki kicsoda' személyi adattár
+     ------------------------------------------------------------------------ */
+  const whoSearch = document.getElementById('who-search-input');
+  const whoCat = document.getElementById('who-category-select');
+  const whoReset = document.getElementById('who-reset-btn');
+  const whoSummary = document.getElementById('who-results-summary');
+  const whoTbody = document.getElementById('who-table-tbody');
+  let allWho = [];
+
+  function categoryBadgeClass(cat) {
+    if (!cat) return 'cat-badge';
+    if (cat.indexOf('Kormánytag') === 0) return 'cat-badge cat-kormanytag';
+    if (cat.indexOf('Államtitkár') === 0) return 'cat-badge cat-allamtitkar';
+    if (cat.indexOf('Kormánybiztos') === 0) return 'cat-badge cat-biztos';
+    if (cat.indexOf('Közjogi') === 0) return 'cat-badge cat-kozjogi';
+    if (cat.indexOf('Képviselő') === 0) return 'cat-badge cat-kepviselo';
+    if (cat.indexOf('Gazdasági') === 0) return 'cat-badge cat-gazdasagi';
+    return 'cat-badge cat-kulfoldi';
+  }
+
+  function renderWho() {
+    if (!whoTbody) return;
+    const q = stripAccents((whoSearch ? whoSearch.value : '').trim());
+    const cVal = whoCat ? whoCat.value : 'all';
+    const rows = allWho.filter((r) => {
+      if (cVal !== 'all' && r.category !== cVal) return false;
+      if (!q) return true;
+      const hay = stripAccents(
+        r.person + ' ' + r.category + ' ' + r.office + ' ' + r.institution + ' ' + r.notable_context
+      );
+      return hay.includes(q);
+    });
+    if (whoSummary) {
+      whoSummary.innerHTML =
+        'Megjelenítve: <strong>' + rows.length + ' személy</strong> (összesen ' + allWho.length + ' azonosított szereplőből)';
+    }
+    whoTbody.innerHTML = rows
+      .map(
+        (r) =>
+          '<tr>' +
+          '<td><strong>' +
+          escapeHtml(r.person) +
+          '</strong></td>' +
+          '<td><span class="' +
+          categoryBadgeClass(r.category) +
+          '">' +
+          escapeHtml(r.category) +
+          '</span></td>' +
+          '<td class="office-cell">' +
+          escapeHtml(r.office) +
+          '</td>' +
+          '<td>' +
+          escapeHtml(r.institution) +
+          '</td>' +
+          '<td class="num-col"><strong>' +
+          r.meetings_count +
+          '</strong> (' +
+          r.mentions_count +
+          ')</td>' +
+          '<td>' +
+          escapeHtml(r.years_active) +
+          '</td>' +
+          '<td class="context-cell">' +
+          escapeHtml(r.notable_context) +
+          '</td>' +
+          '</tr>'
+      )
+      .join('');
+  }
+
+  if (whoSearch) whoSearch.addEventListener('input', renderWho);
+  if (whoCat) whoCat.addEventListener('change', renderWho);
+  if (whoReset) {
+    whoReset.addEventListener('click', () => {
+      if (whoSearch) whoSearch.value = '';
+      if (whoCat) whoCat.value = 'all';
+      renderWho();
+    });
+  }
+
+  fetch('data/who_is_who.json')
+    .then((res) => res.json())
+    .then((data) => {
+      allWho = Array.isArray(data) ? data : [];
+      renderWho();
+    })
+    .catch(() => {
+      if (whoSummary) whoSummary.textContent = 'Nem sikerült betölteni a Ki kicsoda adatfájlt.';
+    });
+
+  /* ------------------------------------------------------------------------
+     6. Interaktív Magyarországi Településtáblázat (88 település)
+     ------------------------------------------------------------------------ */
+  const placesSearch = document.getElementById('places-search-input');
+  const placesCounty = document.getElementById('places-county-select');
+  const placesReset = document.getElementById('places-reset-btn');
+  const placesSummary = document.getElementById('places-results-summary');
+  const placesTbody = document.getElementById('places-table-tbody');
+  let allPlaces = [];
+
+  function renderPlaces() {
+    if (!placesTbody) return;
+    const q = stripAccents((placesSearch ? placesSearch.value : '').trim());
+    const cVal = placesCounty ? placesCounty.value : 'all';
+    const rows = allPlaces.filter((r) => {
+      if (cVal !== 'all' && r.county !== cVal) return false;
+      if (!q) return true;
+      const hay = stripAccents(r.place + ' ' + r.county + ' ' + (r.sample_context || ''));
+      return hay.includes(q);
+    });
+    if (placesSummary) {
+      placesSummary.innerHTML =
+        'Megjelenítve: <strong>' + rows.length + ' település</strong> (összesen ' + allPlaces.length + ' hazai településből)';
+    }
+    placesTbody.innerHTML = rows
+      .map(
+        (r) =>
+          '<tr>' +
+          '<td><strong>' +
+          escapeHtml(r.place) +
+          '</strong></td>' +
+          '<td>' +
+          escapeHtml(r.county) +
+          '</td>' +
+          '<td class="num-col"><strong>' +
+          r.mentions_count +
+          '</strong></td>' +
+          '<td class="num-col">' +
+          r.meetings_count +
+          '</td>' +
+          '<td class="context-cell">' +
+          escapeHtml(r.sample_context) +
+          '</td>' +
+          '</tr>'
+      )
+      .join('');
+  }
+
+  if (placesSearch) placesSearch.addEventListener('input', renderPlaces);
+  if (placesCounty) placesCounty.addEventListener('change', renderPlaces);
+  if (placesReset) {
+    placesReset.addEventListener('click', () => {
+      if (placesSearch) placesSearch.value = '';
+      if (placesCounty) placesCounty.value = 'all';
+      renderPlaces();
+    });
+  }
+
+  fetch('data/hungary_places.json')
+    .then((res) => res.json())
+    .then((data) => {
+      allPlaces = data && Array.isArray(data.places) ? data.places : [];
+      if (placesCounty && data && Array.isArray(data.counties)) {
+        data.counties.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c.county;
+          opt.textContent = c.county + ' (' + c.places_count + ' település)';
+          placesCounty.appendChild(opt);
+        });
+      }
+      renderPlaces();
+    })
+    .catch(() => {
+      if (placesSummary) placesSummary.textContent = 'Nem sikerült betölteni a településlistát.';
+    });
+
+  /* ------------------------------------------------------------------------
+     7. Interaktív Külföldi Országok Táblázata (44 állam)
+     ------------------------------------------------------------------------ */
+  const countriesSearch = document.getElementById('countries-search-input');
+  const countriesReg = document.getElementById('countries-region-select');
+  const countriesReset = document.getElementById('countries-reset-btn');
+  const countriesSummary = document.getElementById('countries-results-summary');
+  const countriesTbody = document.getElementById('countries-table-tbody');
+  let allCountries = [];
+
+  function renderCountries() {
+    if (!countriesTbody) return;
+    const q = stripAccents((countriesSearch ? countriesSearch.value : '').trim());
+    const rVal = countriesReg ? countriesReg.value : 'all';
+    const rows = allCountries.filter((r) => {
+      if (rVal !== 'all' && r.region !== rVal) return false;
+      if (!q) return true;
+      const hay = stripAccents(r.country + ' ' + r.iso3 + ' ' + r.region + ' ' + r.key_topics + ' ' + (r.sample_context || ''));
+      return hay.includes(q);
+    });
+    if (countriesSummary) {
+      countriesSummary.innerHTML =
+        'Megjelenítve: <strong>' + rows.length + ' külföldi ország</strong> (összesen ' + allCountries.length + ' említett államból)';
+    }
+    countriesTbody.innerHTML = rows
+      .map(
+        (r) =>
+          '<tr>' +
+          '<td class="num-col">' +
+          r.rank +
+          '.</td>' +
+          '<td><strong>' +
+          escapeHtml(r.country) +
+          '</strong> <span class="mini-tag">' +
+          escapeHtml(r.iso3) +
+          '</span></td>' +
+          '<td><span class="cat-badge">' +
+          escapeHtml(r.region) +
+          '</span></td>' +
+          '<td class="num-col"><strong>' +
+          r.meetings_count +
+          '</strong></td>' +
+          '<td class="num-col">' +
+          r.mentions_count +
+          '</td>' +
+          '<td>' +
+          escapeHtml(r.years) +
+          '</td>' +
+          '<td class="context-cell">' +
+          escapeHtml(r.key_topics) +
+          '</td>' +
+          '</tr>'
+      )
+      .join('');
+  }
+
+  if (countriesSearch) countriesSearch.addEventListener('input', renderCountries);
+  if (countriesReg) countriesReg.addEventListener('change', renderCountries);
+  if (countriesReset) {
+    countriesReset.addEventListener('click', () => {
+      if (countriesSearch) countriesSearch.value = '';
+      if (countriesReg) countriesReg.value = 'all';
+      renderCountries();
+    });
+  }
+
+  fetch('data/foreign_countries.json')
+    .then((res) => res.json())
+    .then((data) => {
+      allCountries = Array.isArray(data) ? data : [];
+      renderCountries();
+    })
+    .catch(() => {
+      if (countriesSummary) countriesSummary.textContent = 'Nem sikerült betölteni az országlistát.';
+    });
 })();
