@@ -36,6 +36,7 @@
         </div>
       </div>
       <div class="nav-links" id="nav-links-container">
+        <a href="#ai-valtozasok" class="nav-link v2-only">AI-javítás hatása</a>
         <a href="#bevezeto" class="nav-link">Háttér</a>
         <a href="#idovonal" class="nav-link">I. Ritmus</a>
         <a href="#szereplok" class="nav-link">II. Kormánytagok</a>
@@ -112,6 +113,240 @@
   </header>
 
   <main class="main-content">
+
+    <!-- AI-JAVÍTÁS HATÁSA (csak az AI-javított v2 nézetben látható) -->
+    <section class="chapter v2-only" id="ai-valtozasok" aria-labelledby="ai-valtozasok-title">
+      <div class="prose-block">
+        <span class="chapter-number">AI-javítás kimutatása · v1 → v2</span>
+        <h2 id="ai-valtozasok-title">Mit változtatott az AI-javítás?</h2>
+        <p>
+          Ez a szekció csak az <strong>AI-feljavított OCR</strong> nézetben látható. Az eredeti, 98 DPI-s sima OCR-szöveget
+          (<code>v1</code>) változatlanul megőriztük; a <code>v2</code> kiadás 185–200 DPI-s újra-OCR-ral, 90 szkennelt oldal
+          képi újraolvasásával és AI-lektorálással készült. Alább az látszik, hogy a szövegjavítás <em>hogyan módosította
+          az elemzések eredményeit</em>: melyik mutató, kormánytag, település vagy ország adatai változtak meg.
+        </p>
+      </div>
+
+      <div class="ai-kpi-grid" id="ai-quality-cards" aria-live="polite"></div>
+
+      <div class="prose-block">
+        <h3>1. A mutatók változása a két adatforrás között</h3>
+      </div>
+      <div class="directory-box">
+        <div class="directory-table-scroll" style="max-height: none;">
+          <table class="data-table ai-diff-table">
+            <thead>
+              <tr>
+                <th>Mutató</th>
+                <th class="num-col">Sima OCR (v1)</th>
+                <th class="num-col">AI-javított (v2)</th>
+                <th class="num-col">Különbség</th>
+              </tr>
+            </thead>
+            <tbody id="ai-kpi-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 20. ÁBRA -->
+      <figure class="figure-card" id="fig-card-20">
+        <div class="figure-header">
+          <span class="figure-badge">20. ÁBRA · AZ AI-JAVÍTÁS HATÁSA AZ ELEMZÉSEKRE</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_8_ai_javitas_hatasa.png" data-zoom-title="20. ábra – Mit változtatott az AI-javítás? (v1 → v2)">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_8_ai_javitas_hatasa.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_8_ai_javitas_hatasa.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_v2_valtozasok_kpi.csv" download>CSV</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_8_ai_javitas_hatasa.png" data-zoom-title="20. ábra – Mit változtatott az AI-javítás? (v1 → v2)">
+          <img src="assets/fig_8_ai_javitas_hatasa.png" alt="Az AI-javítás hatása: mutatók, kormánytagok, szakterületek és évenkénti témák különbsége a sima és az AI-javított OCR között" loading="lazy" />
+        </div>
+        <figcaption class="figure-caption">
+          A) a fő mutatók különbsége, B) kormánytagonként a nevükhöz kötött előterjesztések változása, C) a szakterületi
+          és döntéstípus-besorolás eltolódása, D) a felismert témák száma évenként.
+        </figcaption>
+      </figure>
+
+      <!-- 21. ÁBRA (OCR-minőség) -->
+      <figure class="figure-card" id="fig-card-21">
+        <div class="figure-header">
+          <span class="figure-badge">21. ÁBRA · OCR-MINŐSÉG: TORZULT SOROK ÉS JAVÍTÁSI KATEGÓRIÁK</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_6_ocr_v1_vs_v2_minoseg.png" data-zoom-title="21. ábra – OCR-minőség: v1 vs. v2">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_6_ocr_v1_vs_v2_minoseg.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_6_ocr_v1_vs_v2_minoseg.png" download>PNG</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_6_ocr_v1_vs_v2_minoseg.png" data-zoom-title="21. ábra – OCR-minőség: v1 vs. v2">
+          <img src="assets/fig_6_ocr_v1_vs_v2_minoseg.png" alt="A torzult OCR-sorok száma a v1 és v2 kiadásban, valamint az AI-javítások kategóriái" loading="lazy" />
+        </div>
+        <figcaption class="figure-caption">
+          A felismerhetetlen („torzult”) sorok száma a 98 DPI-s, a 185–200 DPI-s nyers és az AI-javított szövegben, valamint a
+          naplózott javítások kategóriák szerint.
+        </figcaption>
+      </figure>
+
+      <div class="ai-two-col">
+        <div>
+          <div class="prose-block"><h3>2. Javítások kategóriák szerint</h3></div>
+          <div class="directory-box">
+            <div class="directory-table-scroll" style="max-height: none;">
+              <table class="data-table">
+                <thead><tr><th>Kategória</th><th class="num-col">Javítás</th></tr></thead>
+                <tbody id="ai-cat-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="prose-block"><h3>3. Évenkénti bontás</h3></div>
+          <div class="directory-box">
+            <div class="directory-table-scroll" style="max-height: none;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Év</th>
+                    <th class="num-col">Témák v1 → v2</th>
+                    <th class="num-col">Javítás</th>
+                    <th class="num-col">Torzult sor v1 → v2</th>
+                    <th class="num-col">Képi újraolvasás</th>
+                  </tr>
+                </thead>
+                <tbody id="ai-year-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-block">
+        <h3>4. Előtte → utána: jellemző javítások</h3>
+        <p>Válogatás az AI-javítási naplóból. Áthúzva a sima OCR szövege, kiemelve az AI-javított változat.</p>
+      </div>
+      <div class="directory-box">
+        <div class="directory-controls">
+          <input type="search" id="ai-sample-search" class="search-input" placeholder="Keresés a javítási mintákban (pl. Fellegi, minisztérium, törvény)..." aria-label="Keresés a javítási mintákban" />
+          <select id="ai-sample-cat" class="select-input" aria-label="Szűrés kategória szerint">
+            <option value="all">Minden kategória</option>
+          </select>
+        </div>
+        <div class="directory-status"><span id="ai-sample-summary">Minták betöltése...</span></div>
+        <div class="directory-table-scroll" style="max-height: 420px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ülés / oldal</th>
+                <th>Kategória</th>
+                <th>Sima OCR (v1)</th>
+                <th>AI-javított (v2)</th>
+              </tr>
+            </thead>
+            <tbody id="ai-sample-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose-block">
+        <h3>5. Kormánytagonként: kinek a nevéhez lett több vagy kevesebb előterjesztés kötve?</h3>
+      </div>
+      <div class="directory-box">
+        <div class="directory-table-scroll" style="max-height: 380px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kormánytag</th>
+                <th>Tisztség</th>
+                <th class="num-col">Egyéni v1 → v2</th>
+                <th class="num-col">Összes szerep v1 → v2</th>
+                <th class="num-col">Különbség</th>
+              </tr>
+            </thead>
+            <tbody id="ai-members-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="prose-block">
+        <h3>6. Személyek: újonnan felismert nevek és megváltozott ülésszámok</h3>
+        <p id="ai-people-intro"></p>
+      </div>
+      <div class="ai-two-col">
+        <div class="directory-box">
+          <div class="directory-status"><strong>Csak az AI-javított szövegben felismert személyek</strong></div>
+          <div class="directory-table-scroll" style="max-height: 380px;">
+            <table class="data-table">
+              <thead><tr><th>Név</th><th>Tisztség</th></tr></thead>
+              <tbody id="ai-newpeople-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="directory-box">
+          <div class="directory-status"><strong>Megváltozott ülésszám (hány ülésen szerepel)</strong></div>
+          <div class="directory-table-scroll" style="max-height: 380px;">
+            <table class="data-table">
+              <thead><tr><th>Név</th><th class="num-col">v1 → v2</th><th class="num-col">Különbség</th></tr></thead>
+              <tbody id="ai-changedpeople-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-block">
+        <h3>7. Földrajzi nevek: települések és országok változása</h3>
+      </div>
+      <div class="ai-two-col">
+        <div class="directory-box">
+          <div class="directory-status"><strong>Hazai települések</strong></div>
+          <div class="directory-table-scroll" style="max-height: 380px;">
+            <table class="data-table">
+              <thead><tr><th>Település</th><th>Változás</th><th class="num-col">Említés v1 → v2</th></tr></thead>
+              <tbody id="ai-places-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="directory-box">
+          <div class="directory-status"><strong>Külföldi országok</strong></div>
+          <div class="directory-table-scroll" style="max-height: 380px;">
+            <table class="data-table">
+              <thead><tr><th>Ország</th><th>Változás</th><th class="num-col">Említés v1 → v2</th></tr></thead>
+              <tbody id="ai-countries-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-block">
+        <h3>8. A legtöbbet javított kormányülések</h3>
+      </div>
+      <div class="directory-box">
+        <div class="directory-table-scroll" style="max-height: 420px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ülés</th>
+                <th class="num-col">Oldal</th>
+                <th class="num-col">Képi újraolvasás</th>
+                <th class="num-col">Torzult sor: v1 → nyers v2 → AI v2</th>
+                <th class="num-col">Javítás</th>
+              </tr>
+            </thead>
+            <tbody id="ai-topmeetings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Hogyan olvassuk a különbségeket?</div>
+        <p>
+          A pozitív különbség többnyire azt jelenti, hogy a javított szövegben az elemző szkriptek olyan napirendi pontot, nevet
+          vagy döntési formulát is felismertek, amely a sima OCR-ben olvashatatlan volt. A negatív különbség jellemzően
+          kiszűrt téves találat (pl. egy torzult szóból „kiolvasott” falunév), vagy átsorolás: a pontosabb szöveg alapján egy
+          napirendi pont más döntéstípusba került. Az összevetést a
+          <code>elemzes/build_ai_changes_report.py</code> szkript készíti.
+        </p>
+      </div>
+    </section>
 
     <!-- Háttér & Módszertan -->
     <section class="chapter" id="bevezeto">

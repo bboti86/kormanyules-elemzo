@@ -1,0 +1,14 @@
+label,v1,v2,delta,kind
+Államigazgatás és alkotmányozás,754,788,34,szakterület
+"Oktatás, egészségügy és szociális ügyek",360,374,14,szakterület
+"Gazdaság, költségvetés és adók",663,675,12,szakterület
+"Mezőgazdaság, vidék és környezet",187,193,6,szakterület
+"EU-elnökség, kül- és nemzetpolitika",128,133,5,szakterület
+Belbiztonság és honvédelem,111,114,3,szakterület
+"Fejlesztés, vagyon, közlekedés és energia",267,270,3,szakterület
+"Válságkezelés (árvíz, vörösiszap)",38,38,0,szakterület
+Módosítás nélkül elfogadta,1073,1119,46,döntéstípus
+Levette / elnapolta / nem fogadta el,330,363,33,döntéstípus
+Megvitatta / tudomásul vette,943,929,-14,döntéstípus
+Módosítással / feltétellel fogadta el,112,123,11,döntéstípus
+Két ülés között kiadható (utóegyeztetéssel),50,51,1,döntéstípus

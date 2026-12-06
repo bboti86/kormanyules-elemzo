@@ -1,0 +1,37 @@
+kind,name,area,v1,v2,delta,status
+település,Budapest,Budapest,183,191,8,említésszám változott
+település,Balatonakarattya,Veszprém,0,1,1,új a v2-ben
+település,Balatonvilágos,Somogy,3,2,-1,említésszám változott
+település,Banka,Borsod-Abaúj-Zemplén,1,0,-1,kiszűrve a v2-ben
+település,Bazsi,Veszprém,1,0,-1,kiszűrve a v2-ben
+település,Csabdi,Fejér,0,1,1,új a v2-ben
+település,Csete,Békés,1,0,-1,kiszűrve a v2-ben
+település,Devecser,Veszprém,6,7,1,említésszám változott
+település,Dunaújváros,Fejér,4,3,-1,említésszám változott
+település,Forrás,Békés,1,0,-1,kiszűrve a v2-ben
+település,Harta,Bács-Kiskun,1,0,-1,kiszűrve a v2-ben
+település,Hortobágy,Hajdú-Bihar,23,22,-1,említésszám változott
+település,Hódmezővásárhely,Csongrád,0,1,1,új a v2-ben
+település,Kapuvár,Győr-Moson-Sopron,9,10,1,említésszám változott
+település,Kecskemét,Bács-Kiskun,10,9,-1,említésszám változott
+település,Makó,Csongrád,0,1,1,új a v2-ben
+település,Orosháza,Békés,1,2,1,említésszám változott
+település,Porpác,Vas,1,2,1,említésszám változott
+település,Szajol,Jász-Nagykun-Szolnok,2,1,-1,említésszám változott
+település,Szeged,Csongrád,4,5,1,említésszám változott
+település,Sziget,Szabolcs-Szatmár-Bereg,1,0,-1,kiszűrve a v2-ben
+település,Székesfehérvár,Fejér,0,1,1,új a v2-ben
+település,Vásárosnamény,Szabolcs-Szatmár-Bereg,1,0,-1,kiszűrve a v2-ben
+ország,Norvégia,EU és Nyugat-Európa,2,6,4,említésszám változott
+ország,Amerikai Egyesült Államok (USA),Amerika és Óceánia,11,8,-3,említésszám változott
+ország,Horvátország,Szomszédos országok,10,12,2,említésszám változott
+ország,Bulgária,Közép- és Kelet-Európa (V4 / Balkán),6,7,1,említésszám változott
+ország,Csehország,Közép- és Kelet-Európa (V4 / Balkán),2,1,-1,említésszám változott
+ország,Franciaország,EU és Nyugat-Európa,6,5,-1,említésszám változott
+ország,Görögország,EU és Nyugat-Európa,0,1,1,új a v2-ben
+ország,Koszovó,Közép- és Kelet-Európa (V4 / Balkán),3,2,-1,említésszám változott
+ország,Kína,Ázsia és Távol-Kelet,3,4,1,említésszám változott
+ország,Németország,EU és Nyugat-Európa,16,15,-1,említésszám változott
+ország,Románia,Szomszédos országok,12,13,1,említésszám változott
+ország,Svájc,EU és Nyugat-Európa,6,7,1,említésszám változott
+ország,Írország,EU és Nyugat-Európa,1,0,-1,kiszűrve a v2-ben

@@ -1,0 +1,16 @@
+group,metric,v1,v2,delta,delta_pct,unit
+Napirend,Tárgyalt napirendi téma és alpont,2885,2976,91,3.2,
+Napirend,Strukturált napirendi blokk,2508,2585,77,3.1,
+Napirend,Előterjesztő-említés (napirendi pont szinten),2492,2571,79,3.2,
+Kormánytagok,Egyéni miniszteri előterjesztés,2323,2373,50,2.2,
+Kormánytagok,Kormánytag-szerep összesen (egyéni + közös),2969,3055,86,2.9,
+Entitások,Felismert személy (Ki kicsoda),107,116,9,8.4,
+Entitások,Hazai település,90,88,-2,-2.2,
+Entitások,Hazai település-említés,474,480,6,1.3,
+Entitások,Külföldi ország,44,44,0,0.0,
+Entitások,Külföldi ország-említés,163,166,3,1.8,
+Kulisszák,Explicit határidő,581,599,18,3.1,
+Kulisszák,Ülés napirend előtti résszel,69,67,-2,-2.9,
+Kulisszák,Napirend előtti megszólalás,166,163,-3,-1.8,
+Kulisszák,Pénzösszeggel számszerűsített napirendi pont,61,64,3,4.9,
+Kulisszák,Operatív (≤100 Mrd) tételek összege,612.98,542.23,-70.75,-11.5,Mrd Ft

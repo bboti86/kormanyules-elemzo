@@ -1,0 +1,1858 @@
+{
+ "generated_by": "elemzes/build_ai_changes_report.py",
+ "note": "A v1 (sima, 98 DPI OCR) adatok változatlanok; ez a kimutatás csak a két kiadás kimeneteit veti össze.",
+ "ocr_quality": {
+  "meetings_count": 126,
+  "pages_count": 1041,
+  "visually_reconstructed_pages": 90,
+  "distinct_ai_phrase_rules": 2652,
+  "v1_98dpi_garbled_lines": 1072,
+  "v2_185dpi_raw_garbled_lines": 894,
+  "v2_ai_corrected_garbled_lines": 336,
+  "garbled_lines_reduction_pct": 68.7,
+  "total_logged_improvements": 2640
+ },
+ "ocr_categories": [
+  {
+   "category": "Tisztségek, minisztériumok és intézménynevek javítása",
+   "count": 1054
+  },
+  {
+   "category": "Személynevek javítása (miniszterek, államtitkárok, meghívottak)",
+   "count": 699
+  },
+  {
+   "category": "Nagy felbontású (185–200 DPI) OCR nyereség (megtisztult sorok)",
+   "count": 410
+  },
+  {
+   "category": "Egyértelmű OCR-betűhibák javítása",
+   "count": 154
+  },
+  {
+   "category": "Vízjel alatti kifejezések AI-helyreállítása",
+   "count": 135
+  },
+  {
+   "category": "Jogszabályi hivatkozások és ügyviteli formulák javítása",
+   "count": 94
+  },
+  {
+   "category": "AI vizuális oldal-rekonstrukció (szkenről újraolvasott oldal)",
+   "count": 90
+  },
+  {
+   "category": "Ceruzás irattári számok és széljegyzet-zajok szűrése",
+   "count": 4
+  }
+ ],
+ "ocr_by_year": [
+  {
+   "year": 2010,
+   "fixes": 367,
+   "v1_garbled": 204,
+   "v2_ai_garbled": 60,
+   "reconstructed_pages": 16
+  },
+  {
+   "year": 2011,
+   "fixes": 1269,
+   "v1_garbled": 686,
+   "v2_ai_garbled": 204,
+   "reconstructed_pages": 56
+  },
+  {
+   "year": 2012,
+   "fixes": 1004,
+   "v1_garbled": 182,
+   "v2_ai_garbled": 72,
+   "reconstructed_pages": 18
+  }
+ ],
+ "kpi_deltas": [
+  {
+   "group": "Napirend",
+   "metric": "Tárgyalt napirendi téma és alpont",
+   "v1": 2885,
+   "v2": 2976,
+   "delta": 91,
+   "delta_pct": 3.2,
+   "unit": ""
+  },
+  {
+   "group": "Napirend",
+   "metric": "Strukturált napirendi blokk",
+   "v1": 2508,
+   "v2": 2585,
+   "delta": 77,
+   "delta_pct": 3.1,
+   "unit": ""
+  },
+  {
+   "group": "Napirend",
+   "metric": "Előterjesztő-említés (napirendi pont szinten)",
+   "v1": 2492,
+   "v2": 2571,
+   "delta": 79,
+   "delta_pct": 3.2,
+   "unit": ""
+  },
+  {
+   "group": "Kormánytagok",
+   "metric": "Egyéni miniszteri előterjesztés",
+   "v1": 2323,
+   "v2": 2373,
+   "delta": 50,
+   "delta_pct": 2.2,
+   "unit": ""
+  },
+  {
+   "group": "Kormánytagok",
+   "metric": "Kormánytag-szerep összesen (egyéni + közös)",
+   "v1": 2969,
+   "v2": 3055,
+   "delta": 86,
+   "delta_pct": 2.9,
+   "unit": ""
+  },
+  {
+   "group": "Entitások",
+   "metric": "Felismert személy (Ki kicsoda)",
+   "v1": 107,
+   "v2": 116,
+   "delta": 9,
+   "delta_pct": 8.4,
+   "unit": ""
+  },
+  {
+   "group": "Entitások",
+   "metric": "Hazai település",
+   "v1": 90,
+   "v2": 88,
+   "delta": -2,
+   "delta_pct": -2.2,
+   "unit": ""
+  },
+  {
+   "group": "Entitások",
+   "metric": "Hazai település-említés",
+   "v1": 474,
+   "v2": 480,
+   "delta": 6,
+   "delta_pct": 1.3,
+   "unit": ""
+  },
+  {
+   "group": "Entitások",
+   "metric": "Külföldi ország",
+   "v1": 44,
+   "v2": 44,
+   "delta": 0,
+   "delta_pct": 0.0,
+   "unit": ""
+  },
+  {
+   "group": "Entitások",
+   "metric": "Külföldi ország-említés",
+   "v1": 163,
+   "v2": 166,
+   "delta": 3,
+   "delta_pct": 1.8,
+   "unit": ""
+  },
+  {
+   "group": "Kulisszák",
+   "metric": "Explicit határidő",
+   "v1": 581,
+   "v2": 599,
+   "delta": 18,
+   "delta_pct": 3.1,
+   "unit": ""
+  },
+  {
+   "group": "Kulisszák",
+   "metric": "Ülés napirend előtti résszel",
+   "v1": 69,
+   "v2": 67,
+   "delta": -2,
+   "delta_pct": -2.9,
+   "unit": ""
+  },
+  {
+   "group": "Kulisszák",
+   "metric": "Napirend előtti megszólalás",
+   "v1": 166,
+   "v2": 163,
+   "delta": -3,
+   "delta_pct": -1.8,
+   "unit": ""
+  },
+  {
+   "group": "Kulisszák",
+   "metric": "Pénzösszeggel számszerűsített napirendi pont",
+   "v1": 61,
+   "v2": 64,
+   "delta": 3,
+   "delta_pct": 4.9,
+   "unit": ""
+  },
+  {
+   "group": "Kulisszák",
+   "metric": "Operatív (≤100 Mrd) tételek összege",
+   "v1": 612.98,
+   "v2": 542.23,
+   "delta": -70.75,
+   "delta_pct": -11.5,
+   "unit": "Mrd Ft"
+  }
+ ],
+ "topics_by_year": [
+  {
+   "year": 2010,
+   "v1": 482,
+   "v2": 491,
+   "delta": 9
+  },
+  {
+   "year": 2011,
+   "v1": 1131,
+   "v2": 1181,
+   "delta": 50
+  },
+  {
+   "year": 2012,
+   "v1": 1272,
+   "v2": 1304,
+   "delta": 32
+  }
+ ],
+ "meetings_topic_changes": {
+  "count": 69,
+  "top": [
+   {
+    "date_label": "2010-10-06",
+    "v1": 2,
+    "v2": 12,
+    "delta": 10
+   },
+   {
+    "date_label": "2012-12-05",
+    "v1": 55,
+    "v2": 65,
+    "delta": 10
+   },
+   {
+    "date_label": "2011-03-02",
+    "v1": 23,
+    "v2": 29,
+    "delta": 6
+   },
+   {
+    "date_label": "2011-09-11",
+    "v1": 27,
+    "v2": 31,
+    "delta": 4
+   },
+   {
+    "date_label": "2012-06-13",
+    "v1": 38,
+    "v2": 42,
+    "delta": 4
+   },
+   {
+    "date_label": "2010-06-30",
+    "v1": 23,
+    "v2": 26,
+    "delta": 3
+   },
+   {
+    "date_label": "2010-11-03",
+    "v1": 37,
+    "v2": 40,
+    "delta": 3
+   },
+   {
+    "date_label": "2011-04-06",
+    "v1": 22,
+    "v2": 25,
+    "delta": 3
+   },
+   {
+    "date_label": "2011-04-20",
+    "v1": 27,
+    "v2": 30,
+    "delta": 3
+   },
+   {
+    "date_label": "2011-05-24",
+    "v1": 12,
+    "v2": 15,
+    "delta": 3
+   },
+   {
+    "date_label": "2011-09-05..06",
+    "v1": 22,
+    "v2": 25,
+    "delta": 3
+   },
+   {
+    "date_label": "2011-10-19",
+    "v1": 35,
+    "v2": 38,
+    "delta": 3
+   },
+   {
+    "date_label": "2011-11-09",
+    "v1": 34,
+    "v2": 37,
+    "delta": 3
+   },
+   {
+    "date_label": "2012-02-01",
+    "v1": 20,
+    "v2": 23,
+    "delta": 3
+   },
+   {
+    "date_label": "2012-05-09",
+    "v1": 39,
+    "v2": 42,
+    "delta": 3
+   },
+   {
+    "date_label": "2010-06-15",
+    "v1": 12,
+    "v2": 14,
+    "delta": 2
+   },
+   {
+    "date_label": "2010-10-15",
+    "v1": 50,
+    "v2": 52,
+    "delta": 2
+   },
+   {
+    "date_label": "2011-02-23",
+    "v1": 16,
+    "v2": 18,
+    "delta": 2
+   },
+   {
+    "date_label": "2011-03-09",
+    "v1": 17,
+    "v2": 19,
+    "delta": 2
+   },
+   {
+    "date_label": "2011-03-16",
+    "v1": 10,
+    "v2": 12,
+    "delta": 2
+   }
+  ]
+ },
+ "members": [
+  {
+   "person": "Navracsics Tibor",
+   "office": "közigazgatási és igazságügyi miniszter",
+   "solo_v1": 521,
+   "solo_v2": 542,
+   "solo_delta": 21,
+   "all_v1": 694,
+   "all_v2": 721,
+   "all_delta": 27
+  },
+  {
+   "person": "Matolcsy György",
+   "office": "nemzetgazdasági miniszter",
+   "solo_v1": 492,
+   "solo_v2": 502,
+   "solo_delta": 10,
+   "all_v1": 634,
+   "all_v2": 650,
+   "all_delta": 16
+  },
+  {
+   "person": "Fellegi Tamás",
+   "office": "nemzeti fejlesztési miniszter",
+   "solo_v1": 200,
+   "solo_v2": 204,
+   "solo_delta": 4,
+   "all_v1": 269,
+   "all_v2": 282,
+   "all_delta": 13
+  },
+  {
+   "person": "Réthelyi Miklós",
+   "office": "nemzeti erőforrás miniszter",
+   "solo_v1": 185,
+   "solo_v2": 197,
+   "solo_delta": 12,
+   "all_v1": 237,
+   "all_v2": 250,
+   "all_delta": 13
+  },
+  {
+   "person": "Pintér Sándor",
+   "office": "belügyminiszter",
+   "solo_v1": 190,
+   "solo_v2": 191,
+   "solo_delta": 1,
+   "all_v1": 248,
+   "all_v2": 254,
+   "all_delta": 6
+  },
+  {
+   "person": "Hende Csaba",
+   "office": "honvédelmi miniszter",
+   "solo_v1": 32,
+   "solo_v2": 36,
+   "solo_delta": 4,
+   "all_v1": 45,
+   "all_v2": 49,
+   "all_delta": 4
+  },
+  {
+   "person": "Martonyi János",
+   "office": "külügyminiszter",
+   "solo_v1": 136,
+   "solo_v2": 138,
+   "solo_delta": 2,
+   "all_v1": 192,
+   "all_v2": 196,
+   "all_delta": 4
+  },
+  {
+   "person": "Fazekas Sándor",
+   "office": "vidékfejlesztési miniszter",
+   "solo_v1": 161,
+   "solo_v2": 153,
+   "solo_delta": -8,
+   "all_v1": 200,
+   "all_v2": 197,
+   "all_delta": -3
+  },
+  {
+   "person": "Balog Zoltán",
+   "office": "emberi erőforrások minisztere",
+   "solo_v1": 133,
+   "solo_v2": 135,
+   "solo_delta": 2,
+   "all_v1": 143,
+   "all_v2": 145,
+   "all_delta": 2
+  },
+  {
+   "person": "Németh Lászlóné",
+   "office": "nemzeti fejlesztési miniszter",
+   "solo_v1": 205,
+   "solo_v2": 207,
+   "solo_delta": 2,
+   "all_v1": 225,
+   "all_v2": 227,
+   "all_delta": 2
+  },
+  {
+   "person": "Semjén Zsolt",
+   "office": "miniszterelnök-helyettes, tárca nélküli miniszter",
+   "solo_v1": 18,
+   "solo_v2": 19,
+   "solo_delta": 1,
+   "all_v1": 21,
+   "all_v2": 23,
+   "all_delta": 2
+  },
+  {
+   "person": "Kormánybiztosok / egyéb",
+   "office": "kormánybiztos, miniszterelnöki biztos, egyéb",
+   "solo_v1": 36,
+   "solo_v2": 37,
+   "solo_delta": 1,
+   "all_v1": 40,
+   "all_v2": 41,
+   "all_delta": 1
+  },
+  {
+   "person": "Orbán Viktor",
+   "office": "miniszterelnök",
+   "solo_v1": 5,
+   "solo_v2": 3,
+   "solo_delta": -2,
+   "all_v1": 8,
+   "all_v2": 7,
+   "all_delta": -1
+  },
+  {
+   "person": "Fellegi Tamás",
+   "office": "tárca nélküli miniszter (pénzügyi szervezetek)",
+   "solo_v1": 1,
+   "solo_v2": 1,
+   "solo_delta": 0,
+   "all_v1": 1,
+   "all_v2": 1,
+   "all_delta": 0
+  },
+  {
+   "person": "Lázár János",
+   "office": "Miniszterelnökséget vezető államtitkár",
+   "solo_v1": 4,
+   "solo_v2": 4,
+   "solo_delta": 0,
+   "all_v1": 4,
+   "all_v2": 4,
+   "all_delta": 0
+  },
+  {
+   "person": "Varga Mihály",
+   "office": "Miniszterelnökséget vezető államtitkár",
+   "solo_v1": 1,
+   "solo_v2": 1,
+   "solo_delta": 0,
+   "all_v1": 5,
+   "all_v2": 5,
+   "all_delta": 0
+  },
+  {
+   "person": "Varga Mihály",
+   "office": "tárca nélküli miniszter (pénzügyi szervezetek)",
+   "solo_v1": 3,
+   "solo_v2": 3,
+   "solo_delta": 0,
+   "all_v1": 3,
+   "all_v2": 3,
+   "all_delta": 0
+  }
+ ],
+ "domains": [
+  {
+   "label": "Államigazgatás és alkotmányozás",
+   "v1": 754,
+   "v2": 788,
+   "delta": 34
+  },
+  {
+   "label": "Oktatás, egészségügy és szociális ügyek",
+   "v1": 360,
+   "v2": 374,
+   "delta": 14
+  },
+  {
+   "label": "Gazdaság, költségvetés és adók",
+   "v1": 663,
+   "v2": 675,
+   "delta": 12
+  },
+  {
+   "label": "Mezőgazdaság, vidék és környezet",
+   "v1": 187,
+   "v2": 193,
+   "delta": 6
+  },
+  {
+   "label": "EU-elnökség, kül- és nemzetpolitika",
+   "v1": 128,
+   "v2": 133,
+   "delta": 5
+  },
+  {
+   "label": "Belbiztonság és honvédelem",
+   "v1": 111,
+   "v2": 114,
+   "delta": 3
+  },
+  {
+   "label": "Fejlesztés, vagyon, közlekedés és energia",
+   "v1": 267,
+   "v2": 270,
+   "delta": 3
+  },
+  {
+   "label": "Válságkezelés (árvíz, vörösiszap)",
+   "v1": 38,
+   "v2": 38,
+   "delta": 0
+  }
+ ],
+ "decisions": [
+  {
+   "label": "Módosítás nélkül elfogadta",
+   "v1": 1073,
+   "v2": 1119,
+   "delta": 46
+  },
+  {
+   "label": "Levette / elnapolta / nem fogadta el",
+   "v1": 330,
+   "v2": 363,
+   "delta": 33
+  },
+  {
+   "label": "Megvitatta / tudomásul vette",
+   "v1": 943,
+   "v2": 929,
+   "delta": -14
+  },
+  {
+   "label": "Módosítással / feltétellel fogadta el",
+   "v1": 112,
+   "v2": 123,
+   "delta": 11
+  },
+  {
+   "label": "Két ülés között kiadható (utóegyeztetéssel)",
+   "v1": 50,
+   "v2": 51,
+   "delta": 1
+  }
+ ],
+ "people": {
+  "new_in_v2": [
+   {
+    "person": "Barsiné Pataki Etelka",
+    "category": "Kormánybiztos / biztos",
+    "office": "az EU Duna Régió Stratégiáért felelős kormánybiztos",
+    "meetings_count": 1,
+    "notable_context": "A 2011-es magyar EU-elnökség kiemelt Duna-stratégiájának kormánybiztosa"
+   },
+   {
+    "person": "Kara Ákos",
+    "category": "Képviselő / önkormányzati vezető",
+    "office": "Győr térségi országgyűlési képviselő",
+    "meetings_count": 1,
+    "notable_context": "Önkormányzati és idegenforgalmi adóval kapcsolatos módosító javaslatok"
+   },
+   {
+    "person": "Kármán András",
+    "category": "Államtitkár / szóvivő",
+    "office": "adó- és pénzügyi szabályozásért felelős államtitkár (2010–2011)",
+    "meetings_count": 1,
+    "notable_context": "Devizahiteles konstrukciók (árfolyamgát), adórendszer és banki tárgyalások"
+   },
+   {
+    "person": "Lámfalussy Sándor",
+    "category": "Gazdasági / tudományos szereplő",
+    "office": "nemzetközi közgazdász, „az euró atyja”",
+    "meetings_count": 1,
+    "notable_context": "Eurózóna-válság és gazdaságpolitikai konzultációk"
+   },
+   {
+    "person": "Láng Zsolt",
+    "category": "Képviselő / önkormányzati vezető",
+    "office": "Budapest II. kerület polgármestere, országgyűlési képviselő",
+    "meetings_count": 1,
+    "notable_context": "Önkormányzati törvénymódosító indítvány"
+   },
+   {
+    "person": "Olli Rehn",
+    "category": "Külföldi / EU-politikus",
+    "office": "az Európai Bizottság gazdasági és pénzügyi biztosa",
+    "meetings_count": 1,
+    "notable_context": "Túlzottdeficit-eljárás (EDP), konvergenciaprogram és hiánycél-egyeztetések"
+   },
+   {
+    "person": "Radimir Čačić",
+    "category": "Külföldi / EU-politikus",
+    "office": "Horvátország első miniszterelnök-helyettese és gazdasági minisztere",
+    "meetings_count": 1,
+    "notable_context": "MOL–INA ügy és a kaposvári közlekedési bírósági ítélet következményei (2012. nov.)"
+   },
+   {
+    "person": "Szájer József",
+    "category": "Képviselő / önkormányzati vezető",
+    "office": "európai parlamenti képviselő, az Alaptörvény Szövegezési Bizottságának vezetője",
+    "meetings_count": 1,
+    "notable_context": "EU-ügyek és az új Alaptörvény előkészítése"
+   },
+   {
+    "person": "Székely László",
+    "category": "Kormánybiztos / biztos",
+    "office": "az új Polgári Törvénykönyv kodifikációjáért felelős miniszteri biztos",
+    "meetings_count": 1,
+    "notable_context": "Az új Ptk. koncepciójának és normaszövegének bemutatása a Kormány előtt"
+   }
+  ],
+  "dropped_in_v2": [],
+  "meetings_changed": [
+   {
+    "person": "Varga Mihály",
+    "office": "Miniszterelnökséget vezető államtitkár (2010–2012. jún.), majd nemzetközi pénzügyi szervezetekért felelős tárca nélküli miniszter",
+    "v1": 18,
+    "v2": 79,
+    "delta": 61
+   },
+   {
+    "person": "Biró Marcel",
+    "office": "közigazgatási államtitkár (KIM, 2011 végétől)",
+    "v1": 6,
+    "v2": 43,
+    "delta": 37
+   },
+   {
+    "person": "Naszvadi György",
+    "office": "államháztartásért felelős államtitkár",
+    "v1": 82,
+    "v2": 103,
+    "delta": 21
+   },
+   {
+    "person": "Kovács Zoltán",
+    "office": "kormányzati kommunikációért, majd társadalmi kapcsolatokért felelős államtitkár",
+    "v1": 76,
+    "v2": 88,
+    "delta": 12
+   },
+   {
+    "person": "Molnár Ágnes",
+    "office": "fejlesztéspolitikai koordinációért felelős államtitkár (2010–2011)",
+    "v1": 22,
+    "v2": 30,
+    "delta": 8
+   },
+   {
+    "person": "Kontrát Károly",
+    "office": "parlamenti államtitkár",
+    "v1": 12,
+    "v2": 16,
+    "delta": 4
+   },
+   {
+    "person": "Németh Zsolt",
+    "office": "parlamenti államtitkár",
+    "v1": 43,
+    "v2": 47,
+    "delta": 4
+   },
+   {
+    "person": "Gottfried Péter",
+    "office": "a miniszterelnök európai uniós főtanácsadója",
+    "v1": 4,
+    "v2": 6,
+    "delta": 2
+   },
+   {
+    "person": "Halász János",
+    "office": "parlamenti államtitkár",
+    "v1": 15,
+    "v2": 17,
+    "delta": 2
+   },
+   {
+    "person": "Hoffmann Rózsa",
+    "office": "oktatásért / köznevelésért felelős államtitkár",
+    "v1": 6,
+    "v2": 8,
+    "delta": 2
+   },
+   {
+    "person": "Cséfalvay Zoltán",
+    "office": "stratégiáért felelős / parlamenti és gazdaságstratégiáért felelős államtitkár",
+    "v1": 9,
+    "v2": 10,
+    "delta": 1
+   },
+   {
+    "person": "Fazekas Sándor",
+    "office": "vidékfejlesztési miniszter",
+    "v1": 89,
+    "v2": 90,
+    "delta": 1
+   },
+   {
+    "person": "Fónagy János",
+    "office": "parlamenti államtitkár",
+    "v1": 4,
+    "v2": 5,
+    "delta": 1
+   },
+   {
+    "person": "Giró-Szász András",
+    "office": "kormányszóvivő (2011. szept. – 2012)",
+    "v1": 60,
+    "v2": 61,
+    "delta": 1
+   },
+   {
+    "person": "Győri Enikő",
+    "office": "EU-ügyekért felelős államtitkár",
+    "v1": 8,
+    "v2": 9,
+    "delta": 1
+   },
+   {
+    "person": "Hende Csaba",
+    "office": "honvédelmi miniszter",
+    "v1": 111,
+    "v2": 110,
+    "delta": -1
+   },
+   {
+    "person": "Illés Zoltán",
+    "office": "környezetügyért felelős államtitkár",
+    "v1": 9,
+    "v2": 10,
+    "delta": 1
+   },
+   {
+    "person": "Kardeván Endre",
+    "office": "élelmiszerlánc-felügyeletért és agrár-szakigazgatásért felelős államtitkár",
+    "v1": 3,
+    "v2": 4,
+    "delta": 1
+   },
+   {
+    "person": "Martonyi János",
+    "office": "külügyminiszter",
+    "v1": 88,
+    "v2": 87,
+    "delta": -1
+   },
+   {
+    "person": "Nagy Anna",
+    "office": "kormányszóvivő (2010–2011)",
+    "v1": 49,
+    "v2": 48,
+    "delta": -1
+   },
+   {
+    "person": "Orbán Viktor",
+    "office": "miniszterelnök",
+    "v1": 126,
+    "v2": 125,
+    "delta": -1
+   },
+   {
+    "person": "Papcsák Ferenc",
+    "office": "elszámoltatási és korrupcióellenes kormánybiztos (2010), zuglói polgármester, OGY-képviselő",
+    "v1": 2,
+    "v2": 3,
+    "delta": 1
+   },
+   {
+    "person": "Pintér Sándor",
+    "office": "belügyminiszter",
+    "v1": 116,
+    "v2": 115,
+    "delta": -1
+   },
+   {
+    "person": "Pleschinger Gyula",
+    "office": "adó- és pénzügyekért felelős államtitkár (2011–2012)",
+    "v1": 1,
+    "v2": 2,
+    "delta": 1
+   },
+   {
+    "person": "Rogán Antal",
+    "office": "az OGY Gazdasági és Informatikai Bizottságának elnöke, majd Fidesz-frakcióvezető (2012. jún.–), V. ker. polgármester",
+    "v1": 2,
+    "v2": 3,
+    "delta": 1
+   },
+   {
+    "person": "Rétvári Bence",
+    "office": "parlamenti államtitkár",
+    "v1": 17,
+    "v2": 18,
+    "delta": 1
+   },
+   {
+    "person": "Simicskó István",
+    "office": "parlamenti államtitkár (HM), majd sportért felelős államtitkár (EMMI, 2012 őszétől)",
+    "v1": 20,
+    "v2": 21,
+    "delta": 1
+   },
+   {
+    "person": "Soltész Miklós",
+    "office": "szociális, család- és ifjúságügyért felelős államtitkár",
+    "v1": 4,
+    "v2": 5,
+    "delta": 1
+   },
+   {
+    "person": "Szalai Annamária",
+    "office": "a Nemzeti Média- és Hírközlési Hatóság (NMHH) és a Médiatanács elnöke",
+    "v1": 3,
+    "v2": 2,
+    "delta": -1
+   },
+   {
+    "person": "Szász Károly",
+    "office": "a Pénzügyi Szervezetek Állami Felügyelete (PSZÁF) elnöke",
+    "v1": 2,
+    "v2": 3,
+    "delta": 1
+   },
+   {
+    "person": "Szócska Miklós",
+    "office": "egészségügyért felelős államtitkár",
+    "v1": 5,
+    "v2": 6,
+    "delta": 1
+   },
+   {
+    "person": "Tállai András",
+    "office": "önkormányzati államtitkár",
+    "v1": 6,
+    "v2": 7,
+    "delta": 1
+   },
+   {
+    "person": "Vígh László",
+    "office": "sportlétesítmény-fejlesztésért felelős kormánybiztos",
+    "v1": 2,
+    "v2": 3,
+    "delta": 1
+   },
+   {
+    "person": "Ángyán József",
+    "office": "parlamenti államtitkár (2010–2012. jan.)",
+    "v1": 17,
+    "v2": 18,
+    "delta": 1
+   }
+  ]
+ },
+ "places": [
+  {
+   "name": "Budapest",
+   "county": "Budapest",
+   "v1": 183,
+   "v2": 191,
+   "delta": 8,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Balatonakarattya",
+   "county": "Veszprém",
+   "v1": 0,
+   "v2": 1,
+   "delta": 1,
+   "status": "új a v2-ben"
+  },
+  {
+   "name": "Balatonvilágos",
+   "county": "Somogy",
+   "v1": 3,
+   "v2": 2,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Banka",
+   "county": "Borsod-Abaúj-Zemplén",
+   "v1": 1,
+   "v2": 0,
+   "delta": -1,
+   "status": "kiszűrve a v2-ben"
+  },
+  {
+   "name": "Bazsi",
+   "county": "Veszprém",
+   "v1": 1,
+   "v2": 0,
+   "delta": -1,
+   "status": "kiszűrve a v2-ben"
+  },
+  {
+   "name": "Csabdi",
+   "county": "Fejér",
+   "v1": 0,
+   "v2": 1,
+   "delta": 1,
+   "status": "új a v2-ben"
+  },
+  {
+   "name": "Csete",
+   "county": "Békés",
+   "v1": 1,
+   "v2": 0,
+   "delta": -1,
+   "status": "kiszűrve a v2-ben"
+  },
+  {
+   "name": "Devecser",
+   "county": "Veszprém",
+   "v1": 6,
+   "v2": 7,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Dunaújváros",
+   "county": "Fejér",
+   "v1": 4,
+   "v2": 3,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Forrás",
+   "county": "Békés",
+   "v1": 1,
+   "v2": 0,
+   "delta": -1,
+   "status": "kiszűrve a v2-ben"
+  },
+  {
+   "name": "Harta",
+   "county": "Bács-Kiskun",
+   "v1": 1,
+   "v2": 0,
+   "delta": -1,
+   "status": "kiszűrve a v2-ben"
+  },
+  {
+   "name": "Hortobágy",
+   "county": "Hajdú-Bihar",
+   "v1": 23,
+   "v2": 22,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Hódmezővásárhely",
+   "county": "Csongrád",
+   "v1": 0,
+   "v2": 1,
+   "delta": 1,
+   "status": "új a v2-ben"
+  },
+  {
+   "name": "Kapuvár",
+   "county": "Győr-Moson-Sopron",
+   "v1": 9,
+   "v2": 10,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Kecskemét",
+   "county": "Bács-Kiskun",
+   "v1": 10,
+   "v2": 9,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Makó",
+   "county": "Csongrád",
+   "v1": 0,
+   "v2": 1,
+   "delta": 1,
+   "status": "új a v2-ben"
+  },
+  {
+   "name": "Orosháza",
+   "county": "Békés",
+   "v1": 1,
+   "v2": 2,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Porpác",
+   "county": "Vas",
+   "v1": 1,
+   "v2": 2,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Szajol",
+   "county": "Jász-Nagykun-Szolnok",
+   "v1": 2,
+   "v2": 1,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Szeged",
+   "county": "Csongrád",
+   "v1": 4,
+   "v2": 5,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Sziget",
+   "county": "Szabolcs-Szatmár-Bereg",
+   "v1": 1,
+   "v2": 0,
+   "delta": -1,
+   "status": "kiszűrve a v2-ben"
+  },
+  {
+   "name": "Székesfehérvár",
+   "county": "Fejér",
+   "v1": 0,
+   "v2": 1,
+   "delta": 1,
+   "status": "új a v2-ben"
+  },
+  {
+   "name": "Vásárosnamény",
+   "county": "Szabolcs-Szatmár-Bereg",
+   "v1": 1,
+   "v2": 0,
+   "delta": -1,
+   "status": "kiszűrve a v2-ben"
+  }
+ ],
+ "countries": [
+  {
+   "name": "Norvégia",
+   "region": "EU és Nyugat-Európa",
+   "v1": 2,
+   "v2": 6,
+   "delta": 4,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Amerikai Egyesült Államok (USA)",
+   "region": "Amerika és Óceánia",
+   "v1": 11,
+   "v2": 8,
+   "delta": -3,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Horvátország",
+   "region": "Szomszédos országok",
+   "v1": 10,
+   "v2": 12,
+   "delta": 2,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Bulgária",
+   "region": "Közép- és Kelet-Európa (V4 / Balkán)",
+   "v1": 6,
+   "v2": 7,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Csehország",
+   "region": "Közép- és Kelet-Európa (V4 / Balkán)",
+   "v1": 2,
+   "v2": 1,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Franciaország",
+   "region": "EU és Nyugat-Európa",
+   "v1": 6,
+   "v2": 5,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Görögország",
+   "region": "EU és Nyugat-Európa",
+   "v1": 0,
+   "v2": 1,
+   "delta": 1,
+   "status": "új a v2-ben"
+  },
+  {
+   "name": "Koszovó",
+   "region": "Közép- és Kelet-Európa (V4 / Balkán)",
+   "v1": 3,
+   "v2": 2,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Kína",
+   "region": "Ázsia és Távol-Kelet",
+   "v1": 3,
+   "v2": 4,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Németország",
+   "region": "EU és Nyugat-Európa",
+   "v1": 16,
+   "v2": 15,
+   "delta": -1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Románia",
+   "region": "Szomszédos országok",
+   "v1": 12,
+   "v2": 13,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Svájc",
+   "region": "EU és Nyugat-Európa",
+   "v1": 6,
+   "v2": 7,
+   "delta": 1,
+   "status": "említésszám változott"
+  },
+  {
+   "name": "Írország",
+   "region": "EU és Nyugat-Európa",
+   "v1": 1,
+   "v2": 0,
+   "delta": -1,
+   "status": "kiszűrve a v2-ben"
+  }
+ ],
+ "top_fixed_meetings": [
+  {
+   "date_label": "2011-09-05..06",
+   "pages": 12,
+   "reconstructed_pages": 2,
+   "v1_garbled": 33,
+   "v2_hires_garbled": 26,
+   "v2_ai_garbled": 9,
+   "fixes": 64
+  },
+  {
+   "date_label": "2011-11-09",
+   "pages": 11,
+   "reconstructed_pages": 1,
+   "v1_garbled": 32,
+   "v2_hires_garbled": 11,
+   "v2_ai_garbled": 9,
+   "fixes": 52
+  },
+  {
+   "date_label": "2011-10-19",
+   "pages": 14,
+   "reconstructed_pages": 4,
+   "v1_garbled": 36,
+   "v2_hires_garbled": 14,
+   "v2_ai_garbled": 7,
+   "fixes": 49
+  },
+  {
+   "date_label": "2011-11-23",
+   "pages": 11,
+   "reconstructed_pages": 0,
+   "v1_garbled": 27,
+   "v2_hires_garbled": 17,
+   "v2_ai_garbled": 11,
+   "fixes": 45
+  },
+  {
+   "date_label": "2011-09-11",
+   "pages": 8,
+   "reconstructed_pages": 0,
+   "v1_garbled": 21,
+   "v2_hires_garbled": 15,
+   "v2_ai_garbled": 9,
+   "fixes": 43
+  },
+  {
+   "date_label": "2011-11-02",
+   "pages": 13,
+   "reconstructed_pages": 1,
+   "v1_garbled": 29,
+   "v2_hires_garbled": 12,
+   "v2_ai_garbled": 9,
+   "fixes": 41
+  },
+  {
+   "date_label": "2012-11-07",
+   "pages": 15,
+   "reconstructed_pages": 0,
+   "v1_garbled": 4,
+   "v2_hires_garbled": 11,
+   "v2_ai_garbled": 3,
+   "fixes": 41
+  },
+  {
+   "date_label": "2011-08-31",
+   "pages": 10,
+   "reconstructed_pages": 3,
+   "v1_garbled": 27,
+   "v2_hires_garbled": 6,
+   "v2_ai_garbled": 4,
+   "fixes": 40
+  },
+  {
+   "date_label": "2012-12-19",
+   "pages": 13,
+   "reconstructed_pages": 0,
+   "v1_garbled": 5,
+   "v2_hires_garbled": 14,
+   "v2_ai_garbled": 4,
+   "fixes": 40
+  },
+  {
+   "date_label": "2011-07-06",
+   "pages": 9,
+   "reconstructed_pages": 4,
+   "v1_garbled": 30,
+   "v2_hires_garbled": 14,
+   "v2_ai_garbled": 4,
+   "fixes": 39
+  },
+  {
+   "date_label": "2011-09-14",
+   "pages": 6,
+   "reconstructed_pages": 1,
+   "v1_garbled": 16,
+   "v2_hires_garbled": 7,
+   "v2_ai_garbled": 4,
+   "fixes": 39
+  },
+  {
+   "date_label": "2011-11-30",
+   "pages": 13,
+   "reconstructed_pages": 3,
+   "v1_garbled": 38,
+   "v2_hires_garbled": 16,
+   "v2_ai_garbled": 10,
+   "fixes": 39
+  },
+  {
+   "date_label": "2011-10-25",
+   "pages": 10,
+   "reconstructed_pages": 1,
+   "v1_garbled": 23,
+   "v2_hires_garbled": 6,
+   "v2_ai_garbled": 3,
+   "fixes": 38
+  },
+  {
+   "date_label": "2011-09-28",
+   "pages": 8,
+   "reconstructed_pages": 2,
+   "v1_garbled": 20,
+   "v2_hires_garbled": 13,
+   "v2_ai_garbled": 7,
+   "fixes": 37
+  },
+  {
+   "date_label": "2011-11-16",
+   "pages": 14,
+   "reconstructed_pages": 2,
+   "v1_garbled": 29,
+   "v2_hires_garbled": 16,
+   "v2_ai_garbled": 11,
+   "fixes": 36
+  }
+ ],
+ "sample_corrections": [
+  {
+   "date_label": "2010-05-31",
+   "pdf_page": 1,
+   "category": "Személynév",
+   "before": "Gál András ipvente",
+   "after": "Gál András Levente"
+  },
+  {
+   "date_label": "2010-05-31",
+   "pdf_page": 1,
+   "category": "Személynév",
+   "before": "Fellegi Tamágy",
+   "after": "Fellegi Tamás"
+  },
+  {
+   "date_label": "2010-05-31",
+   "pdf_page": 1,
+   "category": "Személynév",
+   "before": "Kováli ögltánz",
+   "after": "Kovács Zoltán"
+  },
+  {
+   "date_label": "2010-05-31",
+   "pdf_page": 2,
+   "category": "OCR-betűhiba",
+   "before": "tájákoztágíást.",
+   "after": "tájékoztatást."
+  },
+  {
+   "date_label": "2010-06-05",
+   "pdf_page": 3,
+   "category": "Tisztség / intézmény",
+   "before": "nemzstüketeszsáhíminiszter",
+   "after": "nemzeti fejlesztési miniszter"
+  },
+  {
+   "date_label": "2010-06-05",
+   "pdf_page": 3,
+   "category": "Személynév",
+   "before": "Martonyjgtáttagi",
+   "after": "Martonyi János"
+  },
+  {
+   "date_label": "2010-06-05",
+   "pdf_page": 3,
+   "category": "Személynév",
+   "before": "Fazelgásízájtdor",
+   "after": "Fazekas Sándor"
+  },
+  {
+   "date_label": "2010-06-05",
+   "pdf_page": 3,
+   "category": "Tisztség / intézmény",
+   "before": "belügumittáziot",
+   "after": "belügyminiszter"
+  },
+  {
+   "date_label": "2010-06-05",
+   "pdf_page": 3,
+   "category": "Személynév",
+   "before": "Hende Csabadh,",
+   "after": "Hende Csaba"
+  },
+  {
+   "date_label": "2010-06-06..07",
+   "pdf_page": 5,
+   "category": "Tisztség / intézmény",
+   "before": "nemzőgöthilesstés miniszter",
+   "after": "nemzeti fejlesztési miniszter"
+  },
+  {
+   "date_label": "2010-06-06..07",
+   "pdf_page": 5,
+   "category": "Tisztség / intézmény",
+   "before": "nekizetsáztasáyi minfézter",
+   "after": "nemzetgazdasági miniszter"
+  },
+  {
+   "date_label": "2010-06-06..07",
+   "pdf_page": 5,
+   "category": "Személynév",
+   "before": "Gál Andrágfhevéséső",
+   "after": "Gál András Levente"
+  },
+  {
+   "date_label": "2010-06-06..07",
+   "pdf_page": 5,
+   "category": "Személynév",
+   "before": "Nasztóziőts HÖLGY",
+   "after": "Naszvadi György"
+  },
+  {
+   "date_label": "2010-06-06..07",
+   "pdf_page": 5,
+   "category": "Személynév",
+   "before": "Fazekas Sárjdhar",
+   "after": "Fazekas Sándor"
+  },
+  {
+   "date_label": "2010-06-06..07",
+   "pdf_page": 5,
+   "category": "Személynév",
+   "before": "Szijjáttó PEgéh",
+   "after": "Szijjártó Péter"
+  },
+  {
+   "date_label": "2010-06-09",
+   "pdf_page": 9,
+   "category": "Személynév",
+   "before": "Gál Andüőb ÉVE Közigazgatási",
+   "after": "Gál András Levente Közigazgatási"
+  },
+  {
+   "date_label": "2010-06-09",
+   "pdf_page": 9,
+   "category": "Tisztség / intézmény",
+   "before": "SAbelüssíműthiszter",
+   "after": "belügyminiszter"
+  },
+  {
+   "date_label": "2010-06-09",
+   "pdf_page": 9,
+   "category": "Személynév",
+   "before": "Fazekas S$titkor",
+   "after": "Fazekas Sándor"
+  },
+  {
+   "date_label": "2010-06-09",
+   "pdf_page": 9,
+   "category": "Személynév",
+   "before": "Kovika zataom",
+   "after": "Kovács Zoltán"
+  },
+  {
+   "date_label": "2010-06-15",
+   "pdf_page": 11,
+   "category": "Személynév",
+   "before": "Nagy Annasöm kormányszóvivő",
+   "after": "Nagy Anna kormányszóvivő"
+  },
+  {
+   "date_label": "2010-06-15",
+   "pdf_page": 11,
+   "category": "Tisztség / intézmény",
+   "before": "fejlesztőáííiniszter",
+   "after": "fejlesztési miniszter"
+  },
+  {
+   "date_label": "2010-06-15",
+   "pdf_page": 11,
+   "category": "Tisztség / intézmény",
+   "before": "belügynélhisíte",
+   "after": "belügyminiszter"
+  },
+  {
+   "date_label": "2010-06-15",
+   "pdf_page": 11,
+   "category": "Személynév",
+   "before": "Fellegi Tamág,",
+   "after": "Fellegi Tamás"
+  },
+  {
+   "date_label": "2010-06-15",
+   "pdf_page": 11,
+   "category": "Személynév",
+   "before": "Ángyáty TÖZBB",
+   "after": "Ángyán József"
+  },
+  {
+   "date_label": "2010-06-15",
+   "pdf_page": 12,
+   "category": "Vízjel alatti / képi újraolvasás",
+   "before": "Napirend előtt Martonyi János tájékoztatta a Kormányt a kirgiz-üzbég válságról. Matolcsy György tájékoztatást adott a Kormány számára az ECOFIN Task F",
+   "after": "2 Napirend előtt Martonyi János tájékoztatta a Kormányt a kirgiz-üzbég válságról. Matolcsy György tájékoztatást adott a Kormány számára az ECOFIN Task"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 17,
+   "category": "Személynév",
+   "before": "Miszvadit ött NemMedjeazdasági Minisztérium",
+   "after": "Naszvadi György Nemzetgazdasági Minisztérium"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 17,
+   "category": "Tisztség / intézmény",
+   "before": "SZözigazgatási és Igazságügyi Minisztérium",
+   "after": "Közigazgatási és Igazságügyi Minisztérium"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 17,
+   "category": "Tisztség / intézmény",
+   "before": "ejlesztésíííhiniszter",
+   "after": "fejlesztési miniszter"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 17,
+   "category": "Személynév",
+   "before": "Gál Andrábeveties?",
+   "after": "Gál András Levente"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 17,
+   "category": "Személynév",
+   "before": "Réthelyi Mikló,",
+   "after": "Réthelyi Miklós"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 20,
+   "category": "Jogszabályi hivatkozás",
+   "before": "jogállásárólíós gizdáikogítsá\nszóló 2008. évi CV. törvény",
+   "after": "jogállásáról és gazdálkodásáról\nszóló 2008. évi CV. törvény"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 20,
+   "category": "Jogszabályi hivatkozás",
+   "before": "1992. évi XXXVIII. törvénfSzegtb;",
+   "after": "1992. évi XXXVIII. törvény és egyéb"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 23,
+   "category": "Tisztség / intézmény",
+   "before": "közigazgatási és igazgágügytinisztésggjekoztas Kormányt",
+   "after": "közigazgatási és igazságügyi miniszter tájékoztatta a Kormányt"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 23,
+   "category": "OCR-betűhiba",
+   "before": "gázártámogatásY rendszert",
+   "after": "gázártámogatási rendszert"
+  },
+  {
+   "date_label": "2010-06-30",
+   "pdf_page": 23,
+   "category": "OCR-betűhiba",
+   "before": "meg kel! vizsgálni",
+   "after": "meg kell vizsgálni"
+  },
+  {
+   "date_label": "2010-07-07",
+   "pdf_page": 25,
+   "category": "Személynév",
+   "before": "vötijártöstáher S gintézyrelnöki biztos",
+   "after": "Szijjártó Péter miniszterelnöki biztos"
+  },
+  {
+   "date_label": "2010-07-07",
+   "pdf_page": 25,
+   "category": "Jogszabályi hivatkozás",
+   "before": "Az 1992. évi LXIII. törvény 19\"A. §-a",
+   "after": "Az 1992. évi LXIII. törvény 19/A. §-a"
+  },
+  {
+   "date_label": "2010-07-07",
+   "pdf_page": 25,
+   "category": "Személynév",
+   "before": "Gál ÁRRSSÉgyeüts jZzigazgatási",
+   "after": "Gál András Levente Közigazgatási"
+  },
+  {
+   "date_label": "2010-07-07",
+   "pdf_page": 25,
+   "category": "Tisztség / intézmény",
+   "before": "nemzőigbzttemásb jinisztögján,",
+   "after": "nemzetgazdasági miniszter"
+  },
+  {
+   "date_label": "2010-07-07",
+   "pdf_page": 25,
+   "category": "Személynév",
+   "before": "Kövésszöpűsim GMR ösbazgatási",
+   "after": "Kovács Zoltán Közigazgatási"
+  },
+  {
+   "date_label": "2010-07-07",
+   "pdf_page": 25,
+   "category": "Személynév",
+   "before": "Fazekas Sápéty",
+   "after": "Fazekas Sándor"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 29,
+   "category": "Személynév",
+   "before": "gétjártóstzáter S zinzterelnöki biztos",
+   "after": "Szijjártó Péter miniszterelnöki biztos"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 29,
+   "category": "Személynév",
+   "before": "Gál ARRASÉSNEOhs Zözigazgatási",
+   "after": "Gál András Levente Közigazgatási"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 29,
+   "category": "Személynév",
+   "before": "Fazekas Sápdíny",
+   "after": "Fazekas Sándor"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 29,
+   "category": "Személynév",
+   "before": "Varga Mátiálg",
+   "after": "Varga Mihály"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 30,
+   "category": "Tisztség / intézmény",
+   "before": "Előterjesztő: kövígazgatási és igazságügyi miniszter",
+   "after": "Előterjesztő: közigazgatási és igazságügyi miniszter"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 30,
+   "category": "Jogszabályi hivatkozás",
+   "before": "274/2006. (XII. 23.£RÓhu. ren Ngdrú fűsításáról",
+   "after": "274/2006. (XII. 23.) Korm. rendelet módosításáról"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 30,
+   "category": "Tisztség / intézmény",
+   "before": "nemzeti fejlesztési rtűlsöter",
+   "after": "nemzeti fejlesztési miniszter"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 30,
+   "category": "Tisztség / intézmény",
+   "before": "vigálfej KÉgteai minisztög",
+   "after": "vidékfejlesztési miniszter"
+  },
+  {
+   "date_label": "2010-07-14",
+   "pdf_page": 30,
+   "category": "OCR-betűhiba",
+   "before": "tartalmi gövetelményeiről",
+   "after": "tartalmi követelményeiről"
+  },
+  {
+   "date_label": "2010-07-20",
+   "pdf_page": 33,
+   "category": "Személynév",
+   "before": "Szijjágtenpekééne Tfh zteralnőki biztos",
+   "after": "Szijjártó Péter miniszterelnöki biztos"
+  },
+  {
+   "date_label": "2010-07-20",
+   "pdf_page": 33,
+   "category": "Személynév",
+   "before": "Kovács SZOT h. GXözigazgatási",
+   "after": "Kovács Zoltán Közigazgatási"
+  },
+  {
+   "date_label": "2010-07-20",
+   "pdf_page": 33,
+   "category": "Személynév",
+   "before": "Gál AndráStByentész",
+   "after": "Gál András Levente"
+  },
+  {
+   "date_label": "2010-07-20",
+   "pdf_page": 33,
+   "category": "Személynév",
+   "before": "Fazekas Ságéb,",
+   "after": "Fazekas Sándor"
+  },
+  {
+   "date_label": "2010-07-20",
+   "pdf_page": 34,
+   "category": "Tisztség / intézmény",
+   "before": "nemzeti erőforrás\nminiszter",
+   "after": "nemzeti erőforrás miniszter"
+  },
+  {
+   "date_label": "2010-07-20",
+   "pdf_page": 37,
+   "category": "OCR-betűhiba",
+   "before": "minél telicsebb körű",
+   "after": "minél teljesebb körű"
+  },
+  {
+   "date_label": "2010-07-20",
+   "pdf_page": 37,
+   "category": "Tisztség / intézmény",
+   "before": "nemzetgazdasági\nminiszter",
+   "after": "nemzetgazdasági miniszter"
+  },
+  {
+   "date_label": "2010-07-28",
+   "pdf_page": 39,
+   "category": "Személynév",
+   "before": "Naszv KIDEYALOY a Memzetgazdasági Minisztérium",
+   "after": "Naszvadi György Nemzetgazdasági Minisztérium"
+  },
+  {
+   "date_label": "2010-07-28",
+   "pdf_page": 39,
+   "category": "Személynév",
+   "before": "Halász Játtéj, S Nemzeti Erőforrás",
+   "after": "Halász János Nemzeti Erőforrás"
+  },
+  {
+   "date_label": "2010-07-28",
+   "pdf_page": 39,
+   "category": "Személynév",
+   "before": "Kovács Zoltásss",
+   "after": "Kovács Zoltán"
+  },
+  {
+   "date_label": "2010-07-28",
+   "pdf_page": 39,
+   "category": "Személynév",
+   "before": "Fazekas Sándhr",
+   "after": "Fazekas Sándor"
+  },
+  {
+   "date_label": "2010-07-28",
+   "pdf_page": 40,
+   "category": "Vízjel alatti / képi újraolvasás",
+   "before": "2 Napirend előtt mietente Ész kormányülés a nyári időszakban is. A következő kormányülésre augusztus 11-én kerül sor, szükség esetén konzultáció tartá",
+   "after": "2 Napirend előtt Hetente lesz kormányülés a nyári időszakban is. A következő kormányülésre augusztus 11-én kerül sor, szükség esetén konzultáció tartá"
+  },
+  {
+   "date_label": "2010-08-11",
+   "pdf_page": 43,
+   "category": "Személynév",
+   "before": "Robákógféyeses ua, Görmánybiztos",
+   "after": "Robák Ferenc kormánybiztos"
+  },
+  {
+   "date_label": "2010-08-11",
+   "pdf_page": 43,
+   "category": "Személynév",
+   "before": "Papcsák Féféne \"SE kormánybiztos",
+   "after": "Papcsák Ferenc kormánybiztos"
+  },
+  {
+   "date_label": "2010-08-11",
+   "pdf_page": 43,
+   "category": "Személynév",
+   "before": "Cséfalvay Zol jé",
+   "after": "Cséfalvay Zoltán"
+  },
+  {
+   "date_label": "2010-08-11",
+   "pdf_page": 45,
+   "category": "Tisztség / intézmény",
+   "before": "Előterjesztő .\"Nűghék fejlesztési miniszter",
+   "after": "Előterjesztő: vidékfejlesztési miniszter"
+  },
+  {
+   "date_label": "2010-08-11",
+   "pdf_page": 47,
+   "category": "Tisztség / intézmény",
+   "before": "Államtitkári Ertekezletre",
+   "after": "Államtitkári Értekezletre"
+  },
+  {
+   "date_label": "2010-08-24",
+   "pdf_page": 49,
+   "category": "Személynév",
+   "before": "GASTtte Sötentee koz) tazgatási",
+   "after": "Gál András Levente Közigazgatási"
+  },
+  {
+   "date_label": "2010-08-24",
+   "pdf_page": 49,
+   "category": "Személynév",
+   "before": "fömács Söhan ii Közígözgatási",
+   "after": "Kovács Zoltán Közigazgatási"
+  },
+  {
+   "date_label": "2010-08-24",
+   "pdf_page": 49,
+   "category": "Személynév",
+   "before": "Nagy Anfigsn 5 kormányszóvivő",
+   "after": "Nagy Anna kormányszóvivő"
+  },
+  {
+   "date_label": "2010-08-24",
+   "pdf_page": 49,
+   "category": "Személynév",
+   "before": "Matolcsy Györgélh",
+   "after": "Matolcsy György"
+  },
+  {
+   "date_label": "2010-08-24",
+   "pdf_page": 49,
+   "category": "Személynév",
+   "before": "Szijjégib PStáBa",
+   "after": "Szijjártó Péter"
+  },
+  {
+   "date_label": "2010-08-24",
+   "pdf_page": 50,
+   "category": "Tisztség / intézmény",
+   "before": "nemzeti fejlesztésrfátuis7Féngair",
+   "after": "nemzeti fejlesztési miniszter"
+  }
+ ]
+}

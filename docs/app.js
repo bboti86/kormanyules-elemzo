@@ -644,6 +644,212 @@
     renderCountries();
   }
 
+  /* ------------------------------------------------------------------------
+     8/b. „Mit változtatott az AI-javítás?” – csak az AI-javított (v2) nézetben
+     ------------------------------------------------------------------------ */
+  let aiChanges = null;
+  let aiChangesLoading = false;
+  const fmtNum = (n) =>
+    typeof n === 'number'
+      ? n.toLocaleString('hu-HU', { maximumFractionDigits: 2, useGrouping: 'always' }).replace(/\u00a0/g, ' ')
+      : escapeHtml(String(n));
+  const fmtDelta = (d) => {
+    const cls = d > 0 ? 'delta-up' : d < 0 ? 'delta-down' : 'delta-zero';
+    const txt = (d > 0 ? '+' : d < 0 ? '−' : '±') + fmtNum(Math.abs(d));
+    return '<span class="delta-pill ' + cls + '">' + txt + '</span>';
+  };
+  const setHtml = (id, html) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  };
+
+  function renderAiSamples() {
+    if (!aiChanges) return;
+    const qEl = document.getElementById('ai-sample-search');
+    const cEl = document.getElementById('ai-sample-cat');
+    const q = stripAccents((qEl ? qEl.value : '').trim());
+    const c = cEl ? cEl.value : 'all';
+    const rows = aiChanges.sample_corrections.filter((s) => {
+      if (c !== 'all' && s.category !== c) return false;
+      if (!q) return true;
+      return stripAccents(s.before + ' ' + s.after + ' ' + s.category + ' ' + s.date_label).includes(q);
+    });
+    setHtml(
+      'ai-sample-summary',
+      'Megjelenítve: <strong>' + rows.length + ' minta</strong> (összesen ' + aiChanges.sample_corrections.length +
+        ' a naplóból; a teljes napló ' + fmtNum(aiChanges.ocr_quality.total_logged_improvements) + ' javítást tartalmaz)'
+    );
+    setHtml(
+      'ai-sample-tbody',
+      rows
+        .map(
+          (s) =>
+            '<tr><td class="nowrap">' + escapeHtml(s.date_label) + '<br /><small>' + s.pdf_page + '. oldal</small></td>' +
+            '<td><span class="mini-tag">' + escapeHtml(s.category) + '</span></td>' +
+            '<td class="ai-before">' + escapeHtml(s.before) + '</td>' +
+            '<td class="ai-after">' + escapeHtml(s.after) + '</td></tr>'
+        )
+        .join('')
+    );
+  }
+
+  function renderAiChanges(d) {
+    const q = d.ocr_quality;
+    const card = (val, label) =>
+      '<div class="ai-kpi-card"><div class="ai-kpi-value">' + val + '</div><div class="ai-kpi-label">' + label + '</div></div>';
+    setHtml(
+      'ai-quality-cards',
+      card(fmtNum(q.v1_98dpi_garbled_lines) + ' → ' + fmtNum(q.v2_ai_corrected_garbled_lines),
+        'torzult (olvashatatlan) OCR-sor<br /><span class="delta-pill delta-up">−' + fmtNum(q.garbled_lines_reduction_pct) + '%</span>') +
+        card(fmtNum(q.total_logged_improvements), 'naplózott szövegjavítás<br />(' + fmtNum(q.distinct_ai_phrase_rules) + ' AI-kifejezésszabály)') +
+        card(fmtNum(q.visually_reconstructed_pages), 'szkennelt oldal képi újraolvasása<br />(vízjel alatti szöveg)') +
+        card(
+          fmtNum(d.kpi_deltas[0].v1) + ' → ' + fmtNum(d.kpi_deltas[0].v2),
+          'felismert napirendi téma ' + fmtDelta(d.kpi_deltas[0].delta)
+        ) +
+        card(fmtNum(d.people.new_in_v2.length), 'új személy a „Ki kicsoda” listában<br />' + fmtDelta(d.people.new_in_v2.length))
+    );
+
+    let lastGroup = '';
+    setHtml(
+      'ai-kpi-tbody',
+      d.kpi_deltas
+        .map((k) => {
+          let head = '';
+          if (k.group !== lastGroup) {
+            lastGroup = k.group;
+            head = '<tr class="ai-group-row"><td colspan="4">' + escapeHtml(k.group) + '</td></tr>';
+          }
+          const unit = k.unit ? ' ' + escapeHtml(k.unit) : '';
+          const pct = k.delta_pct !== null && k.delta !== 0 ? ' <small>(' + (k.delta_pct > 0 ? '+' : '') + fmtNum(k.delta_pct) + '%)</small>' : '';
+          return (
+            head + '<tr><td>' + escapeHtml(k.metric) + '</td><td class="num-col">' + fmtNum(k.v1) + unit +
+            '</td><td class="num-col"><strong>' + fmtNum(k.v2) + unit + '</strong></td><td class="num-col">' +
+            fmtDelta(k.delta) + pct + '</td></tr>'
+          );
+        })
+        .join('')
+    );
+
+    setHtml(
+      'ai-cat-tbody',
+      d.ocr_categories
+        .map((c) => '<tr><td>' + escapeHtml(c.category) + '</td><td class="num-col"><strong>' + fmtNum(c.count) + '</strong></td></tr>')
+        .join('')
+    );
+
+    const ocrYear = {};
+    d.ocr_by_year.forEach((y) => (ocrYear[y.year] = y));
+    setHtml(
+      'ai-year-tbody',
+      d.topics_by_year
+        .map((y) => {
+          const o = ocrYear[y.year] || {};
+          return (
+            '<tr><td><strong>' + y.year + '</strong></td><td class="num-col">' + fmtNum(y.v1) + ' → ' + fmtNum(y.v2) + ' ' +
+            fmtDelta(y.delta) + '</td><td class="num-col">' + fmtNum(o.fixes || 0) + '</td><td class="num-col">' +
+            fmtNum(o.v1_garbled || 0) + ' → ' + fmtNum(o.v2_ai_garbled || 0) + '</td><td class="num-col">' +
+            fmtNum(o.reconstructed_pages || 0) + '</td></tr>'
+          );
+        })
+        .join('')
+    );
+
+    const catSel = document.getElementById('ai-sample-cat');
+    if (catSel && catSel.options.length <= 1) {
+      Array.from(new Set(d.sample_corrections.map((s) => s.category))).forEach((c) => {
+        const o = document.createElement('option');
+        o.value = c;
+        o.textContent = c;
+        catSel.appendChild(o);
+      });
+    }
+    renderAiSamples();
+
+    setHtml(
+      'ai-members-tbody',
+      d.members
+        .filter((m) => m.all_delta !== 0 || m.solo_delta !== 0)
+        .map(
+          (m) =>
+            '<tr><td><strong>' + escapeHtml(m.person) + '</strong></td><td>' + escapeHtml(m.office) + '</td><td class="num-col">' +
+            fmtNum(m.solo_v1) + ' → ' + fmtNum(m.solo_v2) + '</td><td class="num-col">' + fmtNum(m.all_v1) + ' → ' +
+            fmtNum(m.all_v2) + '</td><td class="num-col">' + fmtDelta(m.all_delta) + '</td></tr>'
+        )
+        .join('')
+    );
+
+    const p = d.people;
+    setHtml(
+      'ai-people-intro',
+      'Az AI-javított szövegben <strong>' + p.new_in_v2.length + ' új személyt</strong> sikerült azonosítani, ' +
+        (p.dropped_in_v2.length ? p.dropped_in_v2.length + ' név kiesett, ' : 'egyetlen korábbi név sem esett ki, ') +
+        'és <strong>' + p.meetings_changed.length + ' személynél</strong> változott, hány ülés jegyzőkönyvében szerepel ' +
+        '(jellemzően mert a sima OCR-ben torzult a neve, pl. „Fellegi Tamágy”).'
+    );
+    setHtml(
+      'ai-newpeople-tbody',
+      p.new_in_v2
+        .map((r) => '<tr><td><strong>' + escapeHtml(r.person) + '</strong></td><td>' + escapeHtml(r.office) + '</td></tr>')
+        .join('')
+    );
+    setHtml(
+      'ai-changedpeople-tbody',
+      p.meetings_changed
+        .map(
+          (r) =>
+            '<tr><td><strong>' + escapeHtml(r.person) + '</strong><br /><small>' + escapeHtml(r.office) + '</small></td>' +
+            '<td class="num-col">' + r.v1 + ' → ' + r.v2 + '</td><td class="num-col">' + fmtDelta(r.delta) + '</td></tr>'
+        )
+        .join('')
+    );
+
+    const geoRows = (list, areaKey) =>
+      list
+        .map(
+          (r) =>
+            '<tr><td><strong>' + escapeHtml(r.name) + '</strong><br /><small>' + escapeHtml(r[areaKey] || '') + '</small></td>' +
+            '<td><span class="mini-tag ' + (r.status.indexOf('új') === 0 ? 'tag-new' : r.status.indexOf('kiszűrve') === 0 ? 'tag-gone' : '') +
+            '">' + escapeHtml(r.status) + '</span></td><td class="num-col">' + r.v1 + ' → ' + r.v2 + ' ' + fmtDelta(r.delta) + '</td></tr>'
+        )
+        .join('');
+    setHtml('ai-places-tbody', geoRows(d.places, 'county'));
+    setHtml('ai-countries-tbody', geoRows(d.countries, 'region'));
+
+    setHtml(
+      'ai-topmeetings-tbody',
+      d.top_fixed_meetings
+        .map(
+          (m) =>
+            '<tr><td><strong>' + escapeHtml(m.date_label) + '</strong></td><td class="num-col">' + m.pages + '</td><td class="num-col">' +
+            m.reconstructed_pages + '</td><td class="num-col">' + m.v1_garbled + ' → ' + m.v2_hires_garbled + ' → <strong>' +
+            m.v2_ai_garbled + '</strong></td><td class="num-col"><strong>' + m.fixes + '</strong></td></tr>'
+        )
+        .join('')
+    );
+  }
+
+  function loadAiChanges() {
+    if (aiChanges) return;
+    if (aiChangesLoading) return;
+    aiChangesLoading = true;
+    fetch('data_v2/ai_changes_summary.json')
+      .then((r) => r.json())
+      .then((d) => {
+        aiChanges = d;
+        renderAiChanges(d);
+      })
+      .catch(() => setHtml('ai-quality-cards', '<p>Nem sikerült betölteni az AI-változás kimutatást.</p>'))
+      .finally(() => {
+        aiChangesLoading = false;
+      });
+  }
+
+  ['ai-sample-search', 'ai-sample-cat'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(id === 'ai-sample-cat' ? 'change' : 'input', renderAiSamples);
+  });
+
   function setOcrEdition(edition, persist) {
     const ed = edition === 'v2' ? 'v2' : 'v1';
     currentEdition = ed;
@@ -660,7 +866,7 @@
     if (editionStatusEl) {
       if (ed === 'v2') {
         editionStatusEl.innerHTML =
-          'Aktív nézet: <strong>AI-feljavított OCR (v2 · 185–200 DPI + 90 képi oldalrekonstrukció + AI-lektorálás)</strong> — mind a 19 diagram, letölthető CSV és keresőtáblázat a javított adatforrásból töltődik be.';
+          'Aktív nézet: <strong>AI-feljavított OCR (v2 · 185–200 DPI + 90 képi oldalrekonstrukció + AI-lektorálás)</strong> — mind a 19 diagram, letölthető CSV és keresőtáblázat a javított adatforrásból töltődik be. <a href="#ai-valtozasok">Mit változtatott az AI-javítás? →</a>';
       } else {
         editionStatusEl.innerHTML =
           'Aktív nézet: <strong>Sima OCR (v1 · eredeti 98 DPI alapszöveg)</strong> — ugyanezek a diagramok egyetlen kattintással átválthatók az AI-feljavított <code>v2</code> adatforrásra.';
@@ -718,6 +924,7 @@
 
     // 6. Interaktív táblázatok és kereső adatforrásának betöltése
     loadEditionDatasets(ed);
+    if (ed === 'v2') loadAiChanges();
   }
 
   editionButtons.forEach((btn) => {

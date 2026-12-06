@@ -74,15 +74,17 @@ kormanyules-elemzo/
 │   ├── extract_four_extras.py       #   határidők, zárt 2000/3000-es határozatok, napirend előtt, milliárdok
 │   ├── extract_entities_geo_countries.py # Ki kicsoda (116 fő), magyar települések (88 db) és külföldi országok (44 db)
 │   ├── build_sqlite_db.py           #   SQLite + FTS5 teljes szöveges és analitikai adatbázis (33 tábla)
-│   ├── build_web_data.py            #   ábrák és kereső-adatok másolása a docs/ alá
+│   ├── build_web_data.py            #   ábrák és kereső-adatok másolása a docs/ (és docs/assets_v2) alá
+│   ├── build_ai_changes_report.py   #   v1 vs. v2 kimenetek összevetése („Mit változtatott az AI-javítás?”)
 │   ├── plot_idovonal_ggplot.R       #   1. ábra
 │   ├── plot_kormanytagok_ggplot.R   #   3–4. ábra
 │   ├── plot_deep_analytics_ggplot.R #   2., 5–9. ábra
 │   ├── plot_extremes_and_costs_ggplot.R # 10–13. ábra
 │   ├── plot_four_extras_ggplot.R    #   14–17. ábra
 │   ├── plot_geo_and_countries_ggplot.R  # 18–19. ábra (Magyarország-hőtérkép + külföldi országok térképe)
-│   ├── plot_ocr_v2_comparison_ggplot.R  # v1 vs. v2 OCR minőség-összevető ábra
-│   ├── *.png / *.svg / *.csv        #   generált ábrák és statisztikai táblák
+│   ├── plot_ai_changes_ggplot.R     #   20. ábra (az AI-javítás hatása a fő mutatókra és kormánytagokra)
+│   ├── plot_ocr_v2_comparison_ggplot.R  # 21. ábra (v1 vs. v2 OCR minőség-összevető ábra)
+│   ├── *.png / *.svg / *.csv        #   generált ábrák és statisztikai táblák (elemzes/ és elemzes/v2/)
 │   └── README.md
 ├── mcp_server/                      # AI / Model Context Protocol (MCP) szerver
 │   ├── kormanyules_mcp_server.py    #   15 lekérdező tool + 2 resource (v1 + párhuzamos v2 keresés)
@@ -98,14 +100,15 @@ kormanyules-elemzo/
 │   ├── hungary_settlements_gazetteer.json.gz          # Magyar települések GPS-koordinátái és megyéi
 │   ├── cover_hires_ocr.json                           # 200 DPI címlapi OCR-korpusz
 │   ├── structured_meetings_2010_2012.json             # strukturált ülés- és napirendi adatok (v1)
+│   ├── structured_meetings_2010_2012_v2.json          # strukturált ülés- és napirendi adatok (v2)
 │   ├── orban_kormany_javadalmazas_2010_2026.json      # törvényi illetmények és KSH átlagbérek (2010–2026)
 │   ├── kormanyulesek.sqlite                           # v1 + összes analitikai tábla SQLite FTS5 adatbázis (33 tábla)
 │   ├── kormanyulesek_v2.sqlite                        # v2 AI-javított SQLite FTS5 adatbázis
 │   └── manifest.json                                  # forrás-PDF-ek listája és URL-jei
-├── docs/                            # GitHub Pages weboldal
+├── docs/                            # GitHub Pages weboldal (kapcsolható v1 sima OCR ↔ v2 AI-javított OCR)
 │   ├── index.html · index.css · app.js
-│   ├── assets/                      #   19 weboldali ábra (+ v2 jelentés ábra) PNG/SVG és összes CSV adattábla
-│   └── data/                        #   meetings_explorer, extremes_summary, extras_summary, who_is_who, hungary_places, foreign_countries (.json)
+│   ├── assets/ · assets_v2/         #   v1 és v2 ábrák PNG/SVG formátumban + letölthető CSV táblák
+│   └── data/ · data_v2/             #   kereső-JSON-ok + data_v2/ai_changes_summary.json (v1 → v2 kimutatás)
 └── .github/workflows/pages.yml      # automatikus Pages-telepítés a main ágról
 ```
 
@@ -154,8 +157,11 @@ Rscript elemzes/plot_four_extras_ggplot.R
 Rscript elemzes/plot_geo_and_countries_ggplot.R
 Rscript elemzes/plot_ocr_v2_comparison_ggplot.R
 
-# 5. Weboldal-adatok frissítése és helyi előnézet
+# 5. Weboldal-adatok frissítése (v1 + v2), v1→v2 változáskimutatás és helyi előnézet
 python3 -m elemzes.build_web_data
+KORM_OCR_EDITION=v2 python3 -m elemzes.build_web_data
+python3 -m elemzes.build_ai_changes_report
+Rscript elemzes/plot_ai_changes_ggplot.R elemzes/v2
 python3 -m http.server 8080 --directory docs
 ```
 
