@@ -1,0 +1,8 @@
+day_name,day_order,is_weekend,meetings_count
+Hétfő,1,False,8
+Kedd,2,False,12
+Szerda,3,False,86
+Csütörtök,4,False,7
+Péntek,5,False,6
+Szombat,6,True,3
+Vasárnap,7,True,4

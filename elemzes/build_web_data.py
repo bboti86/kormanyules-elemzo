@@ -29,7 +29,7 @@ DOCS_DIR = REPO_DIR / "docs"
 ASSETS_DIR = DOCS_DIR / "assets"
 DATA_OUT_DIR = DOCS_DIR / "data"
 FULL_OCR_GZ = REPO_DIR / "data" / "kormanyulesek_2010_2012_full_ocr.json.gz"
-SCRATCH_MANIFEST = REPO_DIR / "data" / "manifest.json"  # a letöltő program által generált manifest
+SCRATCH_MANIFEST = REPO_DIR / "data" / "manifest.json"
 
 
 def clean_item_title(block_text: str) -> str:
@@ -58,18 +58,24 @@ def main() -> None:
             copied += 1
     print(f"[*] Átmásolva {copied} statikus fájl (PNG, SVG, CSV) ide: {ASSETS_DIR}")
 
-    # 2. Eredeti kormany.hu PDF linkek betöltése (ha elérhető a manifest.json)
+    # 2. Eredeti kormany.hu PDF linkek betöltése
     pdf_urls_by_key: dict[tuple[str, str], list[str]] = {}
     if SCRATCH_MANIFEST.exists():
         for item in json.loads(SCRATCH_MANIFEST.read_text(encoding="utf-8")):
             key = (str(item["year"]), str(item["date_label"]))
             pdf_urls_by_key.setdefault(key, []).append(item["pdf_url"])
 
-    # Időtartam és témaszám betöltése
     dur_by_idx: dict[int, dict] = {}
     with (ELEMZES_DIR / "stat_2b_jelenlet_idotartam.csv").open("r", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             dur_by_idx[int(r["meeting_index"])] = r
+
+    cost_by_idx: dict[int, dict] = {}
+    cost_csv = ELEMZES_DIR / "stat_4c_ules_koltseg.csv"
+    if cost_csv.exists():
+        with cost_csv.open("r", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                cost_by_idx[int(r["meeting_index"])] = r
 
     temak_by_key: dict[tuple[int, str, str], int] = {}
     with (ELEMZES_DIR / "kormanyulesek_2010_2012_temak.csv").open("r", encoding="utf-8") as f:
@@ -79,7 +85,6 @@ def main() -> None:
     with gzip.open(FULL_OCR_GZ, "rt", encoding="utf-8") as f:
         meetings = json.load(f)
 
-    # Ugyanazon a napon több ülés kezelése a PDF URL-ekhez
     used_url_idx: dict[tuple[str, str], int] = {}
 
     explorer_meetings: list[dict] = []
@@ -93,6 +98,7 @@ def main() -> None:
         used_url_idx[ukey] = u_i + 1
 
         d_info = dur_by_idx.get(idx, {})
+        c_info = cost_by_idx.get(idx, {})
         t_cnt = temak_by_key.get((yr, dl, m["title"]), int(d_info.get("topics_count", 0) or 0))
 
         blocks = split_into_agenda_blocks(m)
@@ -118,6 +124,18 @@ def main() -> None:
                 }
             )
 
+        meas_dur = c_info.get("measured_duration") == "True"
+        dur_hrs = (
+            float(c_info["duration_hours"])
+            if meas_dur and c_info.get("duration_hours")
+            else (float(d_info["duration_hours"]) if d_info.get("duration_hours") else None)
+        )
+        att_total = (
+            int(c_info["ministers_present"]) + int(c_info["non_ministers_cover"])
+            if c_info.get("ministers_present")
+            else int(d_info.get("attendees_count", 0) or 0)
+        )
+
         explorer_meetings.append(
             {
                 "id": idx,
@@ -128,8 +146,13 @@ def main() -> None:
                 "pdf_url": pdf_url,
                 "pages": len(m["pages"]),
                 "topics_count": t_cnt,
-                "duration_hours": float(d_info["duration_hours"]) if d_info.get("duration_hours") else None,
-                "attendees": int(d_info.get("attendees_count", 0) or 0),
+                "duration_hours": dur_hrs,
+                "start_clock": c_info.get("start_clock", ""),
+                "end_clock": c_info.get("end_clock", ""),
+                "attendees": att_total,
+                "ministers_present": int(c_info["ministers_present"]) if c_info.get("ministers_present") else None,
+                "ministers_absent": int(c_info["ministers_absent"]) if c_info.get("ministers_absent") else None,
+                "employer_cost_huf": int(c_info["all_employer_huf"]) if c_info.get("all_employer_huf") else None,
                 "ministries": sorted(meeting_ministries),
                 "items": items_out,
             }

@@ -1,0 +1,723 @@
+{
+  "metaadatok": {
+    "tema": "A magyar kormányzati vezetők (miniszterelnök, miniszterek, államtitkárok, helyettes államtitkárok és egyéb kormányzati pozíciók) illetményének alakulása az Orbán-kormányok alatt (2010–2026)",
+    "penznem": "HUF (bruttó havi összeg, hacsak nincs másként jelölve)",
+    "forrasok": [
+      "Magyar Országgyűlés Hivatala (parlament.hu)",
+      "Kormányzati portál (kormany.hu) – közérdekű adatigénylések",
+      "Magyar Közlöny / Nemzeti Jogszabálytár (2010. évi XLIII. törvény, 2011. évi CXCIX. törvény, 2018. évi CXXV. törvény, 2012. évi XXXVI. törvény)",
+      "Központi Statisztikai Hivatal (KSH) átlagkereseti adatok",
+      "Sajtóösszesítések (Telex, HVG, Átlátszó, 444, Portfolio)"
+    ],
+    "megjegyzes": "A 2010–2026 közötti időszakban többször változott a bérszámítási mechanizmus: 2010–2018 között a köztisztviselői illetményalap (38 650 Ft) szorzói határozták meg a fizetéseket, 2018–2022 között vegyes rendszer lépett életbe (képviselői bérek átlagkeresethez kötése, minisztereknél sávos/egyedi döntés), 2022 júniusától pedig a miniszterelnök szabadon határozhatja meg a miniszterek, államtitkárok és biztosok illetményét, míg saját bére az Országgyűlés elnökének tiszteletdíjához kötődik. A kormányzati ciklus 2026 tavaszán zárult.",
+    "forras_strukturazas": "Minden korszakhoz, éves bontáshoz és egyéb juttatási kategóriához tételesen hozzárendeltük a pontos jogszabályi helyet (törvény, kormányrendelet, határozat) és az adatok nyilvános forrását (KSH, parlament.hu, kormany.hu, sajtóösszesítések)."
+  },
+  "jogszabalyi_es_szamítási_korszakok": [
+    {
+      "idoszak": "2010–2014 (Második Orbán-kormány)",
+      "szabalyozas": "A 2010. évi XLIII. törvény (Ksztv.) és a közszolgálati tisztviselőkről szóló törvény (Kttv.) alapján az illetményeket a 38 650 Ft-os köztisztviselői illetményalap fix szorzói határozták meg (miniszterelnök: 39x, miniszter: 28,5x, államtitkár: 25,8x, helyettes államtitkár: 19,35x).",
+      "kepviseloi_halmozas_szabalyai": "2014 májusáig a kormánytagok egyszerre vehették fel a teljes kormányzati illetményüket és az országgyűlési képviselői alapdíjat (231 900 Ft), továbbá emellé adómentes vagy kedvezményesen adózó választókerületi pótlékot (a képviselői alapdíj 60–110%-a, azaz 139 140 – 255 090 Ft) és lakhatási/utazási költségtérítést is kaphattak.",
+      "forrasok": [
+        "2010. évi XLIII. törvény a központi államigazgatási szervekről, valamint a Kormány tagjai és az államtitkárok jogállásáról (Ksztv.)",
+        "2011. évi CXCIX. törvény a közszolgálati tisztviselőkről (Kttv.)",
+        "1990. évi LV. törvény az országgyűlési képviselők jogállásáról",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – Képviselői tiszteletdíjak és költségtérítések (2010–2014)"
+      ]
+    },
+    {
+      "idoszak": "2014–2018 (Harmadik Orbán-kormány)",
+      "szabalyozas": "2014. május 6-tól átalakult a képviselői javadalmazás: megszűnt a választókerületi pótlék, a képviselői alapdíjat viszont 747 878 Ft-ra emelték. A miniszteri és államtitkári alapilletmények nominálisan változatlanok maradtak, de az illetékes miniszter eltérítési jogkört kapott.",
+      "kepviseloi_halmozas_szabalyai": "A miniszterelnök, a miniszterek és az államtitkárok változatlanul felvehették a kormányzati fizetésük mellé a megemelt (747 878 Ft-os) képviselői tiszteletdíjat is, ha parlamenti mandátummal rendelkeztek. A helyettes államtitkárok és közigazgatási államtitkárok esetében törvényi összeférhetetlenség áll fenn (nem lehetnek országgyűlési képviselők).",
+      "forrasok": [
+        "2012. évi XXXVI. törvény az Országgyűlésről (Ogytv.) – 2014. május 6-tól hatályos tiszteletdíj-szabályok",
+        "2010. évi XLIII. törvény (Ksztv.) – 2014-es módosítások (miniszteri eltérítési jogkör)",
+        "Kormányzati portál (kormany.hu) – Közérdekű adatigénylések és vagyonnyilatkozatok (2014–2018)"
+      ]
+    },
+    {
+      "idoszak": "2018–2022 (Negyedik Orbán-kormány)",
+      "szabalyozas": "2018 augusztusától az országgyűlési képviselők alapilletményét az előző évi KSH bruttó átlagkereset háromszorosában rögzítették (automatikus évenkénti emelkedés március 1-jével). A minisztereknél 2018-tól bevezették, hogy a miniszterelnök az ágazati állami cégek csúcsvezetőinek béréhez igazítva egyedileg is megállapíthatja a fizetésüket (pl. 3–5 millió Ft közötti sávban), míg 2019 márciusától a Kit. (2018. évi CXXV. tv.) jelentősen megemelte a helyettes államtitkárok és közigazgatási államtitkárok bérsávjait.",
+      "kepviseloi_halmozas_szabalyai": "A képviselői mandátummal rendelkező kormánytagok (miniszterelnök, miniszterek, államtitkárok) továbbra is teljes összegben halmozhatták a kormányzati fizetést és az évente automatikusan növekvő képviselői alapilletményt. Egyes ciklusokban a képviselői mandátummal nem rendelkező államtitkárok magasabb államtitkári illetményt kaptak, mint képviselő társaik, hogy kompenzálják a parlamenti juttatás hiányát.",
+      "forrasok": [
+        "2012. évi XXXVI. törvény (Ogytv.) 2018. évi módosítása (képviselői alapdíj kötése a KSH bruttó átlagkereset 3-szorosához)",
+        "2018. évi CXXV. törvény a kormányzati igazgatásról (Kit.) – 2019. március 1-jétől hatályos bértábla",
+        "KSH Gyorstájékoztatók – Teljes munkaidőben alkalmazásban állók bruttó átlagkeresete (2017–2021)",
+        "Átlátszó / HVG / Telex közérdekű adatigénylései a miniszteri és államtitkári illetményekről (2018–2022)"
+      ]
+    },
+    {
+      "idoszak": "2022–2026 (Ötödik Orbán-kormány)",
+      "szabalyozas": "2022 júniusában az Országgyűlés eltörölte a törvényi bérplafonokat a kormánytagoknál: a miniszterelnök fizetését az Országgyűlés elnökének tiszteletdíjához (képviselői alapbér 2,7-szerese, azaz a KSH átlagkereset 8,1-szerese) kötötték, míg a miniszterek, államtitkárok, a politikai igazgató és a kormánybiztosok bérét Orbán Viktor szabadon határozhatta meg. A gyakorlatban minden év július 1-jén egységes szorzókat alkalmazott (minisztereknél jellemzően a KSH átlagbér 6-szorosa, államtitkároknál 4,5-szerese, néhány kiemelt tárcavezetőnél pedig ennél is magasabb összeg).",
+      "kepviseloi_halmozas_szabalyai": "A miniszterelnök, a miniszterek, az államtitkárok, a politikai igazgató és a kormánybiztosok változatlanul felvehették kormányzati fizetésük mellé a képviselői alapilletményt (az előző évi KSH bruttó átlagbér 3-szorosát), amely 2025-re elérte a havi bruttó 2,0 millió Ft-ot, 2026 márciusától pedig a 2,18 millió Ft-ot.",
+      "forrasok": [
+        "2022. évi VIII. törvény / 2018. évi CXXV. törvény (Kit.) 2022. júniusi módosítása (bérplafonok eltörlése, miniszterelnöki döntési jogkör)",
+        "2012. évi XXXVI. törvény (Ogytv.) – Házelnöki tiszteletdíj (képviselői alapbér 2,7-szerese)",
+        "Kormányzati portál (kormany.hu / Szuverenitásvédelmi és átláthatósági közzétételek) – Kormánytagok és államtitkárok közzétett illetményadatai (2022–2026)",
+        "Telex / Portfolio / 444 éves összesítései a kormánytagok fizetésemeléséről (2022–2026)"
+      ]
+    }
+  ],
+  "eves_bontas": [
+    {
+      "ev": 2010,
+      "ksh_brutto_atlagkereset": 202525,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "egyeb_kepviseloi_potlek_becsult": 139140,
+        "osszesen_kepviselokent_potlekkal": 1878390,
+        "osszesen_potlek_nelkul": 1739250
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny": 1101525,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_ha_kepviselo_alapdijal": 1333425,
+        "osszesen_ha_kepviselo_es_potlekos": 1472565
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 997170,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_ha_kepviselo_alapdijal": 1229070
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": 747878,
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": 997170,
+        "kormanybiztos_miniszteri_biztos": "747 878 - 997 170 (besorolastol fuggoen)"
+      },
+      "forrasok": [
+        "2010. évi XLIII. törvény (Ksztv.) – 38 650 Ft-os illetményalap szorzói",
+        "1990. évi LV. törvény – Képviselői alapdíj (231 900 Ft) és választókerületi pótlékok",
+        "KSH Stadat táblák – 2010. évi bruttó átlagkereset (202 525 Ft)"
+      ]
+    },
+    {
+      "ev": 2011,
+      "ksh_brutto_atlagkereset": 213094,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_potlek_nelkul": 1739250
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny": 1101525,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_ha_kepviselo_alapdijal": 1333425
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 997170,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_ha_kepviselo_alapdijal": 1229070
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": 747878,
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": 997170,
+        "kormanybiztos_miniszteri_biztos": "747 878 - 997 170"
+      },
+      "forrasok": [
+        "2010. évi XLIII. törvény (Ksztv.) és 2011. évi CXCIX. törvény (Kttv.)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2011. évi tiszteletdíj-kimutatások",
+        "KSH Stadat táblák – 2011. évi bruttó átlagkereset (213 094 Ft)"
+      ]
+    },
+    {
+      "ev": 2012,
+      "ksh_brutto_atlagkereset": 223060,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_potlek_nelkul": 1739250
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny": 1101525,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_ha_kepviselo_alapdijal": 1333425
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 997170,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_ha_kepviselo_alapdijal": 1229070
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": 747878,
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": 997170,
+        "kormanybiztos_miniszteri_biztos": "747 878 - 997 170"
+      },
+      "forrasok": [
+        "2010. évi XLIII. törvény (Ksztv.) és 2011. évi CXCIX. törvény (Kttv.)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2012. évi tiszteletdíj-kimutatások",
+        "KSH Stadat táblák – 2012. évi bruttó átlagkereset (223 060 Ft)"
+      ]
+    },
+    {
+      "ev": 2013,
+      "ksh_brutto_atlagkereset": 230714,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_potlek_nelkul": 1739250
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny": 1101525,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_ha_kepviselo_alapdijal": 1333425
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 997170,
+        "kepviseloi_alaptiszteletdij": 231900,
+        "osszesen_ha_kepviselo_alapdijal": 1229070
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": 747878,
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": 997170,
+        "kormanybiztos_miniszteri_biztos": "747 878 - 997 170"
+      },
+      "forrasok": [
+        "2010. évi XLIII. törvény (Ksztv.) és 2011. évi CXCIX. törvény (Kttv.)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2013. évi tiszteletdíj-kimutatások",
+        "KSH Stadat táblák – 2013. évi bruttó átlagkereset (230 714 Ft)"
+      ]
+    },
+    {
+      "ev": 2014,
+      "megjegyzes": "2014. május 6-tól emelkedett a képviselői alapdíj 231 900 Ft-ról 747 878 Ft-ra, miközben megszűnt a választókerületi pótlék.",
+      "ksh_brutto_atlagkereset": 237695,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij_majustol": 747878,
+        "osszesen_majustol": 2255228
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny": 1101525,
+        "kepviseloi_alaptiszteletdij_majustol": 747878,
+        "osszesen_ha_kepviselo_majustol": 1849403
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 997170,
+        "kepviseloi_alaptiszteletdij_majustol": 747878,
+        "osszesen_ha_kepviselo_majustol": 1745048
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": 747878,
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": 997170,
+        "kormanybiztos_miniszteri_biztos": "747 878 - 997 170"
+      },
+      "forrasok": [
+        "2012. évi XXXVI. törvény (Ogytv.) – 2014. május 6-tól hatályos új képviselői alapdíj (747 878 Ft)",
+        "2010. évi XLIII. törvény (Ksztv.) – Kormánytagok alapilletménye",
+        "KSH Stadat táblák – 2014. évi bruttó átlagkereset (237 695 Ft)"
+      ]
+    },
+    {
+      "ev": 2015,
+      "ksh_brutto_atlagkereset": 247924,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen": 2255228
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny": 1101525,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen_ha_kepviselo": 1849403
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 997170,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen_ha_kepviselo": 1745048
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": 747878,
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": 997170,
+        "kormanybiztos_miniszteri_biztos": "747 878 - 997 170"
+      },
+      "forrasok": [
+        "2012. évi XXXVI. törvény (Ogytv.) és 2010. évi XLIII. törvény (Ksztv.)",
+        "Kormányzati portál (kormany.hu) – 2015. évi közérdekű adatigénylésre kiadott bérlisták",
+        "KSH Stadat táblák – 2015. évi bruttó átlagkereset (247 924 Ft)"
+      ]
+    },
+    {
+      "ev": 2016,
+      "ksh_brutto_atlagkereset": 263171,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen": 2255228
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny": 1101525,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen_ha_kepviselo": 1849403
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 997170,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen_ha_kepviselo": 1745048
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": 747878,
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": 997170,
+        "kormanybiztos_miniszteri_biztos": "747 878 - 997 170"
+      },
+      "forrasok": [
+        "2012. évi XXXVI. törvény (Ogytv.) és 2010. évi XLIII. törvény (Ksztv.)",
+        "Kormányzati portál (kormany.hu) – 2016. évi illetményadatok",
+        "KSH Stadat táblák – 2016. évi bruttó átlagkereset (263 171 Ft)"
+      ]
+    },
+    {
+      "ev": 2017,
+      "ksh_brutto_atlagkereset": 297017,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen": 2255228
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny": 1101525,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen_ha_kepviselo": 1849403
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 997170,
+        "kepviseloi_alaptiszteletdij": 747878,
+        "osszesen_ha_kepviselo": 1745048
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": 747878,
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": 997170,
+        "kormanybiztos_miniszteri_biztos": "747 878 - 997 170"
+      },
+      "forrasok": [
+        "2012. évi XXXVI. törvény (Ogytv.) és 2010. évi XLIII. törvény (Ksztv.)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – Képviselői juttatások (2017)",
+        "KSH Stadat táblák – 2017. évi bruttó átlagkereset (297 017 Ft)"
+      ]
+    },
+    {
+      "ev": 2018,
+      "megjegyzes": "2018 augusztusától a képviselői alapdíj 891 000 Ft-ra nőtt, ősszel az államtitkárok 30%-os miniszteri eltérítéssel 1 296 321 Ft-ot kaptak, több miniszter illetménye pedig 1 782 000 – 5 000 000 Ft közé emelkedett.",
+      "ksh_brutto_atlagkereset": 329943,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij_augusztustol": 891000,
+        "osszesen_augusztustol": 2398350
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos": 1782000,
+        "kormanyzati_illetmeny_kiemelt_pelda": 5000000,
+        "kepviseloi_alaptiszteletdij_augusztustol": 891000,
+        "osszesen_ha_kepviselo_altalanos": 2673000
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny_alap": 997170,
+        "kormanyzati_illetmeny_30szazalek_emeléssel": 1296321,
+        "kepviseloi_alaptiszteletdij_augusztustol": 891000,
+        "osszesen_ha_kepviselo_emelt": 2187321
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny": "747 878 - 972 241",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar": "997 170 - 1 296 321",
+        "kormanybiztos_miniszteri_biztos": "747 878 - 1 296 321"
+      },
+      "forrasok": [
+        "2012. évi XXXVI. törvény (Ogytv.) 2018. augusztusi módosítása (891 000 Ft-os képviselői alapdíj)",
+        "Kormányzati portál (kormany.hu) – 2018. őszi közérdekű adatközlések (miniszteri egyedi illetmények és államtitkári 30%-os eltérítés)",
+        "HVG / Átlátszó / 444 cikkek a negyedik Orbán-kormány minisztereinek (pl. Bártfai-Mager Andrea, Süli János) 5 millió Ft-os fizetéséről",
+        "KSH Stadat táblák – 2018. évi bruttó átlagkereset (329 943 Ft)"
+      ]
+    },
+    {
+      "ev": 2019,
+      "megjegyzes": "Március 1-jétől él az automatikus átlagbér-indexálás a képviselőknél (989 700 Ft) és életbe lépett a Kit. új illetménytáblája.",
+      "ksh_brutto_atlagkereset": 367833,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij_marciustol": 989700,
+        "osszesen": 2497050
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos": 1979400,
+        "kormanyzati_illetmeny_kiemelt_pelda": 5000000,
+        "kepviseloi_alaptiszteletdij_marciustol": 989700,
+        "osszesen_ha_kepviselo_altalanos": 2969100
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 1296321,
+        "kepviseloi_alaptiszteletdij_marciustol": 989700,
+        "osszesen_ha_kepviselo": 2286021
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny_sav": "1 300 000 - 1 650 000",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar_sav": "1 500 000 - 1 900 000",
+        "miniszteri_biztos_sav": "1 300 000 - 1 650 000",
+        "kormanybiztos_sav": "1 300 000 - 1 900 000"
+      },
+      "forrasok": [
+        "2018. évi CXXV. törvény a kormányzati igazgatásról (Kit.) – 2019. március 1-jétől hatályos helyettes államtitkári és közigazgatási államtitkári bérsávok",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2019. márciusi automatikus tiszteletdíj-emelés (989 700 Ft)",
+        "KSH Stadat táblák – 2019. évi bruttó átlagkereset (367 833 Ft)"
+      ]
+    },
+    {
+      "ev": 2020,
+      "ksh_brutto_atlagkereset": 403616,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij_marciustol": 1103400,
+        "osszesen": 2610750
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos": 1979400,
+        "kormanyzati_illetmeny_kiemelt_pelda": 5000000,
+        "kepviseloi_alaptiszteletdij_marciustol": 1103400,
+        "osszesen_ha_kepviselo_altalanos": 3082800
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 1296321,
+        "kepviseloi_alaptiszteletdij_marciustol": 1103400,
+        "osszesen_ha_kepviselo": 2399721
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny_sav": "1 300 000 - 1 650 000",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar_sav": "1 500 000 - 1 900 000",
+        "miniszteri_biztos_sav": "1 300 000 - 1 650 000",
+        "kormanybiztos_sav": "1 500 000 - 2 200 000"
+      },
+      "forrasok": [
+        "2018. évi CXXV. törvény (Kit.) és 2012. évi XXXVI. törvény (Ogytv.)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2020. márciusi tiszteletdíj-kimutatás (1 103 400 Ft)",
+        "KSH Stadat táblák – 2020. évi bruttó átlagkereset (403 616 Ft)"
+      ]
+    },
+    {
+      "ev": 2021,
+      "ksh_brutto_atlagkereset": 438900,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny": 1507350,
+        "kepviseloi_alaptiszteletdij_marciustol": 1210800,
+        "osszesen": 2718150
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos": 1979400,
+        "kormanyzati_illetmeny_kiemelt_pelda": 5000000,
+        "kepviseloi_alaptiszteletdij_marciustol": 1210800,
+        "osszesen_ha_kepviselo_altalanos": 3190200
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 1296321,
+        "kepviseloi_alaptiszteletdij_marciustol": 1210800,
+        "osszesen_ha_kepviselo": 2507121
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny_sav": "1 300 000 - 1 650 000",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "kozigazgatasi_allamtitkar_sav": "1 500 000 - 1 900 000",
+        "kormanybiztos_miniszteri_biztos": "1 300 000 - 2 200 000"
+      },
+      "forrasok": [
+        "2018. évi CXXV. törvény (Kit.) és 2012. évi XXXVI. törvény (Ogytv.)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2021. márciusi tiszteletdíj-kimutatás (1 210 800 Ft)",
+        "KSH Stadat táblák – 2021. évi bruttó átlagkereset (438 900 Ft)"
+      ]
+    },
+    {
+      "ev": 2022,
+      "megjegyzes": "2022 júniusától/júliusától nagy arányú emelés: Orbán Viktor fizetése a házelnöki bérhez (3 554 280 Ft) igazodott, a minisztereké 2 632 800 Ft-ra (kiemelteknél 5 000 000 Ft-ra), az államtitkároké egységesen 1 974 600 Ft-ra nőtt.",
+      "ksh_brutto_atlagkereset": 515800,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny_junius_elott": 1507350,
+        "kormanyzati_illetmeny_juliustol": 3554280,
+        "kepviseloi_alaptiszteletdij_marciustol": 1316400,
+        "osszesen_juliustol": 4870680
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos_juliustol": 2632800,
+        "kormanyzati_illetmeny_kiemelt_juliustol": 5000000,
+        "kepviseloi_alaptiszteletdij_marciustol": 1316400,
+        "osszesen_ha_kepviselo_altalanos": 3949200,
+        "osszesen_ha_kepviselo_kiemelt": 6316400
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny_juliustol": 1974600,
+        "kepviseloi_alaptiszteletdij_marciustol": 1316400,
+        "osszesen_ha_kepviselo": 3291000
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny_sav": "1 300 000 - 1 650 000",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "miniszterelnok_politikai_igazgatoja": {
+          "kormanyzati_illetmeny_juliustol": 1974600,
+          "kepviseloi_alaptiszteletdij": 1316400,
+          "osszesen": 3291000
+        },
+        "kozigazgatasi_allamtitkar_sav": "1 500 000 - 1 900 000",
+        "kormanybiztos_miniszterelnoki_biztos": "1 500 000 - 2 632 800"
+      },
+      "forrasok": [
+        "2018. évi CXXV. törvény (Kit.) 2022. júniusi módosítása (miniszterelnöki bér kötése a házelnökihez, miniszteri/államtitkári plafonok eltörlése)",
+        "Kormányzati portál (kormany.hu) – 2022. júliusi hivatalos illetményközzététel",
+        "Telex / Portfolio / HVG összesítések az ötödik Orbán-kormány 2022. nyári fizetésemeléséről",
+        "KSH Stadat táblák – 2022. évi bruttó átlagkereset (515 800 Ft)"
+      ]
+    },
+    {
+      "ev": 2023,
+      "megjegyzes": "Március 1-jétől a képviselői alapdíj 1 547 298 Ft-ra, a házelnöki/miniszterelnöki alapbér 4 177 705 Ft-ra nőtt. Július 1-jétől a miniszterek 3 094 596 Ft-ot, az államtitkárok 2 320 947 Ft-ot kaptak. Májusban emelkedett a helyettes államtitkárok (max 2,1 M Ft) és közigazgatási államtitkárok (max 2,5 M Ft) bérsávja.",
+      "ksh_brutto_atlagkereset": 571200,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny_marciustol": 4177705,
+        "kepviseloi_alaptiszteletdij_marciustol": 1547298,
+        "osszesen": 5725003
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos_juliustol": 3094596,
+        "kormanyzati_illetmeny_kiemelt": 5000000,
+        "kepviseloi_alaptiszteletdij_marciustol": 1547298,
+        "osszesen_ha_kepviselo_altalanos": 4641894
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny_juliustol": 2320947,
+        "kepviseloi_alaptiszteletdij_marciustol": 1547298,
+        "osszesen_ha_kepviselo": 3868245
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny_sav_majustol": "1 300 000 - 2 100 000",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "miniszterelnok_politikai_igazgatoja": {
+          "kormanyzati_illetmeny_juliustol": 2320947,
+          "kepviseloi_alaptiszteletdij": 1547298,
+          "osszesen": 3868245
+        },
+        "kozigazgatasi_allamtitkar_sav_majustol": "1 500 000 - 2 500 000",
+        "miniszteri_biztos_sav": "1 300 000 - 2 100 000",
+        "kormanybiztos_miniszterelnoki_biztos": "2 000 000 - 3 094 596"
+      },
+      "forrasok": [
+        "Kormányzati portál (kormany.hu) – 2023. júliusi hivatalos illetményközzététel (miniszterek: 3 094 596 Ft, államtitkárok: 2 320 947 Ft)",
+        "2018. évi CXXV. törvény (Kit.) 2023. májusi módosítása (helyettes államtitkári és közigazgatási államtitkári bérsávok emelése)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2023. márciusi tiszteletdíjak (1 547 298 Ft / 4 177 705 Ft)",
+        "KSH Stadat táblák – 2023. évi bruttó átlagkereset (571 200 Ft)"
+      ]
+    },
+    {
+      "ev": 2024,
+      "megjegyzes": "Március 1-jétől a képviselői alapdíj 1 767 342 Ft, a miniszterelnöki alapbér 4 771 823 Ft. Július 1-jétől a miniszterek többsége 3 534 684 Ft-ot, az államtitkárok 2 651 013 Ft-ot kaptak, míg Nagy Márton és Lantos Csaba fizetése 6 362 000 Ft-ra emelkedett.",
+      "ksh_brutto_atlagkereset": 646800,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny_marciustol": 4771823,
+        "kepviseloi_alaptiszteletdij_marciustol": 1767342,
+        "osszesen": 6539165
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos_juliustol": 3534684,
+        "kormanyzati_illetmeny_kiemelt_juliustol": 6362000,
+        "kepviseloi_alaptiszteletdij_marciustol": 1767342,
+        "osszesen_ha_kepviselo_altalanos": 5302026
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny_juliustol": 2651013,
+        "kepviseloi_alaptiszteletdij_marciustol": 1767342,
+        "osszesen_ha_kepviselo": 4418355
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny_sav": "1 300 000 - 2 100 000",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "miniszterelnok_politikai_igazgatoja": {
+          "kormanyzati_illetmeny_juliustol": 2651013,
+          "kepviseloi_alaptiszteletdij": 1767342,
+          "osszesen": 4418355
+        },
+        "kozigazgatasi_allamtitkar_sav": "1 500 000 - 2 500 000",
+        "miniszteri_biztos_sav": "1 300 000 - 2 100 000",
+        "kormanybiztos_miniszterelnoki_biztos": "2 000 000 - 3 534 684"
+      },
+      "forrasok": [
+        "Kormányzati portál (kormany.hu) – 2024. júliusi hivatalos illetményközzététel (miniszterek: 3 534 684 Ft, Nagy Márton és Lantos Csaba: 6 362 000 Ft, államtitkárok: 2 651 013 Ft)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2024. márciusi tiszteletdíjak (1 767 342 Ft / 4 771 823 Ft)",
+        "Telex / 444 / HVG – 2024. júliusi fizetésemelési összesítések",
+        "KSH Stadat táblák – 2024. évi bruttó átlagkereset (646 800 Ft)"
+      ]
+    },
+    {
+      "ev": 2025,
+      "megjegyzes": "Március 1-jétől a képviselői alapdíj 2 002 095 Ft, a miniszterelnöki alapbér 5 405 657 Ft. Július 1-jétől a miniszterek többsége 3 880 800 Ft-ot (6x átlagbér), az államtitkárok 2 910 600 Ft-ot (4,5x átlagbér) kaptak; Nagy Márton és Lantos Csaba maradt 6 362 000 Ft-on.",
+      "ksh_brutto_atlagkereset": 706163,
+      "miniszterelnok": {
+        "kormanyzati_illetmeny_marciustol": 5405657,
+        "kepviseloi_alaptiszteletdij_marciustol": 2002095,
+        "osszesen": 7407752
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos_juliustol": 3880800,
+        "kormanyzati_illetmeny_kiemelt": 6362000,
+        "kepviseloi_alaptiszteletdij_marciustol": 2002095,
+        "osszesen_ha_kepviselo_altalanos": 5882895
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny_juliustol": 2910600,
+        "kepviseloi_alaptiszteletdij_marciustol": 2002095,
+        "osszesen_ha_kepviselo": 4912695
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny_sav": "1 300 000 - 2 100 000",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "miniszterelnok_politikai_igazgatoja": {
+          "kormanyzati_illetmeny_juliustol": 2910600,
+          "kepviseloi_alaptiszteletdij": 2002095,
+          "osszesen": 4912695
+        },
+        "kozigazgatasi_allamtitkar_sav": "1 500 000 - 2 500 000",
+        "miniszteri_biztos_sav": "1 300 000 - 2 100 000",
+        "kormanybiztos_miniszterelnoki_biztos": "2 200 000 - 3 880 800"
+      },
+      "forrasok": [
+        "Kormányzati portál (kormany.hu) – 2025. júliusi hivatalos illetményközzététel (miniszterek: 3 880 800 Ft, kiemelt tárcavezetők: 6 362 000 Ft, államtitkárok: 2 910 600 Ft)",
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2025. márciusi tiszteletdíjak (2 002 095 Ft / 5 405 657 Ft)",
+        "KSH Gyorstájékoztató – 2025. évi bruttó átlagkereset (706 163 Ft)"
+      ]
+    },
+    {
+      "ev": 2026,
+      "megjegyzes": "Az ötödik Orbán-kormány utolsó hónapjai (2026 tavaszáig): március 1-jétől az előző évi KSH átlagkereset alapján a képviselői alapdíj 2 182 488 Ft-ra, a házelnöki/miniszterelnöki alapbér pedig 5 892 718 Ft-ra emelkedett (így Orbán Viktor összesített havi bruttó juttatása elérte a 8 075 206 Ft-ot). A miniszterek és államtitkárok a 2025 júliusában megállapított illetményt kapták a ciklus végéig.",
+      "miniszterelnok": {
+        "kormanyzati_illetmeny_marciustol": 5892718,
+        "kepviseloi_alaptiszteletdij_marciustol": 2182488,
+        "osszesen": 8075206
+      },
+      "miniszter": {
+        "kormanyzati_illetmeny_altalanos": 3880800,
+        "kormanyzati_illetmeny_kiemelt": 6362000,
+        "kepviseloi_alaptiszteletdij_marciustol": 2182488,
+        "osszesen_ha_kepviselo_altalanos": 6063288
+      },
+      "allamtitkar": {
+        "kormanyzati_illetmeny": 2910600,
+        "kepviseloi_alaptiszteletdij_marciustol": 2182488,
+        "osszesen_ha_kepviselo": 5093088
+      },
+      "helyettes_allamtitkar": {
+        "kormanyzati_illetmeny_sav_ciklus_vegeig": "1 300 000 - 2 100 000",
+        "kepviseloi_halmozas": "Osszeferhetetlen (0 Ft)"
+      },
+      "egyeb_poziciok": {
+        "miniszterelnok_politikai_igazgatoja": {
+          "kormanyzati_illetmeny": 2910600,
+          "kepviseloi_alaptiszteletdij_marciustol": 2182488,
+          "osszesen": 5093088
+        },
+        "kozigazgatasi_allamtitkar_sav": "1 500 000 - 2 500 000",
+        "miniszteri_biztos_sav": "1 300 000 - 2 100 000",
+        "kormanybiztos_miniszterelnoki_biztos": "2 200 000 - 3 880 800"
+      },
+      "forrasok": [
+        "Magyar Országgyűlés Hivatala (parlament.hu) – 2026. március 1-jétől hatályos képviselői (2 182 488 Ft) és házelnöki/miniszterelnöki (5 892 718 Ft) tiszteletdíj",
+        "Kormányzati portál (kormany.hu) – 2025. júliusában megállapított, 2026 tavaszáig hatályos miniszteri és államtitkári illetmények",
+        "2012. évi XXXVI. törvény (Ogytv.) és 2018. évi CXXV. törvény (Kit.)"
+      ]
+    }
+  ],
+  "egyeb_jogcimek_es_juttatasok": {
+    "kepviseloi_alaptiszteletdij": {
+      "leiras": "A kormánytagok (miniszterelnök, miniszterek, politikai/parlamenti államtitkárok, politikai igazgató, egyes kormánybiztosok) közül azok, akik országgyűlési képviselők is, a kormányzati illetményükön felül teljes összegben jogosultak a képviselői alaptiszteletdíjra.",
+      "osszegek_alakulasa": {
+        "2010_2014_majus": 231900,
+        "2014_majus_2018_julius": 747878,
+        "2018_augusztus_2019_februar": 891000,
+        "2019_marcius": 989700,
+        "2020_marcius": 1103400,
+        "2021_marcius": 1210800,
+        "2022_marcius": 1316400,
+        "2023_marcius": 1547298,
+        "2024_marcius": 1767342,
+        "2025_marcius": 2002095,
+        "2026_marcius": 2182488
+      },
+      "forras": "1990. évi LV. törvény (2014 májusáig), 2012. évi XXXVI. törvény az Országgyűlésről (2014 májusától), valamint a parlament.hu hivatalos tiszteletdíj-táblázatai"
+    },
+    "valasztokeruleti_potlek_2010_2014": {
+      "leiras": "2014 májusáig a képviselők a választókerületük Budapesttől való távolsága alapján kaptak költségtérítési átalányt / választókerületi pótlékot a képviselői alapdíj (231 900 Ft) százalékában.",
+      "savok": {
+        "budapest_teruleten_60_szazalek": 139140,
+        "budapesttol_50_km_belul_75_szazalek": 173925,
+        "budapesttol_50_100_km_90_szazalek": 208710,
+        "budapesttol_100_km_felett_110_szazalek": 255090
+      },
+      "forras": "1990. évi LV. törvény az országgyűlési képviselők jogállásáról 12–13. §, valamint a parlament.hu 2010–2014 közötti költségtérítési kimutatásai"
+    },
+    "parlamenti_bizottsagi_es_frakciotisztségek": {
+      "leiras": "A kormánytagok összeférhetetlenségi szabályok miatt jellemzően nem töltenek be parlamenti bizottsági vagy frakcióvezetői tisztséget, azonban ha egy képviselő ilyen posztot tölt be (pl. kormánybiztosként), az alaptiszteletdíja magasabb szorzóval számolódik (1,2x - 2,0x).",
+      "megjegyzes": "A képviselői tisztségek közötti többletjuttatások nem adódnak össze, mindig a legmagasabb szorzójú tisztség díjazása jár.",
+      "forras": "2012. évi XXXVI. törvény az Országgyűlésről (Ogytv.) 102–103. §"
+    },
+    "termeszetbeni_es_koltsegteritesi_juttatasok": {
+      "tetelek": [
+        "Hivatali személygépkocsi-használat (miniszterelnök, miniszterek, államtitkárok, helyettes államtitkárok, kormánybiztosok részére)",
+        "Képviselői lakhatási támogatás (budapesti lakással nem rendelkező képviselőknek, a képviselői alapdíj meghatározott százalékáig)",
+        "Képviselői irodabérleti és alkalmazotti keret (az Országgyűlés Hivatala finanszírozza a választókerületi/frakció-irodákat és titkársági munkatársakat)",
+        "Cafeteria és reprezentációs keret (kormányzati besorolás szerint évente meghatározott összegben)",
+        "Mobiltelefon-, internet- és üzemanyagkártya-használat"
+      ],
+      "forras": "2018. évi CXXV. törvény (Kit.) juttatási fejezete, 2012. évi XXXVI. törvény (Ogytv.) 105–109. §, valamint a kormany.hu és parlament.hu közzétételei"
+    },
+    "osszeférhetetlensegi_korlatok": {
+      "nem_lehet_kepviselo": [
+        "Helyettes államtitkár (kormánytisztviselői jogviszony)",
+        "Közigazgatási államtitkár (kormánytisztviselői jogviszony)",
+        "Főosztályvezető és alacsonyabb beosztású kormánytisztviselők"
+      ],
+      "kettos_javadalmazasra_jogosult_ha_kepviselo": [
+        "Miniszterelnök",
+        "Miniszterelnök-helyettes",
+        "Miniszter (tárcavezető és tárca nélküli miniszter)",
+        "Államtitkár (parlamenti és politikai államtitkárok)",
+        "Miniszterelnök politikai igazgatója",
+        "Kormánybiztos / miniszterelnöki biztos"
+      ],
+      "forras": "Magyarország Alaptörvénye, 2010. évi XLIII. törvény (Ksztv.), 2018. évi CXXV. törvény (Kit.) és 2012. évi XXXVI. törvény (Ogytv.) összeférhetetlenségi rendelkezései"
+    }
+  }
+}

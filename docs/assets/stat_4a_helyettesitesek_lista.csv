@@ -1,0 +1,201 @@
+meeting_index,date,minister,minister_label,ministry,substitute,type
+3,2010-06-06,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+5,2010-06-15,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+8,2010-07-14,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+10,2010-07-28,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+11,2010-08-11,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+11,2010-08-11,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+11,2010-08-11,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+11,2010-08-11,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+13,2010-09-01,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+13,2010-09-01,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+14,2010-09-08,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+14,2010-09-08,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+15,2010-09-22,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+15,2010-09-22,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+17,2010-10-06,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+17,2010-10-06,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+17,2010-10-06,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+18,2010-10-06,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Tállai András,Teljes ülésen helyettesítés
+18,2010-10-06,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+18,2010-10-06,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+21,2010-10-15,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Részidős váltás ülés közben
+22,2010-10-27,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+23,2010-11-03,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Részidős váltás ülés közben
+27,2010-11-24,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Részidős váltás ülés közben
+27,2010-11-24,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Részidős váltás ülés közben
+28,2010-12-02,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+28,2010-12-02,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Részidős váltás ülés közben
+28,2010-12-02,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+29,2010-12-08,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+29,2010-12-08,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Teljes ülésen helyettesítés
+29,2010-12-08,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+30,2010-12-15,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+31,2010-12-22,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+33,2011-01-12,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+34,2011-01-20,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Tállai András,Teljes ülésen helyettesítés
+34,2011-01-20,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+34,2011-01-20,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Részidős váltás ülés közben
+34,2011-01-20,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+35,2011-01-26,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+35,2011-01-26,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+35,2011-01-26,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+35,2011-01-26,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+35,2011-01-26,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+36,2011-02-02,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+37,2011-02-11,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+37,2011-02-11,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+37,2011-02-11,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+38,2011-02-18,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Részidős váltás ülés közben
+40,2011-02-26,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Részidős váltás ülés közben
+41,2011-03-02,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+42,2011-03-09,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Részidős váltás ülés közben
+42,2011-03-09,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+43,2011-03-16,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+45,2011-04-06,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+46,2011-04-13,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Teljes ülésen helyettesítés
+46,2011-04-13,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Tállai András,Teljes ülésen helyettesítés
+46,2011-04-13,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+47,2011-04-20,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Részidős váltás ülés közben
+47,2011-04-20,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Hoffmann Rózsa,Részidős váltás ülés közben
+48,2011-04-27,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+49,2011-05-11,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+49,2011-05-11,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+50,2011-05-17,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Részidős váltás ülés közben
+50,2011-05-17,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+50,2011-05-17,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+50,2011-05-17,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+51,2011-05-24,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+52,2011-05-31,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+52,2011-05-31,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Illés Zoltán,Teljes ülésen helyettesítés
+53,2011-06-07,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Részidős váltás ülés közben
+53,2011-06-07,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+53,2011-06-07,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+53,2011-06-07,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Illés Zoltán,Teljes ülésen helyettesítés
+53,2011-06-07,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+54,2011-06-21,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+54,2011-06-21,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+54,2011-06-21,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+55,2011-06-30,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+55,2011-06-30,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+55,2011-06-30,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+55,2011-06-30,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Részidős váltás ülés közben
+59,2011-07-25,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Teljes ülésen helyettesítés
+59,2011-07-25,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+59,2011-07-25,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+59,2011-07-25,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,V. Németh Zsolt,Teljes ülésen helyettesítés
+59,2011-07-25,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Soltész Miklós,Teljes ülésen helyettesítés
+59,2011-07-25,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+60,2011-08-03,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Tállai András,Teljes ülésen helyettesítés
+60,2011-08-03,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Illés Zoltán,Teljes ülésen helyettesítés
+60,2011-08-03,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Fónagy János,Teljes ülésen helyettesítés
+61,2011-08-17,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+61,2011-08-17,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+62,2011-08-31,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+66,2011-09-15,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Részidős váltás ülés közben
+66,2011-09-15,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+66,2011-09-15,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+67,2011-09-28,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Illés Zoltán,Teljes ülésen helyettesítés
+67,2011-09-28,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+68,2011-10-06,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+68,2011-10-06,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+68,2011-10-06,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Részidős váltás ülés közben
+69,2011-10-12,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Részidős váltás ülés közben
+70,2011-10-19,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+70,2011-10-19,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Részidős váltás ülés közben
+70,2011-10-19,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+71,2011-10-25,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Tállai András,Teljes ülésen helyettesítés
+71,2011-10-25,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+73,2011-11-09,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+73,2011-11-09,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+73,2011-11-09,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+74,2011-11-16,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Teljes ülésen helyettesítés
+74,2011-11-16,Fellegi Tamás,Fellegi Tamás – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+75,2011-11-23,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Ángyán József,Részidős váltás ülés közben
+76,2011-11-30,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+76,2011-11-30,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Részidős váltás ülés közben
+76,2011-11-30,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Soltész Miklós,Részidős váltás ülés közben
+77,2011-12-14,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+77,2011-12-14,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+78,2011-12-21,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+78,2011-12-21,Németh Lászlóné,Németh Lászlóné – nemzeti fejlesztési miniszter (NFM),NFM,Fónagy János,Teljes ülésen helyettesítés
+79,2011-12-28,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Teljes ülésen helyettesítés
+79,2011-12-28,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+82,2012-01-19,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,V. Németh Zsolt,Teljes ülésen helyettesítés
+83,2012-01-20,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Kardeván Endre,Teljes ülésen helyettesítés
+84,2012-01-23,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Győri Enikő,Teljes ülésen helyettesítés
+84,2012-01-23,Németh Lászlóné,Németh Lászlóné – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+86,2012-02-01,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Részidős váltás ülés közben
+86,2012-02-01,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+87,2012-02-03,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+87,2012-02-03,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+87,2012-02-03,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Czerván György,Részidős váltás ülés közben
+88,2012-02-06,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+88,2012-02-06,Németh Lászlóné,Németh Lászlóné – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Teljes ülésen helyettesítés
+90,2012-02-15,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+90,2012-02-15,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Győri Enikő,Részidős váltás ülés közben
+90,2012-02-15,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Illés Zoltán,Teljes ülésen helyettesítés
+91,2012-02-22,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Teljes ülésen helyettesítés
+93,2012-03-07,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+93,2012-03-07,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Czerván György,Teljes ülésen helyettesítés
+94,2012-03-21,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+95,2012-03-28,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+98,2012-04-25,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+98,2012-04-25,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Teljes ülésen helyettesítés
+98,2012-04-25,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+98,2012-04-25,Réthelyi Miklós,Réthelyi Miklós – nemzeti erőforrás miniszter (NEFMI),NEFMI/EMMI,Hoffmann Rózsa,Teljes ülésen helyettesítés
+100,2012-05-16,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+100,2012-05-16,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+101,2012-05-30,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Kardeván Endre,Részidős váltás ülés közben
+103,2012-06-20,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+103,2012-06-20,Balog Zoltán,Balog Zoltán – emberi erőforrások minisztere (EMMI),NEFMI/EMMI,Hoffmann Rózsa,Részidős váltás ülés közben
+103,2012-06-20,Németh Lászlóné,Németh Lászlóné – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Részidős váltás ülés közben
+103,2012-06-20,Németh Lászlóné,Németh Lászlóné – nemzeti fejlesztési miniszter (NFM),NFM,Fónagy János,Részidős váltás ülés közben
+104,2012-07-04,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+105,2012-07-11,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Illés Zoltán,Teljes ülésen helyettesítés
+105,2012-07-11,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Teljes ülésen helyettesítés
+106,2012-07-18,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,V. Németh Zsolt,Részidős váltás ülés közben
+107,2012-07-25,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+108,2012-08-08,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Teljes ülésen helyettesítés
+108,2012-08-08,Balog Zoltán,Balog Zoltán – emberi erőforrások minisztere (EMMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+109,2012-08-22,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Részidős váltás ülés közben
+109,2012-08-22,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+109,2012-08-22,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Győri Enikő,Teljes ülésen helyettesítés
+109,2012-08-22,Balog Zoltán,Balog Zoltán – emberi erőforrások minisztere (EMMI),NEFMI/EMMI,Halász János,Részidős váltás ülés közben
+109,2012-08-22,Balog Zoltán,Balog Zoltán – emberi erőforrások minisztere (EMMI),NEFMI/EMMI,Hoffmann Rózsa,Részidős váltás ülés közben
+109,2012-08-22,Németh Lászlóné,Németh Lászlóné – nemzeti fejlesztési miniszter (NFM),NFM,Molnár Ágnes,Részidős váltás ülés közben
+109,2012-08-22,Németh Lászlóné,Németh Lászlóné – nemzeti fejlesztési miniszter (NFM),NFM,Fónagy János,Részidős váltás ülés közben
+110,2012-08-29,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Részidős váltás ülés közben
+111,2012-09-04,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+111,2012-09-04,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Részidős váltás ülés közben
+111,2012-09-04,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Tállai András,Részidős váltás ülés közben
+111,2012-09-04,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+111,2012-09-04,Balog Zoltán,Balog Zoltán – emberi erőforrások minisztere (EMMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+112,2012-09-12,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Teljes ülésen helyettesítés
+112,2012-09-12,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+112,2012-09-12,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Győri Enikő,Részidős váltás ülés közben
+112,2012-09-12,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Részidős váltás ülés közben
+113,2012-09-19,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Teljes ülésen helyettesítés
+114,2012-09-28,Matolcsy György,Matolcsy György – nemzetgazdasági miniszter (NGM),NGM,Cséfalvay Zoltán,Teljes ülésen helyettesítés
+114,2012-09-28,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+114,2012-09-28,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Győri Enikő,Teljes ülésen helyettesítés
+114,2012-09-28,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Illés Zoltán,Részidős váltás ülés közben
+115,2012-10-01,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+115,2012-10-01,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Teljes ülésen helyettesítés
+116,2012-10-04,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Rétvári Bence,Teljes ülésen helyettesítés
+116,2012-10-04,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Teljes ülésen helyettesítés
+116,2012-10-04,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Czerván György,Teljes ülésen helyettesítés
+117,2012-10-10,Pintér Sándor,Pintér Sándor – belügyminiszter (BM),BM,Kontrát Károly,Részidős váltás ülés közben
+117,2012-10-10,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Részidős váltás ülés közben
+117,2012-10-10,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Kardeván Endre,Teljes ülésen helyettesítés
+117,2012-10-10,Balog Zoltán,Balog Zoltán – emberi erőforrások minisztere (EMMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+118,2012-10-17,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Hende Csaba (helyettesítő jogkörben),Teljes ülésen helyettesítés
+119,2012-10-24,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+119,2012-10-24,Balog Zoltán,Balog Zoltán – emberi erőforrások minisztere (EMMI),NEFMI/EMMI,Halász János,Teljes ülésen helyettesítés
+121,2012-11-07,Navracsics Tibor,Navracsics Tibor – KIM miniszter,KIM,Répássy Róbert,Részidős váltás ülés közben
+121,2012-11-07,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés
+121,2012-11-07,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Részidős váltás ülés közben
+122,2012-11-14,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Simicskó István,Részidős váltás ülés közben
+122,2012-11-14,Hende Csaba,Hende Csaba – honvédelmi miniszter (HM),HM,Vargha Tamás,Részidős váltás ülés közben
+125,2012-12-12,Fazekas Sándor,Fazekas Sándor – vidékfejlesztési miniszter (VM),VM,Budai Gyula,Részidős váltás ülés közben
+126,2012-12-19,Martonyi János,Martonyi János – külügyminiszter (KÜM),KÜM,Németh Zsolt,Teljes ülésen helyettesítés

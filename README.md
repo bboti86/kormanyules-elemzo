@@ -1,8 +1,8 @@
 # Kormányülés-elemző · 2010–2012
 
-A nemrég nyilvánosságra hozott magyar **kormányülési összefoglalók** (második Orbán-kormány, 2010. május – 2012. december) letöltését, teljes szöveges OCR-feldolgozását, statisztikai elemzését és vizualizációját tartalmazó projekt.
+A nemrég nyilvánosságra hozott magyar **kormányülési összefoglalók** (második Orbán-kormány, 2010. május – 2012. december) letöltését, teljes szöveges OCR-feldolgozását, statisztikai elemzését, vizualizációját és **AI/MCP-szerveres lekérdezhetőségét** tartalmazó projekt.
 
-Az eredmény egy **GitHub Pages**-en közzétehető, magyarázó szövegekkel összekötött adatújságírói weboldal (`docs/`), amely 9 darab R (`ggplot2` + `viridis`) diagramon és egy interaktív ülés-keresőn keresztül mutatja be, mikor, milyen hosszan, kiknek az előterjesztésében és miről tárgyalt a Kormány.
+Az eredmény egy **GitHub Pages**-en közzétehető, magyarázó szövegekkel összekötött adatújságírói weboldal (`docs/`), amely **13 darab R (`ggplot2` + `viridis`) diagramon** és egy interaktív ülés-keresőn keresztül mutatja be, mikor, milyen hosszan, kiknek az előterjesztésében, kiknek a helyettesítésével, milyen külső meghívottakkal, miről és mennyi adófizetői bérköltséggel tárgyalt a Kormány – kiegészítve egy **MCP szerverrel** (`mcp_server/`), amelyen keresztül AI-eszközök közvetlenül lekérdezhetik a teljes adatbázist.
 
 ## Az adatállomány számokban
 
@@ -11,10 +11,12 @@ Az eredmény egy **GitHub Pages**-en közzétehető, magyarázó szövegekkel ö
 | Közzétett kormányülések | **126** (2010: 31 · 2011: 48 · 2012: 47) |
 | Időszak | 2010. május 31. – 2012. december 19. |
 | PDF-oldalak összesen | 1 110 (ebből 1 041 érdemi, 69 üres hátoldal) |
-| OCR-rel kinyert szöveg | ~2,01 millió karakter |
+| OCR-rel kinyert szöveg | ~2,01 millió karakter + 200 DPI címlapi jelenléti OCR |
 | Tárgyalt napirendi témák és alpontok | 2 885 |
 | Strukturált napirendi blokkok (döntéstípussal) | 2 508 |
 | Miniszteri előterjesztések | 2 614 (2 323 egyéni + 291 közös) |
+| Ülésezéssel töltött összesített idő | **780,5 óra** (legrövidebb: 10 perc · leghosszabb: 23 óra 40 perc) |
+| Teljes munkáltatói személyi bérköltség (2010–2012) | **102,04 millió Ft** (2026-os kormányzati bérszinten: 360,18 millió Ft) |
 
 ## A weboldal tartalma (`docs/`)
 
@@ -29,7 +31,11 @@ Az eredmény egy **GitHub Pages**-en közzétehető, magyarázó szövegekkel ö
 | | 7. ábra | Döntéstípusok (elfogadás, vita/tudomásul vétel, levétel/elnapolás, két ülés közötti döntés) |
 | | 8. ábra | Ülések napszaki sávja, időtartam *violin plot* és jelenléti mutatók |
 | IV. Korszakhatárok | 9. ábra | 15 kiemelt politikai, pénzügyi és intézményi ügy idővonala |
-| V. Adatböngésző | – | Ékezetfüggetlen kereső mind a 126 ülés napirendi pontjai között, linkkel az eredeti PDF-re |
+| V. Rekordok, helyettesítések és bérköltség | 10. ábra | Miniszteri jelenléti fegyelem, hiányzások és államtitkári helyettesítési párok |
+| | 11. ábra | Nem kormánytag résztvevők (címlapi államtitkári mag + külső közjogi méltóságok, biztosok) |
+| | 12. ábra | Adófizetői bérköltség miniszterenként, ülésenként (*violin plot*) és évenként (+ 2026-os bérösszevetés) |
+| | 13. ábra | Visszatérő kulcstémák toplistája, tárcánkénti „visszadobási” arány és a 7 hétvégi rendkívüli ülés |
+| VI. Adatböngésző | – | Ékezetfüggetlen kereső mind a 126 ülés napirendi pontjai, idősávjai és bérköltsége között, linkkel az eredeti PDF-re |
 
 Minden ábra nagyítható, és letölthető SVG, PNG, valamint a mögöttes CSV formátumban is. A weboldal tisztán statikus (HTML + CSS + JavaScript, build lépés nélkül).
 
@@ -45,80 +51,96 @@ kormanyules-elemzo/
 │   └── README.md
 ├── elemzes/                         # 2–4. lépés: OCR, kinyerés, R-diagramok
 │   ├── full_ocr_pipeline.py         #   vízjel-szűrés + Tesseract (hun) OCR
+│   ├── cover_hires_ocr.py           #   200 DPI második OCR a 126 címlap jelenléti ívére
 │   ├── extract_topics.py            #   ülésenkénti témaszám
 │   ├── extract_presenters.py        #   előterjesztők (személy + tisztség, egyéni/közös)
 │   ├── extract_deep_analytics.py    #   szakterület, döntéstípus, időtartam, jelenlét, kulcsügyek
-│   ├── build_sqlite_db.py           #   SQLite + FTS5 teljes szöveges adatbázis
+│   ├── extract_extremes_and_costs.py #  rekordok, helyettesítések, meghívottak és bérköltségek
+│   ├── build_sqlite_db.py           #   SQLite + FTS5 teljes szöveges és analitikai adatbázis
 │   ├── build_web_data.py            #   ábrák és kereső-adatok másolása a docs/ alá
 │   ├── plot_idovonal_ggplot.R       #   1. ábra
 │   ├── plot_kormanytagok_ggplot.R   #   3–4. ábra
 │   ├── plot_deep_analytics_ggplot.R #   2., 5–9. ábra
+│   ├── plot_extremes_and_costs_ggplot.R # 10–13. ábra
 │   ├── *.png / *.svg / *.csv        #   generált ábrák és statisztikai táblák
+│   └── README.md
+├── mcp_server/                      # AI / Model Context Protocol (MCP) szerver
+│   ├── kormanyules_mcp_server.py    #   9 lekérdező tool + 2 resource (FastMCP + stdlib fallback)
+│   ├── requirements.txt
 │   └── README.md
 ├── data/                            # Feldolgozott adattermékek
 │   ├── kormanyulesek_2010_2012_full_ocr.json.gz  # teljes OCR-korpusz oldalanként
+│   ├── cover_hires_ocr.json                      # 200 DPI címlapi OCR-korpusz
 │   ├── structured_meetings_2010_2012.json        # strukturált ülés- és napirendi adatok
-│   ├── kormanyulesek.sqlite                      # SQLite FTS5 adatbázis (kereséshez, MCP-hez)
+│   ├── orban_kormany_javadalmazas_2010_2026.json # törvényi illetmények és KSH átlagbérek (2010–2026)
+│   ├── kormanyulesek.sqlite                      # SQLite FTS5 adatbázis (kereséshez és az MCP szerverhez)
 │   └── manifest.json                             # forrás-PDF-ek listája és URL-jei
 ├── docs/                            # GitHub Pages weboldal
 │   ├── index.html · index.css · app.js
-│   ├── assets/                      #   ábrák (PNG/SVG) és CSV-k
-│   └── data/meetings_explorer.json  #   az adatböngésző adatai
+│   ├── assets/                      #   13 ábra (PNG/SVG) és összes CSV adattábla
+│   └── data/                        #   meetings_explorer.json és extremes_summary.json
 └── .github/workflows/pages.yml      # automatikus Pages-telepítés a main ágról
 ```
 
 > **Megjegyzés:** A nyers, szkennelt PDF-ek méretük miatt nem kerülnek a repository-ba (`.gitignore`), a letöltő programmal bármikor reprodukálhatóan letölthetők.
 
-## A teljes feldolgozás reprodukálása
+## MCP szerver gyors indítása (AI-asszisztensekhez)
 
-**Függőségek:** Python 3.10+ (`pymupdf`, `numpy`, `pillow`, `pypdf`), `tesseract-ocr` + `tesseract-ocr-hun`, R 4.x (`ggplot2`, `viridis`, `dplyr`, `tidyr`, `patchwork`, `ggbeeswarm`, `ggrepel`, `ragg`, `svglite`).
+Az `mcp_server/kormanyules_mcp_server.py` külső függőség nélkül (`stdio` módban) vagy a hivatalos `mcp` csomaggal (`stdio` / `sse` / `streamable-http`) egyaránt futtatható:
+
+```bash
+# Gyors önellenőrzés
+python3 mcp_server/kormanyules_mcp_server.py --self-test
+
+# Csatlakoztatási útmutató (Claude Desktop, Cursor, VS Code, Antigravity):
+# lásd: mcp_server/README.md
+```
+
+## A teljes feldolgozás reprodukálása
 
 ```bash
 # 1. PDF-ek letöltése és évenkénti összefűzése (letoltott_pdfek/)
 python3 letolto_program/kormanyulesek_letolto.py
 python3 letolto_program/evszam_osszeallito.py
 
-# 2. Teljes oldalas magyar OCR (több óra; megszakítás után folytatható)
+# 2. Teljes oldalas magyar OCR + 200 DPI címlap-OCR (megszakítás után folytatható)
 python3 elemzes/full_ocr_pipeline.py
+python3 elemzes/cover_hires_ocr.py
 
-# 3. Strukturált kinyerés és adatbázis
+# 3. Strukturált kinyerés és SQLite FTS5 adatbázis
 python3 -m elemzes.extract_topics
 python3 -m elemzes.extract_presenters
 python3 -m elemzes.extract_deep_analytics
+python3 -m elemzes.extract_extremes_and_costs
 python3 -m elemzes.build_sqlite_db
 
-# 4. R-diagramok
+# 4. R-diagramok (1–13. ábra)
 Rscript elemzes/plot_idovonal_ggplot.R
 Rscript elemzes/plot_kormanytagok_ggplot.R
 Rscript elemzes/plot_deep_analytics_ggplot.R
+Rscript elemzes/plot_extremes_and_costs_ggplot.R
 
 # 5. Weboldal-adatok frissítése és helyi előnézet
 python3 -m elemzes.build_web_data
 python3 -m http.server 8080 --directory docs
 ```
 
-Részletek: [`letolto_program/README.md`](letolto_program/README.md) és [`elemzes/README.md`](elemzes/README.md).
+Részletek: [`letolto_program/README.md`](letolto_program/README.md), [`elemzes/README.md`](elemzes/README.md) és [`mcp_server/README.md`](mcp_server/README.md).
 
 ## Közzététel GitHub Pages-en
 
 A `.github/workflows/pages.yml` minden `main` ágra történő push után telepíti a `docs/` mappát. Egyszeri beállítás: **Settings → Pages → Build and deployment → Source: GitHub Actions**. (Ingyenes fióknál a Pages-hez a repository-nak nyilvánosnak kell lennie.)
 
-## Módszertani megjegyzések és korlátok
-
-- A forrásdokumentumok szöveges réteg nélküli szkennelt képek átlós *„NEM NYILVÁNOS”* pecséttel; ezt szürkeárnyalatos kontrasztnyújtással szűrjük ki az OCR előtt. Az OCR-hibák miatt egyes számok kis mértékben eltérhetnek a kézi számlálástól.
-- A témák szakterületi besorolása és a döntéstípusok azonosítása kulcsszó- és mintaillesztésen alapul, nem kézi kódoláson.
-- Az összefoglalók nem szó szerinti jegyzőkönyvek: a kormányülésen kívül (Országgyűlésben, egyéni képviselői indítvánnyal) eldőlt ügyek alulreprezentáltak.
-
 ## Ütemterv
 
 - [x] Repository és PDF-letöltő publikálása (titok- és kulcsellenőrzéssel)
-- [x] Teljes oldalas magyar OCR mind az 1 041 érdemi oldalra
-- [x] Strukturált kinyerés: témák, előterjesztők, döntéstípusok, időtartam, jelenlét, kulcsügyek
-- [x] 9 R `ggplot2` + `viridis` diagram
+- [x] Teljes oldalas magyar OCR mind az 1 041 érdemi oldalra + 200 DPI címlapi jelenléti OCR
+- [x] Strukturált kinyerés: témák, előterjesztők, döntéstípusok, időtartam, jelenlét, helyettesítések, meghívottak és adófizetői bérköltség
+- [x] 13 R `ggplot2` + `viridis` diagram
 - [x] GitHub Pages weboldal magyarázó szövegekkel és interaktív keresővel
-- [ ] MCP szerver, amelyen keresztül AI-eszközök lekérdezhetik a feldolgozott adatokat (`data/kormanyulesek.sqlite`)
+- [x] MCP szerver (`mcp_server/`), amelyen keresztül AI-eszközök lekérdezhetik a feldolgozott adatokat (`data/kormanyulesek.sqlite`)
 - [ ] Újabb évek feldolgozása a közzétételüket követően
 
 ## Adatforrás
 
-A dokumentumok forrása Magyarország Kormányának hivatalos honlapja (`kormany.hu`); a gyűjtőoldalak listája a [`letolto_program/sources.json`](letolto_program/sources.json), az egyes PDF-ek URL-jei a [`data/manifest.json`](data/manifest.json) fájlban találhatók.
+A dokumentumok forrása Magyarország Kormányának hivatalos honlapja (`kormany.hu`); a gyűjtőoldalak listája a [`letolto_program/sources.json`](letolto_program/sources.json), az egyes PDF-ek URL-jei a [`data/manifest.json`](data/manifest.json), a kormányzati javadalmazási adatok pedig a [`data/orban_kormany_javadalmazas_2010_2026.json`](data/orban_kormany_javadalmazas_2010_2026.json) fájlban találhatók.

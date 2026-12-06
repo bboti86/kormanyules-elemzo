@@ -209,7 +209,18 @@
     const htmlParts = slice.map((entry, idx) => {
       const m = entry.meeting;
       const openByDefault = idx === 0 && entry.isFilteredSub ? ' open' : '';
-      const durText = m.duration_hours ? m.duration_hours.toFixed(1).replace('.', ',') + ' óra' : null;
+      const durText = m.duration_hours
+        ? m.duration_hours < 1
+          ? Math.round(m.duration_hours * 60) + ' perc'
+          : m.duration_hours.toFixed(1).replace('.', ',') + ' óra'
+        : null;
+      const clockSpan =
+        m.start_clock && m.end_clock ? m.start_clock + '–' + m.end_clock : null;
+      const costText = m.employer_cost_huf
+        ? m.employer_cost_huf >= 1000000
+          ? (m.employer_cost_huf / 1000000).toFixed(2).replace('.', ',') + ' M Ft'
+          : Math.round(m.employer_cost_huf / 1000) + ' eFt'
+        : null;
 
       const itemsHtml = entry.itemsToShow
         .map((it) => {
@@ -241,6 +252,14 @@
           '" target="_blank" rel="noopener">Eredeti PDF (kormany.hu) ↗</a>'
         : '';
 
+      const minAttText =
+        m.ministers_present != null
+          ? ' · Miniszterek: <strong>' +
+            m.ministers_present +
+            ' jelen</strong>' +
+            (m.ministers_absent ? ' (' + m.ministers_absent + ' távol)' : ' (hiánytalan)')
+          : '';
+
       return (
         '<div class="meeting-card' +
         openByDefault +
@@ -264,14 +283,17 @@
         m.pages +
         ' oldal</span>' +
         (durText ? '<span class="meta-pill">' + durText + '</span>' : '') +
+        (costText ? '<span class="meta-pill cost-pill" title="Becsült teljes munkáltatói bérköltség">' + costText + '</span>' : '') +
         '</div>' +
         '</button>' +
         '<div class="meeting-details">' +
         '<div class="meeting-details-top">' +
-        '<span>Érintett tárcák az ülésen: <strong>' +
+        '<span>Érintett tárcák: <strong>' +
         escapeHtml((m.ministries || []).join(', ') || '–') +
         '</strong>' +
-        (m.attendees ? ' · Címlapon jelen: ' + m.attendees + ' fő' : '') +
+        (clockSpan ? ' · Idősáv: <strong>' + escapeHtml(clockSpan) + '</strong>' : '') +
+        minAttText +
+        (m.attendees ? ' · Címlapon összesen: ' + m.attendees + ' fő' : '') +
         '</span>' +
         pdfLinkHtml +
         '</div>' +

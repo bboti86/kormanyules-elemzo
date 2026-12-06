@@ -579,6 +579,72 @@ body {
   color: var(--ink-600);
 }
 
+/* Extremities & Records Showcase Grid */
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 1.8rem 0 2.4rem;
+}
+
+.record-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--viridis-teal);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.record-card.accent-deep {
+  border-left-color: var(--viridis-deep);
+}
+
+.record-card.accent-indigo {
+  border-left-color: var(--viridis-indigo);
+}
+
+.record-card.accent-emerald {
+  border-left-color: var(--viridis-emerald);
+}
+
+.record-card.accent-amber {
+  border-left-color: hsl(38, 90%, 48%);
+}
+
+.record-tag {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-400);
+  margin-bottom: 0.3rem;
+}
+
+.record-value {
+  font-family: var(--font-mono);
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--ink-950);
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+
+.record-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--ink-600);
+}
+
+.meta-pill.cost-pill {
+  background: var(--bg-tint-amber);
+  border-color: hsl(42, 55%, 80%);
+  color: hsl(32, 80%, 24%);
+  font-weight: 700;
+}
+
 /* ==========================================================================
    Interactive 126-Meeting Explorer
    ========================================================================== */
@@ -921,7 +987,8 @@ body {
   .kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .era-grid {
+  .era-grid,
+  .records-grid {
     grid-template-columns: 1fr;
   }
   .explorer-controls {
