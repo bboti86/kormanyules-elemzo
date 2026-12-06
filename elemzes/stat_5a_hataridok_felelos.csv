@@ -1,0 +1,11 @@
+ministry,total_tasks,azonnal_count,azonnal_pct,within_7d_count,urgent_le7d_pct,d8_30_count,d31_plus_count,folyamatos_count,event_bound_count,dated_tasks_count,median_days_including_zero,median_calendar_days_gt0,mean_calendar_days_gt0
+NGM,161,13,8.1,49,38.5,26,34,4,35,122,7.0,13,26.7
+NEFMI/EMMI,159,10,6.3,39,30.8,23,41,2,44,113,14,17,38.3
+KIM,155,13,8.4,43,36.1,41,24,2,32,121,9,13.0,21.3
+NFM,118,8,6.8,29,31.4,29,30,1,21,96,14.0,19.0,36.9
+BM,76,5,6.6,13,23.7,10,31,3,14,59,36,38.5,40.0
+VM,62,6,9.7,13,30.6,16,14,1,12,49,14,14,28.3
+ME / TNM,48,8,16.7,12,41.7,9,7,1,11,36,7.0,12.0,26.9
+KÜM,11,1,9.1,6,63.6,2,1,0,1,10,7.0,7,14.7
+HM,7,0,0.0,4,57.1,2,0,0,1,6,7.0,7.0,11.8
+Valamennyi miniszter,7,0,0.0,1,14.3,2,1,1,2,4,19.0,19.0,23

@@ -36,7 +36,8 @@
         <a href="#dontesek" class="nav-link">III. Témák és döntések</a>
         <a href="#korszak" class="nav-link">IV. Korszakhatárok</a>
         <a href="#rekordok" class="nav-link">V. Rekordok és bérköltség</a>
-        <a href="#kereso" class="nav-link">VI. Kereső</a>
+        <a href="#kulisszak" class="nav-link">VI. Kulisszák és milliárdok</a>
+        <a href="#kereso" class="nav-link">VII. Kereső</a>
       </div>
     </div>
   </nav>
@@ -856,10 +857,193 @@
       </div>
     </section>
 
-    <!-- VI. FEJEZET: Interaktív Jegyzőkönyv-kereső -->
+    <!-- VI. FEJEZET: Kulisszák mögött – Határidők, zárt határozatok, Napirend előtt és milliárdok -->
+    <section class="chapter" id="kulisszak">
+      <div class="prose-block">
+        <span class="chapter-number">VI. fejezet · Végrehajtási tempó, titkosság, szóbeli nyitányok és milliárdok</span>
+        <h2>Rövid póráz, zárt 2000/3000-es határozatok, „Napirend előtt” és költségvetési milliárdok</h2>
+        <p>
+          A kormányülési emlékeztetők szövegtestének mélyebb rétegeiben négy olyan működési mechanizmus rajzolódik ki,
+          amely a Magyar Közlöny hivatalos jogszabályaiból kívülről láthatatlan marad: milyen szoros határidőkkel
+          hajtotta a minisztériumokat a kabinet, mi dőlt el zárt (<em>2000-es</em> és <em>3000-es</em>) kormányhatározatokban,
+          miről tárgyaltak írásos előterjesztés nélkül az ülések elején, és mekkora forintösszegek mozogtak az asztalon.
+        </p>
+
+        <h3>1. „Határidő: azonnal” – milyen rövid pórázon dolgoztak a minisztériumok?</h3>
+        <p>
+          A jegyzőkönyvekben összesen <strong>581 explicit <code>Határidő:</code> záradékot</strong> párosítottunk a felelős
+          tárcákat kijelölő <code>Felelős:</code> sorokkal. Az adatok rendkívül feszes végrehajtási tempót mutatnak:
+          minden tizenkettedik feladat (<strong>48 db, 8,3%</strong>) szó szerint <strong>„azonnal”</strong> végrehajtandó
+          utasításként született, további <strong>149 feladatot (25,7%)</strong> pedig legfeljebb egy héten belül – jellemzően
+          <em>„a Kormány következő ülésére”</em> – kellett teljesíteni. Vagyis a kiszabott kormányzati feladatok
+          <strong>több mint egyharmada (33,9%) hét napon belüli határidőt kapott</strong>.
+        </p>
+        <p>
+          A legtöbb határidős végrehajtási feladatot a gazdasági, társadalompolitikai és kodifikációs csúcsminisztériumok
+          kapták: az <strong>NGM (161 feladat, 38,5%-a egy héten belüli)</strong>, a <strong>NEFMI/EMMI (159 feladat)</strong>,
+          a <strong>KIM (155 feladat, 13 azonnali utasítással)</strong> és az <strong>NFM (118 feladat)</strong>. A dátumhoz
+          kötött feladatok hegedűdiagramja (<code>geom_violin</code>) látványos különbséget tár fel: míg az NGM és a KIM
+          naptári feladatainak medián átfutási ideje mindössze <strong>13 nap</strong> volt, addig a <strong>Belügyminisztérium
+          (BM, medián: 38,5 nap)</strong> ritkábban kapott rögtönzött másnapi feladatot, és hosszabb szervezeti-kodifikációs
+          ütemtervekkel dolgozott.
+        </p>
+      </div>
+
+      <!-- 14. ÁBRA (5A) -->
+      <figure class="figure-card" id="fig-card-14">
+        <div class="figure-header">
+          <span class="figure-badge">14. ÁBRA · HATÁRIDŐ-SZIGOR ÉS VÉGREHAJTÁSI TEMPÓ TÁRCÁNKÉNT</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_5a_hatarido_szigor.png" data-zoom-title="14. ábra – Határidő-szigor ('Határidő: azonnal') és végrehajtási tempó tárcánként">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_5a_hatarido_szigor.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_5a_hatarido_szigor.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_5a_hataridok_felelos.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_5a_hatarido_szigor.png" data-zoom-title="14. ábra – Határidő-szigor ('Határidő: azonnal') és végrehajtási tempó tárcánként">
+          <img src="assets/fig_5a_hatarido_szigor.png" alt="Felelős tárcákra kiszabott feladatok száma, sürgőssége és az átfutási napok hegedűdiagramja" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Balra a <code>Felelős:</code> és <code>Határidő:</code> párok száma és sürgősségi összetétele tárcánként;
+          jobbra a naptári/azonnali határidős feladatok átfutási idejének eloszlása (logaritmikus nap-skálán).
+        </figcaption>
+      </figure>
+
+      <div class="prose-block">
+        <h3>2. A nyilvánosság rétegei: Magyar Közlöny vs. zárt („2000-es” és „3000-es”) határozatok</h3>
+        <p>
+          A magyar kormányzati ügyrendben éles határvonal húzódik a <em>Magyar Közlönyben</em> kihirdetett jogszabályok és
+          <code>1000-es</code> számozású nyilvános kormányhatározatok, valamint a nem nyilvános <strong><code>2000-es</code></strong>,
+          a legszűkebb körű, jellemzően nemzetgazdasági-vagyoni vagy nemzetbiztonsági tárgyú <strong><code>3000-es</code>
+          zárt kormányhatározatok</strong> és a <strong>minősített előterjesztések</strong> között. A 2&nbsp;508 napirendi blokk
+          besorolása megmutatja: a kormányülések napirendjének csupán <strong>11,9%-a (299 pont)</strong> volt parlamenti
+          törvényjavaslat vagy OGY-határozat, <strong>7,3%-a (184 pont)</strong> kormányrendelet, és <strong>18,5%-a (463 pont)</strong>
+          nyilvános kormányhatározat vagy normatív feladat-utasítás – miközben <strong>61,4% (1&nbsp;539 pont)</strong>
+          a Közlönyben közvetlenül meg nem jelenő belső állásfoglalás, jelentés, koncepció vagy EU-s tárgyalási mandátum volt.
+        </p>
+        <p>
+          Miután a szövegbányászat során szigorúan kiszűrtük a környezetvédelmi <em>„Natura 2000-es”</em> hivatkozásokat,
+          <strong>29 konkrét zárt (<code>2000-es</code> / <code>3000-es</code>) vagy minősített/nemzetbiztonsági ügy</strong>
+          rajzolódott ki a korpuszból. Különösen beszédes az az öt ügy, amelyben <strong><code>3000-es</code> zárt
+          kormányhatározat</strong> nyomát rögzítették az emlékeztetők: az állami műkincsvásárlásokról szóló
+          <code>3004/2011. Korm. határozat</code> (2011. nov. 30., NFM), a Richter-részvényekre átcserélhető állami kötvények
+          refinanszírozását rendező <code>3011/2012</code> (2012. okt. 17., NGM), egy magyarországi hitelintézet
+          tőkehelyzetének megerősítéséről szóló <code>3012/2012</code> (2012. nov. 14.), az állami vagyonátadásokat érintő
+          <code>3017/2012</code> (2012. nov. 21.), valamint az <strong>MVM Zrt. és az E.ON SE közötti gázüzletág-felvásárlási
+          tárgyalások</strong> zárt <code>3000-es</code> határozattervezete (2012. dec. 12., NFM). A <code>2000-es</code>
+          körben tűnik fel többek között a Terrorelhárítási Központ (<code>2239/2005</code>), a határon túli nem pályázati
+          egyedi támogatások (<code>2016/2011</code>) és az afganisztáni ISAF-misszió (<code>2186/2008</code>), míg kifejezetten
+          <em>„(minősített)”</em> jelzéssel szerepelt az <strong>Audi Hungaria szakképzési megállapodása</strong> (2012. nov. 14.)
+          és az <strong>egészségügyi szakellátó intézmények állami átvétele</strong> (2012. dec. 12.).
+        </p>
+      </div>
+
+      <!-- 15. ÁBRA (5B) -->
+      <figure class="figure-card" id="fig-card-15">
+        <div class="figure-header">
+          <span class="figure-badge">15. ÁBRA · NYILVÁNOS JOGSZABÁLYOK VS. ZÁRT (2000/3000-ES) ÉS MINŐSÍTETT DÖNTÉSEK</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_5b_zart_hatarozatok_es_jogforrasok.png" data-zoom-title="15. ábra – A 2 508 napirendi blokk jogforrási szerkezete és a 29 zárt / minősített ügy idővonala">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_5b_zart_hatarozatok_es_jogforrasok.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_5b_zart_hatarozatok_es_jogforrasok.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_5b_zart_hatarozatok_lista.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_5b_zart_hatarozatok_es_jogforrasok.png" data-zoom-title="15. ábra – A 2 508 napirendi blokk jogforrási szerkezete és a 29 zárt / minősített ügy idővonala">
+          <img src="assets/fig_5b_zart_hatarozatok_es_jogforrasok.png" alt="Jogforrási és nyilvánossági szerkezet évenként, valamint a 29 zárt 2000/3000-es és minősített napirendi pont idővonala" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Balra fent a teljes napirend jogforrási megoszlása (2010–2012); balra lent a zárt és minősített ügyek tárcánkénti
+          megoszlása; jobbra a 29 azonosított zárt/minősített ügy idővonala a legfontosabb konkrét határozatokkal.
+        </figcaption>
+      </figure>
+
+      <div class="prose-block">
+        <h3>3. „Napirend előtt” – miről beszéltek a miniszterek írásos előterjesztés nélkül?</h3>
+        <p>
+          A 126 kormányülés több mint felén – <strong>69 ülésen (54,8%)</strong> – a számozott napirendi pontok előtt egy
+          külön <em>„Napirend előtt”</em> fejezettel indult az ülés, összesen <strong>166 elkülöníthető szóbeli
+          tájékoztatóval</strong>. Míg 2010-ben csak az ülések harmadán (32,3%) éltek ezzel az eszközzel, 2011-ben (62,5%) és
+          2012-ben (61,7%) már állandó politikai-gazdasági „helyzetértékelő szobává” vált a kabinet nyitánya.
+        </p>
+        <p>
+          A szóbeli nyitányokat két szereplő uralta: <strong>Matolcsy György (54 megszólalás)</strong> és
+          <strong>Orbán Viktor (51 megszólalás)</strong> adta az összes napirend előtti felszólalás közel kétharmadát,
+          őket <strong>Martonyi János (18)</strong> külpolitikai és uniós beszámolói követték. A témák <strong>65,1%-a
+          (108 eset)</strong> makrogazdasági, árfolyam-, adó- és IMF-válságkezelés volt: írásos előterjesztés nélkül itt
+          számoltak be az IMF-tárgyalások 2010. júliusi felfüggesztéséről, a svájci frank árfolyamkilengéseiről, a
+          Bankszövetséggel kötött devizahiteles alkuról (2011. máj. 31.), a 2011. november végi hitelminősítői leminősítésről
+          és a külföldi sajtókritikákra adandó kormányzati válaszokról.
+        </p>
+      </div>
+
+      <!-- 16. ÁBRA (5C) -->
+      <figure class="figure-card" id="fig-card-16">
+        <div class="figure-header">
+          <span class="figure-badge">16. ÁBRA · „NAPIREND ELŐTT”: SZÓBELI MINISZTERI TÁJÉKOZTATÓK (2010–2012)</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_5c_napirend_elott.png" data-zoom-title="16. ábra – Írásos előterjesztés nélkül: a 'Napirend előtt' elhangzó szóbeli tájékoztatók világa">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_5c_napirend_elott.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_5c_napirend_elott.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_5c_napirend_elott_esemenyek.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_5c_napirend_elott.png" data-zoom-title="16. ábra – Írásos előterjesztés nélkül: a 'Napirend előtt' elhangzó szóbeli tájékoztatók világa">
+          <img src="assets/fig_5c_napirend_elott.png" alt="Napirend előtti felszólalók, témakörök, éves gyakoriság és a 126 ülés idővonala" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Fent balra a 166 napirend előtti szóbeli megszólalás megoszlása felszólaló és témakör szerint; fent jobbra az
+          érintett ülések éves aránya; lent a jegyzőkönyvi terjedelem idővonala a legfontosabb politikai-gazdasági csúcspontokkal.
+        </figcaption>
+      </figure>
+
+      <div class="prose-block">
+        <h3>4. Milliárdok az asztalon: a jegyzőkönyvekben szereplő forintösszegek szövegbányászata</h3>
+        <p>
+          Bár a kormányülési emlékeztetők többsége csak a jogszabály vagy előterjesztés címét rögzíti, <strong>61 napirendi
+          blokkban</strong> konkrét forintösszeget is leírtak a jegyzőkönyvvezetők (a devizaösszegeket és az olyan nem pénzügyi
+          számokat, mint a <em>„3 millió biztosított”</em>, szigorúan kiszűrve). A logaritmikus skálás hegedűdiagram élesen
+          elkülöníti a tárcák pénzügyi léptékét: míg az <strong>NGM (22 számszerűsített tétel)</strong> által vitt ügyek
+          medián értéke <strong>25,8 milliárd Ft</strong>, az <strong>NFM-é (17 tétel)</strong> pedig <strong>5,0 milliárd Ft</strong>
+          volt, addig a <strong>KIM (medián: 900 millió Ft)</strong> és a <strong>NEFMI/EMMI (medián: 850 millió Ft)</strong>
+          jellemzően százmilliós–milliárdos intézményi és tartalék-átcsoportosításokkal szerepelt.
+        </p>
+        <p>
+          Ha különválasztjuk a 100 milliárd Ft feletti makroköltségvetési kereteket (például az Új Széchenyi Terv
+          <strong>750 Mrd Ft-os</strong> éves uniós keretigényét, a 2012-es költségvetés <strong>600–650 Mrd Ft-os</strong>
+          kiadáscsökkentési célját, a közösségi közlekedési vállalatok <strong>578 Mrd Ft-os</strong> adósságátvállalási
+          keretét vagy a Széll Kálmán Terv <strong>550 Mrd Ft-os</strong> egyenlegjavító hatását), az <strong>54 egyedi operatív
+          ágazati tétel (≤100 Mrd Ft)</strong> összesített értéke így is eléri a <strong>613,0 milliárd forintot</strong> –
+          élén az Egészségbiztosítási Alap 100 Mrd Ft-os hiányrendezésével, a fővárosi közösségi közlekedés (BKV) 45 Mrd Ft-os
+          finanszírozásával és a MÁV Zrt. 38 Mrd Ft-os konszolidációs támogatásával.
+        </p>
+      </div>
+
+      <!-- 17. ÁBRA (5D) -->
+      <figure class="figure-card" id="fig-card-17">
+        <div class="figure-header">
+          <span class="figure-badge">17. ÁBRA · FORINTÖSSZEGEK SZÖVEGBÁNYÁSZATA: MILLIÓKTÓL A SZÁZMILLIÁRDOKIG</span>
+          <div class="figure-actions">
+            <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_5d_penzosszegek_milliardok.png" data-zoom-title="17. ábra – Milliárdok a zárt ajtók mögött: a jegyzőkönyvekben szereplő forintösszegek szövegbányászata">Nagyítás</button>
+            <a class="btn-chip" href="assets/fig_5d_penzosszegek_milliardok.svg" download>SVG</a>
+            <a class="btn-chip" href="assets/fig_5d_penzosszegek_milliardok.png" download>PNG</a>
+            <a class="btn-chip" href="assets/stat_5d_penzosszegek_egyedi.csv" download>CSV adat</a>
+          </div>
+        </div>
+        <div class="figure-img-wrap" data-zoom-src="assets/fig_5d_penzosszegek_milliardok.png" data-zoom-title="17. ábra – Milliárdok a zárt ajtók mögött: a jegyzőkönyvekben szereplő forintösszegek szövegbányászata">
+          <img src="assets/fig_5d_penzosszegek_milliardok.png" alt="Napirendi pontok forintösszegeinek log10 skálás hegedűdiagramja tárcánként, szakterületi összegek és a 10 legnagyobb tétel" loading="eager" />
+        </div>
+        <figcaption class="figure-caption">
+          Balra a 61 számszerűsített napirendi blokk vezető forintösszegének <code>log10</code> skálás eloszlása tárcánként;
+          jobbra fent az operatív (≤100 Mrd Ft) tételek szakterületi összege; jobbra lent a 10 legnagyobb jegyzőkönyvi tétel.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- VII. FEJEZET: Interaktív Jegyzőkönyv-kereső -->
     <section class="chapter" id="kereso">
       <div class="prose-block">
-        <span class="chapter-number">VI. fejezet · Interaktív adatböngésző</span>
+        <span class="chapter-number">VII. fejezet · Interaktív adatböngésző</span>
         <h2>Keresés a 126 kormányülés és a 2 508 napirendi pont között</h2>
         <p>
           Az alábbi böngészőben kulcsszóra (ékezetfüggetlenül is), évszámra és előterjesztő minisztériumra szűrve

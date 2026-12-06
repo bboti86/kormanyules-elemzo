@@ -192,6 +192,18 @@ def main() -> None:
         ("kormanytagok_osszesito.csv", "presenter_summary"),
         ("stat_2a_tarcak_aktivitas.csv", "ministry_activity"),
         ("stat_3a_kiemelt_ugyek.csv", "flagship_topics_timeline"),
+        ("stat_5a_hataridok_kategoria.csv", "deadline_categories"),
+        ("stat_5a_hataridok_felelos.csv", "deadline_by_ministry"),
+        ("stat_5a_hataridok_egyedi_napok.csv", "deadline_dated_tasks"),
+        ("stat_5b_jogszabaly_es_nyilvanossag.csv", "legal_instrument_tiers"),
+        ("stat_5b_zart_hatarozatok_tarca.csv", "closed_decisions_by_ministry"),
+        ("stat_5b_zart_hatarozatok_lista.csv", "closed_decisions_catalog"),
+        ("stat_5c_napirend_elott_idovonal.csv", "preagenda_timeline"),
+        ("stat_5c_napirend_elott_szereplok.csv", "preagenda_speakers_themes"),
+        ("stat_5c_napirend_elott_esemenyek.csv", "preagenda_interventions"),
+        ("stat_5d_penzosszegek_egyedi.csv", "budget_items_catalog"),
+        ("stat_5d_penzosszegek_tarca.csv", "budget_by_ministry"),
+        ("stat_5d_penzosszegek_szakterulet.csv", "budget_by_domain"),
     ]
     for fname, tname in extra_tables:
         load_csv_into_table(cur, ELEMZES_DIR / fname, tname)
@@ -207,6 +219,7 @@ def main() -> None:
 
     conn.commit()
     conn.execute("VACUUM")
+    conn.execute("PRAGMA journal_mode = DELETE")
     conn.close()
 
     size_mb = DB_PATH.stat().st_size / (1024 * 1024)

@@ -2,11 +2,11 @@
 
 Ez a mappa egy **Model Context Protocol (MCP)** szervert tartalmaz, amelyen keresztül bármely MCP-kompatibilis AI-asszisztens (**Claude Desktop, Claude Code, Cursor, VS Code Copilot, Antigravity, Windsurf** stb.) közvetlenül lekérdezheti a feldolgozott 2010–2012. évi magyar kormányülési adatbázist (`data/kormanyulesek.sqlite`).
 
-## Mit tud a szerver? (9 MCP Tool + 2 Resource)
+## Mit tud a szerver? (13 MCP Tool + 2 Resource)
 
 | MCP Tool neve | Mit csinál? |
 | :--- | :--- |
-| `overview_summary` | Teljes áttekintés a korpuszról (126 ülés, 1 041 oldal, 2 885 téma, éves bérköltségek, leghosszabb/legrövidebb ülés, SQL táblák). |
+| `overview_summary` | Teljes áttekintés a korpuszról (126 ülés, 1 041 oldal, 2 885 téma, éves bérköltségek, leghosszabb/legrövidebb ülés, 29 SQL tábla). |
 | `search_meetings_fulltext` | Teljes szöveges **SQLite FTS5** (+ ékezetfüggetlen tartalék) keresés a 2,01 millió karakteres OCR-szövegben, szövegkörnyezeti idézetekkel. |
 | `get_meeting_details` | Egy konkrét kormányülés (`1..126` sorszám vagy `YYYY-MM-DD` dátum) összes adata: óra-perces idősáv, jelenléti ív, helyettesítések, bérköltség, előterjesztések és opcionálisan a teljes szöveg. |
 | `query_cabinet_member_stats` | Kormánytagok (személy és tisztség szerint) egyéni/közös előterjesztései, jelenléti %-a, részidős távozásai, hiányzásai és ülésezési bérköltsége. |
@@ -14,6 +14,10 @@ Ez a mappa egy **Model Context Protocol (MCP)** szervert tartalmaz, amelyen kere
 | `query_non_cabinet_participants` | Nem kormánytag résztvevők és meghívottak (államtitkárok, szóvivők, Schmitt Pál államfő, Simor András MNB-elnök, Tarlós István, biztosok stb.). |
 | `query_taxpayer_costs` | Adófizetői bérköltség évenként, miniszterenként és a legdrágább/legolcsóbb ülések szerint (Ksztv. szorzók, képviselői alapdíj-halmozás, +27% TB/szocho és 2026-os bérösszevetés). |
 | `get_extremes_and_recurring_issues` | Rekordok, a 19 legtöbbször visszatérő kulcsügy, tárcánkénti visszadobási/levételi ráták és a hétvégi rendkívüli ülések. |
+| `query_deadlines_and_urgency` | Határidő-szigor (`Határidő: azonnal` vs. egyhetes és naptári határidők, átfutási napok mediánja) felelős tárcánként és kategóriánként. |
+| `query_closed_decisions_and_instruments` | Jogforrási szerkezet (Magyar Közlöny vs. belső döntések) és a 29 zárt (`2000-es` / `3000-es`) vagy minősített/nemzetbiztonsági ügy katalógusa. |
+| `query_preagenda_briefings` | *„Napirend előtt”* elhangzó írásos előterjesztés nélküli szóbeli tájékoztatók (69/126 ülés, 166 megszólalás) felszólaló, téma vagy év szerint. |
+| `query_budget_allocations` | A jegyzőkönyvekben szereplő forintösszegek (`millió Ft`, `milliárd Ft`) tárcánként, szakterületenként és konkrét tételek szerint. |
 | `run_readonly_sql` | Csak olvasható (`mode=ro`, `query_only=ON`) egyedi `SELECT` lekérdezés közvetlenül a `data/kormanyulesek.sqlite` adatbázison (`NORM_HU()` ékezetfüggetlen SQL-függvénnyel). |
 
 ## Gyors indítás és telepítés

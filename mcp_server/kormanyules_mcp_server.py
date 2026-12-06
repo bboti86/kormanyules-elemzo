@@ -394,6 +394,125 @@ def tool_get_extremes_and_recurring_issues() -> dict[str, Any]:
     }
 
 
+def tool_query_deadlines_and_urgency(ministry: str | None = None, category: str | None = None) -> dict[str, Any]:
+    """Határidő-szigor ('Határidő: azonnal' vs. naptári és folyamatos határidők) tárcánként és kategóriánként."""
+    with _connect_ro() as conn:
+        cats = _rows_to_dicts(conn.execute("SELECT * FROM deadline_categories").fetchall())
+        mins = _rows_to_dicts(conn.execute("SELECT * FROM deadline_by_ministry").fetchall())
+        sql_tasks = "SELECT * FROM deadline_dated_tasks WHERE 1=1"
+        params: list[Any] = []
+        if ministry:
+            nm = _strip_accents(ministry)
+            mins = [m for m in mins if nm in _strip_accents(m["ministry"])]
+            sql_tasks += " AND NORM_HU(ministry) LIKE ?"
+            params.append(f"%{nm}%")
+        if category:
+            nc = _strip_accents(category)
+            sql_tasks += " AND NORM_HU(category) LIKE ?"
+            params.append(f"%{nc}%")
+        sql_tasks += " ORDER BY CAST(delta_days AS INTEGER) ASC, CAST(meeting_index AS INTEGER) ASC LIMIT 40"
+        sample_tasks = _rows_to_dicts(conn.execute(sql_tasks, params).fetchall())
+    return {
+        "filter": {"ministry": ministry, "category": category},
+        "categories_by_year": cats,
+        "by_ministry": mins,
+        "sample_dated_tasks": sample_tasks,
+    }
+
+
+def tool_query_closed_decisions_and_instruments(
+    subcategory_or_code: str | None = None,
+    ministry: str | None = None,
+) -> dict[str, Any]:
+    """Jogforrási szerkezet (Közlöny vs. belső döntések) és a 29 zárt ('2000/3000-es') vagy minősített/nemzetbiztonsági ügy."""
+    with _connect_ro() as conn:
+        tiers = _rows_to_dicts(conn.execute("SELECT * FROM legal_instrument_tiers").fetchall())
+        by_min = _rows_to_dicts(conn.execute("SELECT * FROM closed_decisions_by_ministry").fetchall())
+        items = _rows_to_dicts(conn.execute("SELECT * FROM closed_decisions_catalog ORDER BY date, CAST(seq_in_meeting AS INTEGER)").fetchall())
+    if subcategory_or_code:
+        ns = _strip_accents(subcategory_or_code)
+        items = [
+            it
+            for it in items
+            if ns in _strip_accents(it["subcategory"])
+            or ns in _strip_accents(it["resolution_codes"])
+            or ns in _strip_accents(it["title"])
+        ]
+    if ministry:
+        nm = _strip_accents(ministry)
+        items = [it for it in items if nm in _strip_accents(it["ministries"])]
+    return {
+        "instrument_tiers": tiers,
+        "closed_by_ministry": by_min,
+        "matching_closed_items_count": len(items),
+        "closed_items": items,
+    }
+
+
+def tool_query_preagenda_briefings(
+    speaker_or_theme: str | None = None,
+    year: int | None = None,
+    limit: int = 30,
+) -> dict[str, Any]:
+    """'Napirend előtt' elhangzó írásos előterjesztés nélküli szóbeli tájékoztatók felszólalók, témák és ülések szerint."""
+    safe_limit = max(1, min(100, int(limit)))
+    with _connect_ro() as conn:
+        spk_themes = _rows_to_dicts(conn.execute("SELECT * FROM preagenda_speakers_themes").fetchall())
+        events = _rows_to_dicts(conn.execute("SELECT * FROM preagenda_interventions ORDER BY date").fetchall())
+        meetings_with_pre = conn.execute("SELECT COUNT(*) AS c FROM preagenda_timeline WHERE CAST(has_preagenda AS INTEGER) = 1").fetchone()["c"]
+    if year is not None:
+        events = [e for e in events if int(e["year"]) == int(year)]
+    if speaker_or_theme:
+        ns = _strip_accents(speaker_or_theme)
+        events = [
+            e
+            for e in events
+            if ns in _strip_accents(e["speaker"])
+            or ns in _strip_accents(e["theme"])
+            or ns in _strip_accents(e["summary_excerpt"])
+        ]
+    return {
+        "meetings_with_preagenda": meetings_with_pre,
+        "speaker_theme_breakdown": spk_themes,
+        "matching_interventions_count": len(events),
+        "interventions": events[:safe_limit],
+    }
+
+
+def tool_query_budget_allocations(
+    ministry_or_domain: str | None = None,
+    scale_tier: str | None = None,
+    min_bn_huf: float | None = None,
+) -> dict[str, Any]:
+    """A jegyzőkönyvekben szereplő forintösszegek ('millió Ft', 'milliárd Ft') tárcánként, szakterületenként és tételesen."""
+    with _connect_ro() as conn:
+        by_min = _rows_to_dicts(conn.execute("SELECT * FROM budget_by_ministry").fetchall())
+        by_dom = _rows_to_dicts(conn.execute("SELECT * FROM budget_by_domain").fetchall())
+        items = _rows_to_dicts(
+            conn.execute("SELECT * FROM budget_items_catalog ORDER BY CAST(headline_m_huf AS REAL) DESC").fetchall()
+        )
+    if ministry_or_domain:
+        nm = _strip_accents(ministry_or_domain)
+        items = [
+            it
+            for it in items
+            if nm in _strip_accents(it["ministries"])
+            or nm in _strip_accents(it["domain"])
+            or nm in _strip_accents(it["title"])
+        ]
+    if scale_tier:
+        nst = _strip_accents(scale_tier)
+        items = [it for it in items if nst in _strip_accents(it["scale_tier"])]
+    if min_bn_huf is not None:
+        items = [it for it in items if float(it["headline_bn_huf"]) >= float(min_bn_huf)]
+    return {
+        "by_ministry": by_min,
+        "by_domain_and_year": by_dom,
+        "matching_items_count": len(items),
+        "items": items,
+    }
+
+
 def tool_run_readonly_sql(sql: str) -> dict[str, Any]:
     """Csak olvasható SQL SELECT lekérdezés futtatása a kormanyulesek.sqlite adatbázison."""
     cleaned = (sql or "").strip()
@@ -424,7 +543,9 @@ def build_fastmcp_server():
             "Magyar kormányülések nyilvánosságra hozott összefoglalóinak (2010–2012, 126 ülés) "
             "teljes szöveges és statisztikai adatbázisa. Használd az eszközöket kulcsszavas "
             "kereséshez, konkrét ülések, miniszteri előterjesztések, jelenlétek, helyettesítések, "
-            "külső meghívottak és adófizetői bérköltségek pontos lekérdezéséhez."
+            "külső meghívottak, adófizetői bérköltségek, határidő-szigor ('azonnal'), zárt "
+            "('2000/3000-es') kormányhatározatok, 'Napirend előtt' szóbeli tájékoztatók és "
+            "jegyzőkönyvi milliárdos forrásdöntések pontos lekérdezéséhez."
         ),
     )
 
@@ -459,6 +580,22 @@ def build_fastmcp_server():
     @mcp.tool(description="Szélsőértékek (leghosszabb/legrövidebb ülések, legtöbb hiányzó), legtöbbször visszatérő témák, tárcánkénti levételi arányok és hétvégi ülések.")
     def get_extremes_and_recurring_issues() -> str:
         return json.dumps(tool_get_extremes_and_recurring_issues(), ensure_ascii=False, indent=2)
+
+    @mcp.tool(description="Határidő-szigor ('Határidő: azonnal', egyhetes és naptári határidők, átfutási napok mediánja) lekérdezése felelős tárca vagy kategória szerint.")
+    def query_deadlines_and_urgency(ministry: str | None = None, category: str | None = None) -> str:
+        return json.dumps(tool_query_deadlines_and_urgency(ministry=ministry, category=category), ensure_ascii=False, indent=2)
+
+    @mcp.tool(description="Jogforrási piramis (törvény, rendelet, 1000-es határozat, belső döntés) és a 29 zárt ('2000-es'/'3000-es') vagy minősített/nemzetbiztonsági ügy lekérdezése.")
+    def query_closed_decisions_and_instruments(subcategory_or_code: str | None = None, ministry: str | None = None) -> str:
+        return json.dumps(tool_query_closed_decisions_and_instruments(subcategory_or_code=subcategory_or_code, ministry=ministry), ensure_ascii=False, indent=2)
+
+    @mcp.tool(description="'Napirend előtt' elhangzott írásos előterjesztés nélküli szóbeli miniszteri tájékoztatók lekérdezése felszólaló, téma vagy év szerint.")
+    def query_preagenda_briefings(speaker_or_theme: str | None = None, year: int | None = None, limit: int = 30) -> str:
+        return json.dumps(tool_query_preagenda_briefings(speaker_or_theme=speaker_or_theme, year=year, limit=limit), ensure_ascii=False, indent=2)
+
+    @mcp.tool(description="A jegyzőkönyvekben szereplő forintösszegek ('millió Ft', 'milliárd Ft') lekérdezése tárcánként, szakterületenként és konkrét tételek szerint.")
+    def query_budget_allocations(ministry_or_domain: str | None = None, scale_tier: str | None = None, min_bn_huf: float | None = None) -> str:
+        return json.dumps(tool_query_budget_allocations(ministry_or_domain=ministry_or_domain, scale_tier=scale_tier, min_bn_huf=min_bn_huf), ensure_ascii=False, indent=2)
 
     @mcp.tool(description="Csak olvasható egyedi SQL SELECT lekérdezés futtatása közvetlenül a kormanyulesek.sqlite adatbázison (NORM_HU ékezetfüggetlen függvénnyel).")
     def run_readonly_sql(sql: str) -> str:
@@ -557,6 +694,52 @@ STDLIB_TOOLS = [
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
+        "name": "query_deadlines_and_urgency",
+        "description": "Határidő-szigor ('Határidő: azonnal', egyhetes és naptári határidők, átfutási napok) tárcánként.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "ministry": {"type": "string"},
+                "category": {"type": "string"},
+            },
+        },
+    },
+    {
+        "name": "query_closed_decisions_and_instruments",
+        "description": "Jogforrási szerkezet és a 29 zárt ('2000-es'/'3000-es') vagy minősített/nemzetbiztonsági ügy.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "subcategory_or_code": {"type": "string"},
+                "ministry": {"type": "string"},
+            },
+        },
+    },
+    {
+        "name": "query_preagenda_briefings",
+        "description": "'Napirend előtt' elhangzó szóbeli miniszteri tájékoztatók felszólaló, téma vagy év szerint.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "speaker_or_theme": {"type": "string"},
+                "year": {"type": "integer"},
+                "limit": {"type": "integer", "default": 30},
+            },
+        },
+    },
+    {
+        "name": "query_budget_allocations",
+        "description": "Jegyzőkönyvekben szereplő forintösszegek ('millió Ft', 'milliárd Ft') tárcánként és tételesen.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "ministry_or_domain": {"type": "string"},
+                "scale_tier": {"type": "string"},
+                "min_bn_huf": {"type": "number"},
+            },
+        },
+    },
+    {
         "name": "run_readonly_sql",
         "description": "Csak olvasható SQL SELECT lekérdezés a kormanyulesek.sqlite adatbázison.",
         "inputSchema": {
@@ -589,6 +772,22 @@ TOOL_DISPATCH = {
         year=args.get("year"), top_n_meetings=args.get("top_n_meetings", 10)
     ),
     "get_extremes_and_recurring_issues": lambda args: tool_get_extremes_and_recurring_issues(),
+    "query_deadlines_and_urgency": lambda args: tool_query_deadlines_and_urgency(
+        ministry=args.get("ministry"), category=args.get("category")
+    ),
+    "query_closed_decisions_and_instruments": lambda args: tool_query_closed_decisions_and_instruments(
+        subcategory_or_code=args.get("subcategory_or_code"), ministry=args.get("ministry")
+    ),
+    "query_preagenda_briefings": lambda args: tool_query_preagenda_briefings(
+        speaker_or_theme=args.get("speaker_or_theme"),
+        year=args.get("year"),
+        limit=args.get("limit", 30),
+    ),
+    "query_budget_allocations": lambda args: tool_query_budget_allocations(
+        ministry_or_domain=args.get("ministry_or_domain"),
+        scale_tier=args.get("scale_tier"),
+        min_bn_huf=args.get("min_bn_huf"),
+    ),
     "run_readonly_sql": lambda args: tool_run_readonly_sql(sql=args["sql"]),
 }
 
@@ -618,7 +817,7 @@ def run_stdlib_stdio_loop() -> None:
                 "result": {
                     "protocolVersion": params.get("protocolVersion", "2024-11-05"),
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "kormanyules-elemzo-2010-2012", "version": "1.0.0"},
+                    "serverInfo": {"name": "kormanyules-elemzo-2010-2012", "version": "1.1.0"},
                 },
             }
         elif method == "ping":
@@ -695,13 +894,21 @@ def main() -> None:
         sb = tool_query_substitutions("Martonyi")
         nc = tool_query_non_cabinet_participants("Simor")
         tc = tool_query_taxpayer_costs(year=2012, top_n_meetings=2)
-        print("[✓] MCP self-test sikeres!")
-        print("  - Ülések száma:", ov["totals"]["meetings_count"], "| Összköltség:", ov["totals"]["total_employer_cost_huf"], "Ft")
+        dl = tool_query_deadlines_and_urgency("NGM")
+        cl = tool_query_closed_decisions_and_instruments("3000")
+        pa = tool_query_preagenda_briefings("Matolcsy")
+        ba = tool_query_budget_allocations(min_bn_huf=100)
+        print("[✓] MCP self-test sikeres (mind a 13 MCP eszköz üzemkész)!")
+        print("  - Ülések száma:", ov["totals"]["meetings_count"], "| SQL táblák:", len(ov["available_tables"]))
         print("  - 'szerencsejáték' találatok (2012):", sr["count"], "db -> első:", sr["results"][0]["date_label"])
         print("  - #115 ülés idősávja:", mt["start_clock"], "–", mt["end_clock"])
         print("  - Martonyi helyettesítések:", sb["events_count"], "esemény")
         print("  - Simor András meghívások:", nc["participants"][0]["meetings_count"], "ülés")
         print("  - 2012 legdrágább ülés:", tc["costliest_meetings"][0]["date_label"], tc["costliest_meetings"][0]["all_employer_huf"], "Ft")
+        print("  - NGM határidős feladatok:", dl["by_ministry"][0]["total_tasks"], "db")
+        print("  - 3000-es zárt határozatok:", cl["matching_closed_items_count"], "db")
+        print("  - Matolcsy 'Napirend előtt' megszólalások:", pa["matching_interventions_count"], "db")
+        print("  - >=100 Mrd Ft költségvetési tételek:", ba["matching_items_count"], "db")
         return
 
     if args.stdlib_stdio:
