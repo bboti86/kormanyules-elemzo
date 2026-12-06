@@ -114,17 +114,109 @@ kormanyules-elemzo/
 
 > **Megjegyzés:** A nyers, szkennelt PDF-ek méretük miatt nem kerülnek a repository-ba (`.gitignore`), a letöltő programmal bármikor reprodukálhatóan letölthetők.
 
-## MCP szerver gyors indítása (AI-asszisztensekhez)
+## Az MCP szerver használata (AI-asszisztensek csatlakoztatása)
 
-Az `mcp_server/kormanyules_mcp_server.py` külső függőség nélkül (`stdio` módban) vagy a hivatalos `mcp` csomaggal (`stdio` / `sse` / `streamable-http`) egyaránt futtatható:
+A repository része egy azonnal használható **Model Context Protocol (MCP)** szerver (`mcp_server/kormanyules_mcp_server.py`), amellyel bármely MCP-képes AI-asszisztens (**Claude Desktop, Claude Code, Cursor, VS Code GitHub Copilot, Windsurf, Antigravity** stb.) közvetlenül, hallucináció nélkül tud keresni és számolni a feldolgozott `data/kormanyulesek.sqlite` (v1) és `data/kormanyulesek_v2.sqlite` (AI-javított v2) adatbázisokban.
+
+### 1. Előfeltételek és gyors ellenőrzés
+
+- **Nincs kötelező külső csomag:** helyi `stdio` módban a szerver **puszta Python 3.10+ szabványos könyvtárakkal** is elindul (beépített JSON-RPC 2.0 MCP motorral), az SQLite adatbázisok pedig már benne vannak a `data/` mappában.
+- **Opcionális (HTTP / SSE módhoz):** ha távoli vagy webes MCP-klienshez `streamable-http` vagy `sse` módban szeretnéd futtatni, telepítsd a hivatalos SDK-t: `pip install -r mcp_server/requirements.txt`.
+
+Klónozás után egyetlen paranccsal ellenőrizheted, hogy mind a 15 lekérdező eszköz működik-e:
 
 ```bash
-# Gyors önellenőrzés (mind a 15 MCP eszköz tesztelése)
+git clone https://github.com/bboti86/kormanyules-elemzo.git
+cd kormanyules-elemzo
 python3 mcp_server/kormanyules_mcp_server.py --self-test
-
-# Csatlakoztatási útmutató (Claude Desktop, Cursor, VS Code, Antigravity):
-# lásd: mcp_server/README.md
 ```
+
+### 2. Beállítás a népszerű AI-kliensekben
+
+Mindenhol cseréld le a `/abszolut/ut/kormanyules-elemzo` részt arra a mappára, ahová a repót klónoztad (Windows alatt pl. `C:\\projektek\\kormanyules-elemzo\\mcp_server\\kormanyules_mcp_server.py`, és `python3` helyett `python`).
+
+#### A) Claude Desktop / Cursor / Windsurf / Antigravity (`mcpServers` formátum)
+
+Add hozzá a kliens MCP konfigurációs fájljához:
+- **Claude Desktop:** macOS: `~/Library/Application Support/Claude/claude_desktop_config.json` · Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+- **Cursor:** `~/.cursor/mcp.json` (vagy projektszinten `.cursor/mcp.json`)
+- **Windsurf:** `~/.codeium/windsurf/mcp_config.json`
+
+```json
+{
+  "mcpServers": {
+    "kormanyules-elemzo": {
+      "command": "python3",
+      "args": [
+        "/abszolut/ut/kormanyules-elemzo/mcp_server/kormanyules_mcp_server.py"
+      ]
+    }
+  }
+}
+```
+
+#### B) Claude Code (parancssorból egyetlen sorral)
+
+```bash
+claude mcp add kormanyules-elemzo -- python3 /abszolut/ut/kormanyules-elemzo/mcp_server/kormanyules_mcp_server.py
+```
+
+#### C) VS Code (GitHub Copilot Agent mód – `.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "kormanyules-elemzo": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/mcp_server/kormanyules_mcp_server.py"
+      ]
+    }
+  }
+}
+```
+
+#### D) Távoli / HTTP mód (`streamable-http` vagy `sse`)
+
+```bash
+pip install -r mcp_server/requirements.txt
+python3 mcp_server/kormanyules_mcp_server.py --transport streamable-http --host 127.0.0.1 --port 8765
+```
+
+*(Ha az SQLite fájlokat máshol tartod, a `KORMANYULES_DB_PATH` és `KORMANYULES_V2_DB_PATH` környezeti változókkal adhatsz meg egyedi elérési utat.)*
+
+### 3. Elérhető MCP eszközök (15 Tool + 2 Resource)
+
+| Eszköz (`tool`) | Mire való? |
+| :--- | :--- |
+| `overview_summary` | Gyors összkép a korpuszról (126 ülés, 1 041 oldal, témák, bérköltség, rekordok, SQL-táblák). |
+| `search_meetings_fulltext` | Teljes szöveges (SQLite FTS5 + ékezetfüggetlen) keresés az eredeti `v1` OCR-szövegben. |
+| `search_meetings_v2_corrected` | Teljes szöveges FTS5 keresés a nagy felbontású, **AI-javított `v2`** korpuszban (javított nevek + 90 képi oldalrekonstrukció). |
+| `get_meeting_details` | Egy konkrét ülés (`1..126` sorszám vagy `YYYY-MM-DD` dátum) jelenléti íve, idősávja, költsége, napirendje és szövege. |
+| `query_cabinet_member_stats` | Kormánytagok egyéni/közös előterjesztései, jelenléti %-a, hiányzásai és bérköltsége. |
+| `query_substitutions` | Miniszterhelyettesítések: kit, ki, hányszor és mely napokon pótolt. |
+| `query_non_cabinet_participants` | Nem kormánytag meghívottak és résztvevők (államtitkárok, MNB-elnök, államfő, főpolgármester, biztosok). |
+| `query_taxpayer_costs` | Adófizetői bérköltség évenként, miniszterenként és ülésenként (+ 2026-os bérösszevetés). |
+| `get_extremes_and_recurring_issues` | Leghosszabb/legrövidebb ülések, visszatérő kulcsügyek, tárcánkénti levételi arányok, hétvégi ülések. |
+| `query_deadlines_and_urgency` | Határidők (`azonnal`, `1–7 nap`, naptári dátumok) felelős tárcánként és sürgősségi kategóriánként. |
+| `query_closed_decisions_and_instruments` | Jogforrási szintek (törvényjavaslat, rendelet, határozat) és a `2000/3000-es` zárt határozatok listája. |
+| `query_preagenda_briefings` | *„Napirend előtt”* elhangzott szóbeli tájékoztatók felszólaló, év vagy kulcsszó szerint. |
+| `query_budget_allocations` | Napirendi pontokban szereplő millió/milliárd Ft-os tételek tárcánként és ügyenként. |
+| `query_who_is_who_places_and_countries` | „Ki kicsoda” névtár (116 személy), magyar települések GPS-koordinátával (88 db) és külföldi országok (44 db). |
+| `run_readonly_sql` | Biztonságos, csak olvasható (`query_only=ON`) egyedi `SELECT` lekérdezés a 33 táblás SQLite adatbázison (`NORM_HU()` ékezetfüggetlen függvénnyel). |
+
+Emellett 2 MCP Resource is olvasható: `kormanyules://schema` (teljes SQL-séma) és `kormanyules://overview` (korpusz-összefoglaló).
+
+### 4. Mit érdemes kérdezni az AI-tól csatlakoztatás után?
+
+- *„Keresd meg az AI-javított v2 szövegben, mely üléseken szerepelt a Malév vagy Paks, és kik voltak az előterjesztők!”*
+- *„Hányszor és mely dátumokon helyettesítették Martonyi Jánost, és kik?”*
+- *„Mely napirendi pontokhoz volt meghívva Simor András jegybankelnök vagy Tarlós István?”*
+- *„Melyek voltak a legnagyobb összegű (milliárd Ft-os) döntések, és melyik tárcához tartoztak?”*
+- *„Írj egy SQL-lekérdezést a `run_readonly_sql` eszközzel: melyik hónapban volt a legtöbb ’azonnal’ határidős feladat?”*
+
+További részletek: [`mcp_server/README.md`](mcp_server/README.md).
 
 ## A teljes feldolgozás reprodukálása
 
