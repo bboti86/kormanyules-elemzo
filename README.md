@@ -76,6 +76,7 @@ kormanyules-elemzo/
 │   ├── build_sqlite_db.py           #   SQLite + FTS5 teljes szöveges és analitikai adatbázis (33 tábla)
 │   ├── build_web_data.py            #   ábrák és kereső-adatok másolása a docs/ (és docs/assets_v2) alá
 │   ├── build_ai_changes_report.py   #   v1 vs. v2 kimenetek összevetése („Mit változtatott az AI-javítás?”)
+│   ├── build_pdf_report.py          #   teljes, metaadat- és linkmentes (anonim) A4-es PDF-riport generáló
 │   ├── plot_idovonal_ggplot.R       #   1. ábra
 │   ├── plot_kormanytagok_ggplot.R   #   3–4. ábra
 │   ├── plot_deep_analytics_ggplot.R #   2., 5–9. ábra
@@ -254,6 +255,7 @@ python3 -m elemzes.build_web_data
 KORM_OCR_EDITION=v2 python3 -m elemzes.build_web_data
 python3 -m elemzes.build_ai_changes_report
 Rscript elemzes/plot_ai_changes_ggplot.R elemzes/v2
+python3 -m elemzes.build_pdf_report   # -> elemzes/kormanyulesek_2010_2012_teljes_elemzes.pdf (anonim A4 PDF)
 python3 -m http.server 8080 --directory docs
 ```
 

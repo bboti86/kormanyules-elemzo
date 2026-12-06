@@ -343,7 +343,7 @@ fig_7b <- (p7b_map | p7b_right) +
   plot_annotation(
     title = "Külpolitikai horizont: Magyarországon kívül említett külföldi országok a kormányüléseken (2010–2012)",
     subtitle = "A 2011-es EU-elnökség (horvát csatlakozás, román/bolgár Schengen), a szomszédságpolitika, az USA/Oroszország/Kína trió és az ISAF-misszió rajzolódik ki",
-    caption = paste0("Forrás: Kormányülések összefoglalói (", ed_tag, ", 2010–2012, 126 ülés). A teljes országlista a weboldal kereshető táblázatában és a stat_7c_kulfoldi_orszagok.csv fájlban érhető el."),
+    caption = paste0("Forrás: Kormányülések összefoglalói (", ed_tag, ", 2010–2012, 126 ülés; 44 külföldi ország, összesen ", sum(countries_df$mentions_count), " tartalmi említés)."),
     theme = base_editorial_theme(11.0)
   )
 

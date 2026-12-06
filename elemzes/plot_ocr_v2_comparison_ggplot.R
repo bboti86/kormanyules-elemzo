@@ -154,7 +154,7 @@ fig_6 <- (p6_left | p6_right) +
   plot_annotation(
     title = "Második kiadás (v2): nagy felbontású (185–200 DPI) OCR és teljes AI-lektorálás eredménye",
     subtitle = "Párhuzamos, nem-destruktív szövegkiadás a 126 kormányüléshez: 200 DPI-s újraolvasás, képi vízjel-rekonstrukció és név/intézmény-normalizálás",
-    caption = "Forrás: Saját számítás a v1 (98 DPI) és a v2 (185–200 DPI + AI vizuális és lexikális javítás) korpuszok összevetéséből (data/ocr_javitasi_naplo_v2.json).",
+    caption = "Forrás: Kormányülések összefoglalói (2010–2012, 126 ülés) – a v1 (98 DPI) és a v2 (185–200 DPI + AI vizuális és lexikális javítás) korpuszok összevetése.",
     theme = base_editorial_theme(11.0)
   )
 

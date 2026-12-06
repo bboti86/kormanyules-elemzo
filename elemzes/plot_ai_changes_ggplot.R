@@ -123,7 +123,7 @@ fig <- (pA | pB) / (pC | pD) +
   plot_annotation(
     title = "Mit változtatott az AI-javítás? — sima OCR (v1) vs. AI-feljavított OCR (v2), 2010–2012",
     subtitle = "126 kormányülés · 1 041 oldal · 185–200 DPI újra-OCR + 90 képi oldalrekonstrukció + 2 652 AI-kifejezésszabály",
-    caption = "Forrás: feloldott kormányülési összefoglalók; build_ai_changes_report.py (v1 és v2 kimenetek összevetése). A v1 adatok változatlanok maradtak.",
+    caption = "Forrás: Kormányülések összefoglalói (2010–2012, 126 ülés) – a v1 (98 DPI) és a v2 (185–200 DPI + AI-lektorált) kimenetek összevetése.",
     theme = theme_ed(11.2)
   )
 
