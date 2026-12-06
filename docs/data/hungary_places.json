@@ -6,10 +6,10 @@
       "lat": 47.49835,
       "lon": 19.04045,
       "population": 1741041,
-      "meetings_count": 70,
-      "mentions_count": 191,
-      "heatmap_weight": 8.723,
-      "sample_context": "ági kérdés. 6. Előterjesztés a fővárosi, megyei közigazgatási hivatalokról 3 Előterjesz"
+      "meetings_count": 69,
+      "mentions_count": 183,
+      "heatmap_weight": 8.652,
+      "sample_context": "sági kérdés, 6. Előterjesztés a fővárosi, megyei közigazgatási hivatalokról 3 Előterjes"
     },
     {
       "place": "Hortobágy",
@@ -18,8 +18,8 @@
       "lon": 21.15108,
       "population": 1745,
       "meetings_count": 7,
-      "mentions_count": 22,
-      "heatmap_weight": 6.107,
+      "mentions_count": 23,
+      "heatmap_weight": 6.19,
       "sample_context": "kor, - előterjesztés készítése Hortobágyi - szükséges a kis-, közép- és nagybirtok Génmeg"
     },
     {
@@ -67,15 +67,15 @@
       "sample_context": "ának kidolgozásáért, valamint a fertődi Esterházy-kastély rekonstrukciójával kapcsujato"
     },
     {
-      "place": "Kapuvár",
-      "county": "Győr-Moson-Sopron",
-      "lat": 47.59224,
-      "lon": 17.02886,
-      "population": 10661,
-      "meetings_count": 5,
+      "place": "Kecskemét",
+      "county": "Bács-Kiskun",
+      "lat": 46.90618,
+      "lon": 19.69128,
+      "population": 109847,
+      "meetings_count": 6,
       "mentions_count": 10,
       "heatmap_weight": 4.67,
-      "sample_context": "l szerepeltetése. B. Jelentés a kapuvári húskombináttal kapcsolatos egyes kérdésekről El"
+      "sample_context": "Magyar Állam tulajdonában lévő Kecskemét, hrsz. 810, természetben az Erkel Ferenc u. 17."
     },
     {
       "place": "Pécs",
@@ -86,7 +86,7 @@
       "meetings_count": 8,
       "mentions_count": 9,
       "heatmap_weight": 4.485,
-      "sample_context": "jktörvény módosítá ( ahos ? - a pécsi Kodály Központ és a debreceni Kormány döntése a"
+      "sample_context": "jktörvény módosítá kal Sára 2 a pécsi Kodály Központ és a debreceni — Kormány döntése"
     },
     {
       "place": "Szolnok",
@@ -100,15 +100,15 @@
       "sample_context": "őben (Bács-Kiskun, Jász-Nagykun-Szolnok) és 9 gyümölcsben (Borsod-Abaúj-Zemplén) beköve"
     },
     {
-      "place": "Kecskemét",
-      "county": "Bács-Kiskun",
-      "lat": 46.90618,
-      "lon": 19.69128,
-      "population": 109847,
-      "meetings_count": 5,
+      "place": "Kapuvár",
+      "county": "Győr-Moson-Sopron",
+      "lat": 47.59224,
+      "lon": 17.02886,
+      "population": 10661,
+      "meetings_count": 4,
       "mentions_count": 9,
       "heatmap_weight": 4.485,
-      "sample_context": "Magyar Állam tulajdonában lévő Kecskemét, hrsz. 810, természetben az Erkel Ferenc u. 17."
+      "sample_context": "l szerepeltetése. B. Jelentés a kapuvári húskombináttal kapcsolatos egyes kérdésekről El"
     },
     {
       "place": "Veszprém",
@@ -130,7 +130,7 @@
       "meetings_count": 7,
       "mentions_count": 8,
       "heatmap_weight": 4.279,
-      "sample_context": "si miniszter jelentést készít a felsőzsolcai nyúlgátak aubo tásán iró, helyzet rendezésére n"
+      "sample_context": "si miniszter jelentést készít a felsőzsolcai málarsgab kárát helyzet rendezésére nyitva álló"
     },
     {
       "place": "Gödöllő",
@@ -141,18 +141,7 @@
       "meetings_count": 6,
       "mentions_count": 8,
       "heatmap_weight": 4.279,
-      "sample_context": "k b 1. julius 13-án 8 órától a gödöllői kastélyban tartandó ülésén folytat zati Tt: ét."
-    },
-    {
-      "place": "Devecser",
-      "county": "Veszprém",
-      "lat": 47.10316,
-      "lon": 17.43802,
-      "population": 5140,
-      "meetings_count": 5,
-      "mentions_count": 7,
-      "heatmap_weight": 4.05,
-      "sample_context": "2 1. Tájékoztató a Kolontár és Devecser térségében bekövetkezett katasztrófa kezelésérő"
+      "sample_context": "62081. Július 13-án 8 órától a gödöllői kastélyban tartandó ülésén folytajággiRosrNám z"
     },
     {
       "place": "Esztergom",
@@ -177,6 +166,17 @@
       "sample_context": "zítése a termelői tulajdon és a Pápai Hús Zrt. gazdasági helyzetének összefüggései be"
     },
     {
+      "place": "Devecser",
+      "county": "Veszprém",
+      "lat": 47.10316,
+      "lon": 17.43802,
+      "population": 5140,
+      "meetings_count": 5,
+      "mentions_count": 6,
+      "heatmap_weight": 3.79,
+      "sample_context": "a 1. Tájékoztató a Kolontár és Devecser térségében bekövetkezett katasztrófa kezelésérő"
+    },
+    {
       "place": "Törökbálint",
       "county": "Pest",
       "lat": 47.42931,
@@ -185,18 +185,7 @@
       "meetings_count": 5,
       "mentions_count": 6,
       "heatmap_weight": 3.79,
-      "sample_context": "esést SNS N jeenfogeN éémellett Törökbálint, Budaörs . it számárads jelentős bevételkiesést"
-    },
-    {
-      "place": "Szeged",
-      "county": "Csongrád",
-      "lat": 46.253,
-      "lon": 20.14824,
-      "population": 160766,
-      "meetings_count": 5,
-      "mentions_count": 5,
-      "heatmap_weight": 3.49,
-      "sample_context": "enu és Evezős Olimpiai Központ (Szeged, Maty-ér) fejlesztéséről Előterjesztő: nemzeti"
+      "sample_context": "ést A d. jefenfbpeN fémellett . Törökbálint, Budaörs jat OZ ajis jelentős bevételkiesést ok"
     },
     {
       "place": "Felsőszölnök",
@@ -207,7 +196,7 @@
       "meetings_count": 4,
       "mentions_count": 5,
       "heatmap_weight": 3.49,
-      "sample_context": "m történt előrelépés a Kétvölgy-Felsőszölnök közötti útszakasz megépítése ügyébe grsgány dön"
+      "sample_context": "m történt előrelépés a Kétvölgy-Felsőszölnök közötti útszakasz megépítése ügyébek, dd dézgrs"
     },
     {
       "place": "Kaposvár",
@@ -229,7 +218,18 @@
       "meetings_count": 4,
       "mentions_count": 4,
       "heatmap_weight": 3.135,
-      "sample_context": "telepítés esetén a károsultakat Győrbe szállítsa. Lasztovicza Jenő elnök beszámolt arr"
+      "sample_context": "telepítés esetén a károsultakat Győrbe ASZTAL szállítsa. foo k JA ÖN A Lasztovicza Jen"
+    },
+    {
+      "place": "Szeged",
+      "county": "Csongrád",
+      "lat": 46.253,
+      "lon": 20.14824,
+      "population": 160766,
+      "meetings_count": 4,
+      "mentions_count": 4,
+      "heatmap_weight": 3.135,
+      "sample_context": "enu és Evezős Olimpiai Központ (Szeged, Maty-ér) fejlesztéséről Előterjesztő: nemzeti"
     },
     {
       "place": "Kétvölgy",
@@ -240,7 +240,7 @@
       "meetings_count": 3,
       "mentions_count": 4,
       "heatmap_weight": 3.135,
-      "sample_context": "gy áig nem történt előrelépés a Kétvölgy-Felsőszölnök közötti útszakasz megépítése ügyéb"
+      "sample_context": "dgtáig nem történt előrelépés a Kétvölgy-Felsőszölnök közötti útszakasz megépítése ügyéb"
     },
     {
       "place": "Soltvadkert",
@@ -254,6 +254,17 @@
       "sample_context": "áról. A Kormány áttekintette a Soltvadkerti Takarékszövetkezet kapcsán kialakult helyzetet."
     },
     {
+      "place": "Dunaújváros",
+      "county": "Fejér",
+      "lat": 46.96479,
+      "lon": 18.93974,
+      "population": 50084,
+      "meetings_count": 4,
+      "mentions_count": 4,
+      "heatmap_weight": 3.135,
+      "sample_context": "1. 47. Jelentés az M6 autópálya Dunaújváros-Szekszárd közötti szakaszára vonatkozó beruházá"
+    },
+    {
       "place": "Kazincbarcika",
       "county": "Borsod-Abaúj-Zemplén",
       "lat": 48.25,
@@ -262,7 +273,7 @@
       "meetings_count": 3,
       "mentions_count": 4,
       "heatmap_weight": 3.135,
-      "sample_context": "rásra. A Kormány áttekintette a kazincbarcikai kórház működésével kapcsolatosegyes kérdéseket."
+      "sample_context": "rásra. A Kormány áttekintette a kazincbarcikai kórház működésével kapcsolatos egyes kérdéseket"
     },
     {
       "place": "Kulcs",
@@ -295,7 +306,7 @@
       "meetings_count": 3,
       "mentions_count": 3,
       "heatmap_weight": 2.7,
-      "sample_context": "zati Múzeum létrehozásáról és a hatvani Grassalkovich-kastély irtódsllag célú Hiéznosít"
+      "sample_context": "zati Múzeum létrehozásáról és a hatvani Grassalkovíchrásál irtódsllag célú Hiéznosításá"
     },
     {
       "place": "Berettyóújfalu",
@@ -306,7 +317,7 @@
       "meetings_count": 3,
       "mentions_count": 3,
       "heatmap_weight": 2.7,
-      "sample_context": "„M35 gyorsforgalmi út Debrecen-Berettyóújfalu közötti szakaszának előkészi EA Sá a Debreceni"
+      "sample_context": "ÉNY3S gyorsforgalmi út Debrecen-Berettyóújfalu közötti szakaszának előkészi EA Sá a Debreceni"
     },
     {
       "place": "Paks",
@@ -342,15 +353,15 @@
       "sample_context": "ges. b) Előterjesztés a \"Sopron-Szombathely-Szentgotthárd vasútvonal korszerűsítése\" című n"
     },
     {
-      "place": "Dunaújváros",
-      "county": "Fejér",
-      "lat": 46.96479,
-      "lon": 18.93974,
-      "population": 50084,
-      "meetings_count": 3,
+      "place": "Balatonvilágos",
+      "county": "Somogy",
+      "lat": 46.96268,
+      "lon": 18.16043,
+      "population": 1432,
+      "meetings_count": 2,
       "mentions_count": 3,
       "heatmap_weight": 2.7,
-      "sample_context": "1. 47. Jelentés az M6 autópálya Dunaújváros-Szekszárd közötti szakaszára vonatkozó beruházá"
+      "sample_context": "án kerül sor. 5. Előterjesztés Balatonvilágos község megyeváltási kezdeményezésével összefügg"
     },
     {
       "place": "Baja",
@@ -364,6 +375,17 @@
       "sample_context": "si kérdésekről, így 6 különösen Baja városának megyei jogú várossá válási szándékáró"
     },
     {
+      "place": "Vát",
+      "county": "Vas",
+      "lat": 47.28137,
+      "lon": 16.77603,
+      "population": 0,
+      "meetings_count": 2,
+      "mentions_count": 2,
+      "heatmap_weight": 2.14,
+      "sample_context": "ásul vette a közigazgat és 1 i \"Vát az átadás- átvételre való felkészülés jelenlegi"
+    },
+    {
       "place": "Ecser",
       "county": "Pest",
       "lat": 47.44389,
@@ -372,7 +394,7 @@
       "meetings_count": 2,
       "mentions_count": 2,
       "heatmap_weight": 2.14,
-      "sample_context": "belügyminiszter beszámolt (a 84 ecseri lakosok jelentős mérték könözetű, igény és arró"
+      "sample_context": "elügyminiszter beszámolt fa( Je ecseri lakosok jelentős mértékű köss és arról, hogy az"
     },
     {
       "place": "Miskolc",
@@ -386,6 +408,17 @@
       "sample_context": "mánya üzött-a? Mt reforgalhi út Miskolc-Tornyosnémeti-országhatár szakasza és az R4 gyo"
     },
     {
+      "place": "Szajol",
+      "county": "Jász-Nagykun-Szolnok",
+      "lat": 47.18333,
+      "lon": 20.3,
+      "population": 3991,
+      "meetings_count": 2,
+      "mentions_count": 2,
+      "heatmap_weight": 2.14,
+      "sample_context": "hi b, NN 4 korábban megítélt a szajoli vasútvonal kiépítésére készített projekt pótiól"
+    },
+    {
       "place": "Gyöngyös",
       "county": "Heves",
       "lat": 47.78257,
@@ -397,28 +430,6 @@
       "sample_context": "ás é: s: lis b 9 tekintetében a Gyöngyösi kistérség kiemelt térséggé nyilvánításáról 4 El"
     },
     {
-      "place": "Vát",
-      "county": "Vas",
-      "lat": 47.28137,
-      "lon": 16.77603,
-      "population": 0,
-      "meetings_count": 2,
-      "mentions_count": 2,
-      "heatmap_weight": 2.14,
-      "sample_context": "álasztókerület. 19. Jelentés a Vát-Porpác repülőtéri nagyberuházással kapcsolatban"
-    },
-    {
-      "place": "Porpác",
-      "county": "Vas",
-      "lat": 47.24166,
-      "lon": 16.80273,
-      "population": 0,
-      "meetings_count": 2,
-      "mentions_count": 2,
-      "heatmap_weight": 2.14,
-      "sample_context": "ztókerület. 19. Jelentés a Vát-Porpác repülőtéri nagyberuházással kapcsolatban várhat"
-    },
-    {
       "place": "Várpalota",
       "county": "Veszprém",
       "lat": 47.19936,
@@ -428,17 +439,6 @@
       "mentions_count": 2,
       "heatmap_weight": 2.14,
       "sample_context": "ágügyi miniszter megvizsgálja a Várpalota részére nyújtott , japán hitel\" kérdését. 9"
-    },
-    {
-      "place": "Orosháza",
-      "county": "Békés",
-      "lat": 46.56667,
-      "lon": 20.66667,
-      "population": 31373,
-      "meetings_count": 2,
-      "mentions_count": 2,
-      "heatmap_weight": 2.14,
-      "sample_context": "i javaslatai: a) Előterjesztés „Orosháza város csatornahálózat és szennyvíztisztító tele"
     },
     {
       "place": "Etyek",
@@ -482,7 +482,7 @@
       "meetings_count": 2,
       "mentions_count": 2,
       "heatmap_weight": 2.14,
-      "sample_context": "ttő? a Ko y ntött arról, hogy a Zsujtai Idősek ? a onav ozásában a szükséges intézkedés"
+      "sample_context": "l SK KA - ephtött arról, hogy a Zsujtai Idősek ag JÖxhona Mjljkozásában a szükséges int"
     },
     {
       "place": "Tököl",
@@ -493,7 +493,7 @@
       "meetings_count": 2,
       "mentions_count": 2,
       "heatmap_weight": 2.14,
-      "sample_context": "és-végrehajtás Központi Kórház (Tököl) és a Szegedi Fegyház és Börtön Krónikus Utókez"
+      "sample_context": "s- végrehajtás Központi Kórház (Tököl) ég A vege Fegyi! és Börtön Krónikus Utókezelő"
     },
     {
       "place": "Algyő",
@@ -515,7 +515,7 @@
       "meetings_count": 2,
       "mentions_count": 2,
       "heatmap_weight": 2.14,
-      "sample_context": "kerűl. A Kormány áttekintette a Sopronban kialakulrbelyzetet. A Kormány áttekintette az ú"
+      "sample_context": "kerűl. A Kormány áttekintette a Sopronban kialakultbelyzetet. A Kormány áttekintette az ú"
     },
     {
       "place": "Nyíracsád",
@@ -537,29 +537,7 @@
       "meetings_count": 2,
       "mentions_count": 2,
       "heatmap_weight": 2.14,
-      "sample_context": "nak lehetőségére. Feladat: a sellyei kastély — tekintetében turisztikai beruházás m"
-    },
-    {
-      "place": "Balatonvilágos",
-      "county": "Somogy",
-      "lat": 46.96268,
-      "lon": 18.16043,
-      "population": 1432,
-      "meetings_count": 2,
-      "mentions_count": 2,
-      "heatmap_weight": 2.14,
-      "sample_context": "mán kerül sor. 5. Előterjesztés Balatonvilágos község megy eváltási kezdeményezésével összefüg"
-    },
-    {
-      "place": "Székesfehérvár",
-      "county": "Fejér",
-      "lat": 47.18995,
-      "lon": 18.41034,
-      "population": 101600,
-      "meetings_count": 1,
-      "mentions_count": 1,
-      "heatmap_weight": 1.35,
-      "sample_context": "tásra javasolt projekt jóv 4 (6 sfehérvár, Szent György Kórház infrastruktúrafejleszgés)"
+      "sample_context": "ának lehetőségére. Feladat: a sellyei kastély tekintetében turisztikai beruházás meg"
     },
     {
       "place": "Budaörs",
@@ -570,7 +548,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "eenfogeN éémellett Törökbálint, Budaörs . it számárads jelentős bevételkiesést okoz maj"
+      "sample_context": "nfbpeN fémellett . Törökbálint, Budaörs jat OZ ajis jelentős bevételkiesést okoz majd)."
     },
     {
       "place": "Bezenye",
@@ -592,7 +570,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "zonnal 7. DA a) Előterjesztés a Sajóecseg, illetve Felsőzsolca települések árvízi végálín"
+      "sample_context": "ge 7. SZO SB a) Előterjesztés a Sajóecseg, illetve Felsőzsolca települések árvízi vágölmé"
     },
     {
       "place": "Hernád",
@@ -606,17 +584,6 @@
       "sample_context": "őterjesztés készül a 9 Sajó- és Hernád-völgye körzetében kialakult tartós árvízhelyzet"
     },
     {
-      "place": "Hódmezővásárhely",
-      "county": "Csongrád",
-      "lat": 46.41667,
-      "lon": 20.33333,
-      "population": 44009,
-      "meetings_count": 1,
-      "mentions_count": 1,
-      "heatmap_weight": 1.35,
-      "sample_context": "m parlamenti Állantátfibk SA mé Hódmezővásárhely és Tiszasziget felterjesztéssel fordult a Kormá"
-    },
-    {
       "place": "Tiszasziget",
       "county": "Csongrád",
       "lat": 46.17471,
@@ -625,7 +592,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "tfibk SA mé Hódmezővásárhely és Tiszasziget felterjesztéssel fordult a Kormányhoz. A Kormán"
+      "sample_context": "átfibk SA mé Hómezővásárhely és Tiszasziget felterjesztéssel fordult É3K ormá tgüsz ét Md d"
     },
     {
       "place": "Siófok",
@@ -650,6 +617,17 @@
       "sample_context": "apasztalata alapjá ik att Tokaj-Hegyalja térségével kapcsolatosan a világózöksélíje nyi"
     },
     {
+      "place": "Sziget",
+      "county": "Szabolcs-Szatmár-Bereg",
+      "lat": 47.91667,
+      "lon": 22.51667,
+      "population": 0,
+      "meetings_count": 1,
+      "mentions_count": 1,
+      "heatmap_weight": 1.35,
+      "sample_context": "nió a Kohéziós Alap Felelős, Si Szigeti FENN zságügyi forrásainak felhasználását az áll"
+    },
+    {
       "place": "Tornyosnémeti",
       "county": "Borsod-Abaúj-Zemplén",
       "lat": 48.52056,
@@ -669,29 +647,40 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "A nemzeti erőforrás miniszter a szentendrei KS skanzen esőzés miatt megrongálódott vasúti p"
+      "sample_context": "A nemzeti erőforrás miniszter a szentendrei Ny skanzen esőzés miatt megrongálódott vasúti p"
     },
     {
-      "place": "Szajol",
-      "county": "Jász-Nagykun-Szolnok",
-      "lat": 47.18333,
-      "lon": 20.3,
-      "population": 3991,
+      "place": "Porpác",
+      "county": "Vas",
+      "lat": 47.24166,
+      "lon": 16.80273,
+      "population": 0,
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "hi b, NN 4 korábban megítélt a szajoli vasútvonal kiépítésére készített projekt pótiól"
+      "sample_context": "JA ; SZMSZ A 19. Jelentés a Vát-Porpác repülőtéri nagyberuházással Kagiédn atbagai EEt"
     },
     {
-      "place": "Makó",
-      "county": "Csongrád",
-      "lat": 46.21667,
-      "lon": 20.48333,
-      "population": 25135,
+      "place": "Csete",
+      "county": "Békés",
+      "lat": 47.0,
+      "lon": 20.98333,
+      "population": 0,
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "óváha ról (M43 gyorsforgalmi út Makó-Csanádpalota/Nagylak (ország ) isz F kivitelezé"
+      "sample_context": "ásáról Előterjedgíős gémzetitén Csete Kiltiszter, nemzetgazdasági miniszter odah SON"
+    },
+    {
+      "place": "Orosháza",
+      "county": "Békés",
+      "lat": 46.56667,
+      "lon": 20.66667,
+      "population": 31373,
+      "meetings_count": 1,
+      "mentions_count": 1,
+      "heatmap_weight": 1.35,
+      "sample_context": "i javaslatai: a) Előterjesztés Orosháza város csator: 1]. s szen ggtstisztítóvfelep fej"
     },
     {
       "place": "Csanádpalota",
@@ -702,7 +691,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "ról (M43 gyorsforgalmi út Makó-Csanádpalota/Nagylak (ország ) isz F kivitelezése) Előterjes"
+      "sample_context": "áról (M43 gyorsforgalmi út Makő-Csanádpalota/Nagylak (országííttár) Kézéti szikhszáftátk kiv"
     },
     {
       "place": "Nagylak",
@@ -713,7 +702,18 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "rsforgalmi út Makó-Csanádpalota/Nagylak (ország ) isz F kivitelezése) Előterjesztő: nem"
+      "sample_context": "rsforgalmi út Makő-Csanádpalota/Nagylak (országííttár) Kézéti szikhszáftátk kivitelezés"
+    },
+    {
+      "place": "Harta",
+      "county": "Bács-Kiskun",
+      "lat": 46.69758,
+      "lon": 19.0311,
+      "population": 3716,
+      "meetings_count": 1,
+      "mentions_count": 1,
+      "heatmap_weight": 1.35,
+      "sample_context": "i hatáskörök felülvizsgálatával Harta mia övökező ülésére összefüggésben — a vidékfej"
     },
     {
       "place": "Eger",
@@ -724,7 +724,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "ból történő átcsoportosításról (Egri színház) Előterjesztő: nemzetgazdasági miniszte"
+      "sample_context": "l — történő átcsoportosításról (Egri színház) Előterjesztő: nemzetgazdasági miniszte"
     },
     {
       "place": "Dabas",
@@ -738,15 +738,37 @@
       "sample_context": "ból történő átcsoportosításról (dabasi Táncsics Mihály Gimnázium támogatása) Előterjes"
     },
     {
-      "place": "Csabdi",
-      "county": "Fejér",
-      "lat": 47.51955,
-      "lon": 18.61238,
+      "place": "Banka",
+      "county": "Borsod-Abaúj-Zemplén",
+      "lat": 48.19442,
+      "lon": 21.28208,
       "population": 0,
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "s szociális városrehabilitáció, Csabdi-Vasztélypuszta útfelújítás) Előterjesztő: nemze"
+      "sample_context": "lőterjesztő és a Magyar Nemzeti Banka nemzetség öRÖGOK m§iűgszter elmondta, hogy a hi"
+    },
+    {
+      "place": "Bazsi",
+      "county": "Veszprém",
+      "lat": 46.93474,
+      "lon": 17.24357,
+      "population": 0,
+      "meetings_count": 1,
+      "mentions_count": 1,
+      "heatmap_weight": 1.35,
+      "sample_context": "Előterjeszzzft bj NNa A Koefnül Bazsi Siena dé. A külügyminiszter tájékoztatása szeri"
+    },
+    {
+      "place": "Forrás",
+      "county": "Békés",
+      "lat": 46.53333,
+      "lon": 20.8,
+      "population": 0,
+      "meetings_count": 1,
+      "mentions_count": 1,
+      "heatmap_weight": 1.35,
+      "sample_context": "ben, amelyek a közfogfütkoztia Forrás) melyben az állam képes valamennyi feladat beka"
     },
     {
       "place": "Ásotthalom",
@@ -757,7 +779,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "elfogadta. 12. Előterjesztés az Ásotthalom és Bački Vinogradi (Királyhalom) között terveze"
+      "sample_context": "elfogadta. 12. Előterjesztés az Ásotthalom és Baéki Vinogradi (Királyhalom) között terveze"
     },
     {
       "place": "Lőkösháza",
@@ -768,7 +790,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": ". b) Előterjesztés a , Budapest-Lőkösháza vasútvonal rekonstrukciója III/1. ütem kivitele"
+      "sample_context": ". b) Előterjesztés a , Budapest-Lőkösháza vasútvonal rekonstrukciója II[/1. ütem kivitele"
     },
     {
       "place": "Gyomaendrőd",
@@ -779,7 +801,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "ciója III/1. ütem kivitelezés; Gyoma (kiz.) - Békéscsaba (kiz.) vonalszakasz és Cegl"
+      "sample_context": "ciója II[/1. ütem kivitelezés; Gyoma (kiz.) - Békéscsaba (kiz.) vonalszakasz és Cegl"
     },
     {
       "place": "Békéscsaba",
@@ -801,7 +823,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "késcsaba (kiz.) vonalszakasz és Cegléd villamos alállomás átépítése\" című nagyprojekt"
+      "sample_context": "késcsaba (kiz.) vonalszakasz és Cegléd villamos alállomás átépítése? című nagyprojekt"
     },
     {
       "place": "Vác",
@@ -812,7 +834,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "i célú fejlesztése - [/a ütem: Vác állomás átépítése\" című nagyprojekt-javaslat tá"
+      "sample_context": "i célú fejlesztése — [/a ütem: Vác állomás átépítése\" című nagyprojekt-javaslat tá"
     },
     {
       "place": "Bugac",
@@ -823,7 +845,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "t biztosítására. 24. Jelegtés a bugaci erdőtüzrőlt Előtejes tő: vidékfejlesztési mirhs"
+      "sample_context": "t biztosítására. 24. Jelegtés a bugaci erdőtüzrőt Előtedesztő: vidők fejlesztési wiiis"
     },
     {
       "place": "Zsámbék",
@@ -867,7 +889,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "5 ... Különfélék A) Jelentés az ózdi Almási Balogh Pál Kórház egészségügyi dolgozóir"
+      "sample_context": "15 vk Különfélék A) Jelentés az ózdi Almási Balogh Pál Kórház egészségügyi dolgozóir"
     },
     {
       "place": "Visegrád",
@@ -911,7 +933,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "finanszírozott és megvalósult , Cigándi tájggazdálkodási és árvízvédelmi program\" című"
+      "sample_context": "finanszírozott és megvalósult , Cigándi tájgazdálkodási és árvízvédelmi program\" című p"
     },
     {
       "place": "Zalaegerszeg",
@@ -922,7 +944,7 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "és (Szombathely, Szentgotthárd, Zalaegerszeg). A honvédelmi miniszter jelezte, hogy a koncep"
+      "sample_context": "és (Szombathely, Szentgotthárd, Zalaegerszeg). A honvédelmi miniszter jelezte. hogy a koncep"
     },
     {
       "place": "Hajdúdorog",
@@ -944,7 +966,18 @@
       "meetings_count": 1,
       "mentions_count": 1,
       "heatmap_weight": 1.35,
-      "sample_context": "Kormány megállapította, hogy a rudabányai Megyei Bányászattörténeti Múzeum kapcsán az elő"
+      "sample_context": "Kormány megállapította, hogy a rudabányai Megyei Bányászattörténeti Múzcum kapcsán az elő"
+    },
+    {
+      "place": "Vásárosnamény",
+      "county": "Szabolcs-Szatmár-Bereg",
+      "lat": 48.12542,
+      "lon": 22.31325,
+      "population": 9310,
+      "meetings_count": 1,
+      "mentions_count": 1,
+      "heatmap_weight": 1.35,
+      "sample_context": "M3-as autópálya Nyiregyházd és Vásárosnamény közötti szakasza átadásának biztosítása Felelős"
     },
     {
       "place": "Lipót",
@@ -956,44 +989,33 @@
       "mentions_count": 1,
       "heatmap_weight": 1.35,
       "sample_context": "séges A Kormány döntése szerint Lipót település utóegyeztetéssel fogadta el. teljes ö"
-    },
-    {
-      "place": "Balatonakarattya",
-      "county": "Veszprém",
-      "lat": 47.01945,
-      "lon": 18.15649,
-      "population": 0,
-      "meetings_count": 1,
-      "mentions_count": 1,
-      "heatmap_weight": 1.35,
-      "sample_context": "megállapította, hogy támogatja Balatonakarattya Telépülésrész tekintetében az önálló község ala"
     }
   ],
   "counties": [
     {
       "county": "Budapest",
       "places_count": 1,
-      "mentions_count": 191
-    },
-    {
-      "county": "Veszprém",
-      "places_count": 8,
-      "mentions_count": 42
+      "mentions_count": 183
     },
     {
       "county": "Hajdú-Bihar",
       "places_count": 5,
+      "mentions_count": 42
+    },
+    {
+      "county": "Veszprém",
+      "places_count": 8,
       "mentions_count": 41
     },
     {
       "county": "Borsod-Abaúj-Zemplén",
-      "places_count": 10,
-      "mentions_count": 33
+      "places_count": 11,
+      "mentions_count": 34
     },
     {
       "county": "Győr-Moson-Sopron",
       "places_count": 6,
-      "mentions_count": 29
+      "mentions_count": 28
     },
     {
       "county": "Pest",
@@ -1002,18 +1024,13 @@
     },
     {
       "county": "Bács-Kiskun",
-      "places_count": 7,
-      "mentions_count": 21
+      "places_count": 8,
+      "mentions_count": 23
     },
     {
       "county": "Vas",
       "places_count": 6,
-      "mentions_count": 19
-    },
-    {
-      "county": "Csongrád",
-      "places_count": 8,
-      "mentions_count": 13
+      "mentions_count": 18
     },
     {
       "county": "Baranya",
@@ -1023,11 +1040,11 @@
     {
       "county": "Jász-Nagykun-Szolnok",
       "places_count": 2,
-      "mentions_count": 10
+      "mentions_count": 11
     },
     {
-      "county": "Fejér",
-      "places_count": 5,
+      "county": "Csongrád",
+      "places_count": 6,
       "mentions_count": 10
     },
     {
@@ -1038,11 +1055,21 @@
     {
       "county": "Somogy",
       "places_count": 3,
-      "mentions_count": 8
+      "mentions_count": 9
+    },
+    {
+      "county": "Fejér",
+      "places_count": 3,
+      "mentions_count": 9
     },
     {
       "county": "Heves",
       "places_count": 3,
+      "mentions_count": 6
+    },
+    {
+      "county": "Békés",
+      "places_count": 6,
       "mentions_count": 6
     },
     {
@@ -1051,9 +1078,9 @@
       "mentions_count": 5
     },
     {
-      "county": "Békés",
-      "places_count": 4,
-      "mentions_count": 5
+      "county": "Szabolcs-Szatmár-Bereg",
+      "places_count": 2,
+      "mentions_count": 2
     },
     {
       "county": "Zala",

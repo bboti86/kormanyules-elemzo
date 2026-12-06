@@ -15,15 +15,20 @@ import re
 import subprocess
 import tempfile
 import time
+import gzip
 from pathlib import Path
 
 import numpy as np
 import pymupdf
 from PIL import Image
 
+from elemzes.ocr_edition import get_edition_paths
+
+EDITION, EDITION_CORPUS_GZ, ELEMZES_OUT_DIR, _, _, _ = get_edition_paths()
+
 REPO_DIR = Path(__file__).resolve().parent.parent
 PDF_DIR = REPO_DIR / "letoltott_pdfek"
-OUT_CSV = Path(__file__).resolve().parent / "kormanyulesek_2010_2012_temak.csv"
+OUT_CSV = ELEMZES_OUT_DIR / "kormanyulesek_2010_2012_temak.csv"
 CACHE_JSON = Path(
     os.environ.get(
         "OCR_CACHE_PATH",
@@ -251,7 +256,25 @@ def parse_start_date(date_label: str) -> tuple[str, str]:
 def main() -> None:
     t0 = time.time()
 
-    if CACHE_JSON.exists():
+    if EDITION == "v2":
+        print(f"[*] v2 AI-lektorált korpusz betöltése témakinyeréshez: {EDITION_CORPUS_GZ}")
+        with gzip.open(EDITION_CORPUS_GZ, "rt", encoding="utf-8") as gz_f:
+            v2_raw = json.load(gz_f)
+        all_meetings = []
+        for m in v2_raw:
+            content_pages = [p for p in m["pages"] if not p.get("is_cover")]
+            all_meetings.append(
+                {
+                    "year": int(m["year"]),
+                    "date_label": m["date_label"],
+                    "start_date": m["start_date"],
+                    "end_date": m["end_date"],
+                    "title": m["title"],
+                    "content_pages": len(content_pages),
+                    "ocr_pages": [{"page": p.get("pdf_page", i), "text": p["text"]} for i, p in enumerate(content_pages)],
+                }
+            )
+    elif CACHE_JSON.exists():
         print(f"[*] Meglévő OCR cache betöltése: {CACHE_JSON}")
         all_meetings = json.loads(CACHE_JSON.read_text(encoding="utf-8"))
     else:

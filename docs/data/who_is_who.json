@@ -99,17 +99,6 @@
     "notable_context": "2011-es magyar EU-elnökség, kétoldalú egyezmények, keleti nyitás, nemzetközi viták"
   },
   {
-    "person": "Varga Mihály",
-    "category": "Kormánytag",
-    "office": "Miniszterelnökséget vezető államtitkár (2010–2012. jún.), majd nemzetközi pénzügyi szervezetekért felelős tárca nélküli miniszter",
-    "institution": "ME / TNM",
-    "meetings_count": 79,
-    "mentions_count": 79,
-    "years_active": "2010–2012",
-    "role_in_minutes": "Kormánytag (címlapi jelenlét és előterjesztő)",
-    "notable_context": "104 ülésen a Miniszterelnökség vezetője, 2012 nyarától az IMF/EU-tárgyalások minisztere"
-  },
-  {
     "person": "Fellegi Tamás",
     "category": "Kormánytag",
     "office": "nemzeti fejlesztési miniszter (2010–2011), majd IMF-tárgyalásokért felelős tárca nélküli miniszter (2011–2012)",
@@ -143,6 +132,17 @@
     "notable_context": "Roma integráció és felzárkózás, majd 2012 májusától az EMMI vezetője (KLIK, kórházátvétel)"
   },
   {
+    "person": "Varga Mihály",
+    "category": "Kormánytag",
+    "office": "Miniszterelnökséget vezető államtitkár (2010–2012. jún.), majd nemzetközi pénzügyi szervezetekért felelős tárca nélküli miniszter",
+    "institution": "ME / TNM",
+    "meetings_count": 18,
+    "mentions_count": 18,
+    "years_active": "2010–2012",
+    "role_in_minutes": "Kormánytag (címlapi jelenlét és előterjesztő)",
+    "notable_context": "104 ülésen a Miniszterelnökség vezetője, 2012 nyarától az IMF/EU-tárgyalások minisztere"
+  },
+  {
     "person": "Szijjártó Péter",
     "category": "Államtitkár / szóvivő",
     "office": "a miniszterelnök szóvivője (2010–2012), majd külügyi és külgazdasági államtitkár (2012. jún.–)",
@@ -158,22 +158,11 @@
     "category": "Államtitkár / szóvivő",
     "office": "államháztartásért felelős államtitkár",
     "institution": "NGM",
-    "meetings_count": 83,
-    "mentions_count": 83,
+    "meetings_count": 82,
+    "mentions_count": 82,
     "years_active": "2010–2012",
-    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
+    "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Az éves költségvetések, hiánycélok és tartalék-átcsoportosítások szakmai felelőse"
-  },
-  {
-    "person": "Kovács Zoltán",
-    "category": "Államtitkár / szóvivő",
-    "office": "kormányzati kommunikációért, majd társadalmi kapcsolatokért felelős államtitkár",
-    "institution": "KIM / EMMI",
-    "meetings_count": 76,
-    "mentions_count": 78,
-    "years_active": "2010–2012",
-    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
-    "notable_context": "EU-elnökségi és nemzetközi kormányzati kommunikáció, állami ünnepek"
   },
   {
     "person": "Gál András Levente",
@@ -187,12 +176,23 @@
     "notable_context": "A közigazgatási államtitkári értekezletek és kormányülési előkészítés kulcsszereplője"
   },
   {
+    "person": "Kovács Zoltán",
+    "category": "Államtitkár / szóvivő",
+    "office": "kormányzati kommunikációért, majd társadalmi kapcsolatokért felelős államtitkár",
+    "institution": "KIM / EMMI",
+    "meetings_count": 76,
+    "mentions_count": 76,
+    "years_active": "2010–2012",
+    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
+    "notable_context": "EU-elnökségi és nemzetközi kormányzati kommunikáció, állami ünnepek"
+  },
+  {
     "person": "Giró-Szász András",
     "category": "Államtitkár / szóvivő",
     "office": "kormányszóvivő (2011. szept. – 2012)",
     "institution": "Miniszterelnökség",
-    "meetings_count": 61,
-    "mentions_count": 61,
+    "meetings_count": 60,
+    "mentions_count": 60,
     "years_active": "2011–2012",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Kormányszóvivő 2011 őszétől, rendszeres címlapi állandó meghívott"
@@ -213,22 +213,11 @@
     "category": "Államtitkár / szóvivő",
     "office": "parlamenti államtitkár",
     "institution": "KÜM",
-    "meetings_count": 45,
-    "mentions_count": 45,
-    "years_active": "2010–2012",
-    "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
-    "notable_context": "A leggyakoribb miniszterhelyettesítő a kabinetben (Martonyi Jánost 29 ülésen pótolta)"
-  },
-  {
-    "person": "Biró Marcel",
-    "category": "Államtitkár / szóvivő",
-    "office": "közigazgatási államtitkár (KIM, 2011 végétől)",
-    "institution": "KIM",
     "meetings_count": 43,
     "mentions_count": 43,
-    "years_active": "2011–2012",
-    "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
-    "notable_context": "A KIM közigazgatási államtitkáraként állandó kormányülési résztvevő 2011 végétől"
+    "years_active": "2010–2012",
+    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
+    "notable_context": "A leggyakoribb miniszterhelyettesítő a kabinetben (Martonyi Jánost 29 ülésen pótolta)"
   },
   {
     "person": "Lázár János",
@@ -237,8 +226,8 @@
     "institution": "OGY / Miniszterelnökség",
     "meetings_count": 25,
     "mentions_count": 25,
-    "years_active": "2010–2012",
-    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
+    "years_active": "2012",
+    "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Parlamenti törvényalkotási egyeztetések, majd 2012 júniusától a Miniszterelnökség vezetője"
   },
   {
@@ -248,7 +237,7 @@
     "institution": "NFM",
     "meetings_count": 22,
     "mentions_count": 22,
-    "years_active": "2010–2012",
+    "years_active": "2011",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Uniós fejlesztési források és operatív programok koordinációja"
   },
@@ -281,7 +270,7 @@
     "institution": "VM",
     "meetings_count": 17,
     "mentions_count": 17,
-    "years_active": "2010–2011",
+    "years_active": "2011",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Vidékstratégia és földbirtok-politika; 9 ülésen helyettesítette Fazekas Sándort"
   },
@@ -292,7 +281,7 @@
     "institution": "NEFMI / EMMI",
     "meetings_count": 15,
     "mentions_count": 15,
-    "years_active": "2010–2012",
+    "years_active": "2011–2012",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Réthelyi Miklós és Balog Zoltán parlamenti államtitkára (19 ülésen helyettesített)"
   },
@@ -303,7 +292,7 @@
     "institution": "BM",
     "meetings_count": 12,
     "mentions_count": 12,
-    "years_active": "2010–2012",
+    "years_active": "2011–2012",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Pintér Sándor állandó parlamenti helyettese (12 ülésen pótolta a belügyminisztert)"
   },
@@ -319,24 +308,13 @@
     "notable_context": "Állami vagyonvesztéses ügyek kormánybiztosa, majd 2012 tavaszától VM parlamenti államtitkár"
   },
   {
-    "person": "Győri Enikő",
-    "category": "Államtitkár / szóvivő",
-    "office": "EU-ügyekért felelős államtitkár",
-    "institution": "KÜM",
-    "meetings_count": 9,
-    "mentions_count": 12,
-    "years_active": "2010–2012",
-    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
-    "notable_context": "A 2011-es magyar EU-elnökség operatív felelőse; 17 ülésen helyettesítette a külügyminisztert"
-  },
-  {
     "person": "Cséfalvay Zoltán",
     "category": "Államtitkár / szóvivő",
     "office": "stratégiáért felelős / parlamenti és gazdaságstratégiáért felelős államtitkár",
     "institution": "NGM",
     "meetings_count": 9,
     "mentions_count": 9,
-    "years_active": "2010–2012",
+    "years_active": "2012",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Matolcsy György első számú helyettese (22 kormányülésen); Új Széchenyi Terv és versenyképesség"
   },
@@ -347,29 +325,51 @@
     "institution": "VM",
     "meetings_count": 9,
     "mentions_count": 9,
-    "years_active": "2010–2012",
+    "years_active": "2010",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Vörösiszap-katasztrófa kármentesítése, hulladékgazdálkodási törvény, Natura 2000"
+  },
+  {
+    "person": "Győri Enikő",
+    "category": "Államtitkár / szóvivő",
+    "office": "EU-ügyekért felelős államtitkár",
+    "institution": "KÜM",
+    "meetings_count": 8,
+    "mentions_count": 11,
+    "years_active": "2010–2012",
+    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
+    "notable_context": "A 2011-es magyar EU-elnökség operatív felelőse; 17 ülésen helyettesítette a külügyminisztert"
   },
   {
     "person": "Hoffmann Rózsa",
     "category": "Államtitkár / szóvivő",
     "office": "oktatásért / köznevelésért felelős államtitkár",
     "institution": "NEFMI / EMMI",
-    "meetings_count": 8,
-    "mentions_count": 10,
+    "meetings_count": 6,
+    "mentions_count": 8,
     "years_active": "2011–2012",
     "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
     "notable_context": "A köznevelési törvény, a pedagógus-életpálya és a felsőoktatási átalakítás előkészítője"
+  },
+  {
+    "person": "Biró Marcel",
+    "category": "Államtitkár / szóvivő",
+    "office": "közigazgatási államtitkár (KIM, 2011 végétől)",
+    "institution": "KIM",
+    "meetings_count": 6,
+    "mentions_count": 6,
+    "years_active": "2012",
+    "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
+    "notable_context": "A KIM közigazgatási államtitkáraként állandó kormányülési résztvevő 2011 végétől"
   },
   {
     "person": "Tállai András",
     "category": "Államtitkár / szóvivő",
     "office": "önkormányzati államtitkár",
     "institution": "BM",
-    "meetings_count": 7,
-    "mentions_count": 7,
-    "years_active": "2010–2012",
+    "meetings_count": 6,
+    "mentions_count": 6,
+    "years_active": "2011–2012",
     "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
     "notable_context": "Új önkormányzati törvény és az önkormányzati adósságkonszolidáció előkészítője"
   },
@@ -378,8 +378,8 @@
     "category": "Államtitkár / szóvivő",
     "office": "egészségügyért felelős államtitkár",
     "institution": "NEFMI / EMMI",
-    "meetings_count": 6,
-    "mentions_count": 6,
+    "meetings_count": 5,
+    "mentions_count": 5,
     "years_active": "2011",
     "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
     "notable_context": "Semmelweis Terv, kórházak állami átvétele (GYEMSZI), népegészségügyi adó"
@@ -389,8 +389,8 @@
     "category": "Államtitkár / szóvivő",
     "office": "szociális, család- és ifjúságügyért felelős államtitkár",
     "institution": "NEFMI / EMMI",
-    "meetings_count": 5,
-    "mentions_count": 7,
+    "meetings_count": 4,
+    "mentions_count": 6,
     "years_active": "2011",
     "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
     "notable_context": "Családtámogatási rendszer, gyermekvédelem, megváltozott munkaképességűek ellátása"
@@ -400,22 +400,11 @@
     "category": "Államtitkár / szóvivő",
     "office": "parlamenti államtitkár",
     "institution": "NFM",
-    "meetings_count": 5,
-    "mentions_count": 5,
+    "meetings_count": 4,
+    "mentions_count": 4,
     "years_active": "2011–2012",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Nemzeti fejlesztési, közlekedési és állami vagyonügyek parlamenti államtitkára (21 ülésen)"
-  },
-  {
-    "person": "Kardeván Endre",
-    "category": "Államtitkár / szóvivő",
-    "office": "élelmiszerlánc-felügyeletért és agrár-szakigazgatásért felelős államtitkár",
-    "institution": "VM",
-    "meetings_count": 4,
-    "mentions_count": 4,
-    "years_active": "2012",
-    "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
-    "notable_context": "Élelmiszer-biztonság (NÉBIH létrehozása) és állategészségügy"
   },
   {
     "person": "Czerván György",
@@ -427,6 +416,17 @@
     "years_active": "2012",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "EU Közös Agrárpolitika (KAP), agrártámogatások és piaci intézkedések"
+  },
+  {
+    "person": "Kardeván Endre",
+    "category": "Államtitkár / szóvivő",
+    "office": "élelmiszerlánc-felügyeletért és agrár-szakigazgatásért felelős államtitkár",
+    "institution": "VM",
+    "meetings_count": 3,
+    "mentions_count": 3,
+    "years_active": "2012",
+    "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
+    "notable_context": "Élelmiszer-biztonság (NÉBIH létrehozása) és állategészségügy"
   },
   {
     "person": "Czomba Sándor",
@@ -449,17 +449,6 @@
     "years_active": "2012",
     "role_in_minutes": "Címlapi jelenlévő / miniszterhelyettesítő",
     "notable_context": "Nemzetközi sajtókapcsolatok és külföldi kormányzati kommunikáció (2012)"
-  },
-  {
-    "person": "Pleschinger Gyula",
-    "category": "Államtitkár / szóvivő",
-    "office": "adó- és pénzügyekért felelős államtitkár (2011–2012)",
-    "institution": "NGM",
-    "meetings_count": 2,
-    "mentions_count": 2,
-    "years_active": "2011–2012",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "IMF/EU-egyeztetések és a 2012–2013-as adó- és pénzügyi szabályozás államtitkára"
   },
   {
     "person": "Völner Pál",
@@ -495,15 +484,15 @@
     "notable_context": "Energiastratégia és klímapolitika, később határon túli gazdasági ügyek"
   },
   {
-    "person": "Kármán András",
+    "person": "Pleschinger Gyula",
     "category": "Államtitkár / szóvivő",
-    "office": "adó- és pénzügyi szabályozásért felelős államtitkár (2010–2011)",
+    "office": "adó- és pénzügyekért felelős államtitkár (2011–2012)",
     "institution": "NGM",
     "meetings_count": 1,
     "mentions_count": 1,
     "years_active": "2011",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Devizahiteles konstrukciók (árfolyamgát), adórendszer és banki tárgyalások"
+    "notable_context": "IMF/EU-egyeztetések és a 2012–2013-as adó- és pénzügyi szabályozás államtitkára"
   },
   {
     "person": "Répássy Róbert",
@@ -517,17 +506,6 @@
     "notable_context": "Bírósági reform, Btk./Ptk. kodifikáció és igazságügyi előterjesztések"
   },
   {
-    "person": "Gottfried Péter",
-    "category": "Kormánybiztos / biztos",
-    "office": "a miniszterelnök európai uniós főtanácsadója",
-    "institution": "Miniszterelnökség",
-    "meetings_count": 6,
-    "mentions_count": 6,
-    "years_active": "2010–2012",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "EU-s költségvetési keret (MFF), gazdasági kormányzás és tanácsadói testület"
-  },
-  {
     "person": "Fürjes Balázs",
     "category": "Kormánybiztos / biztos",
     "office": "kiemelt budapesti beruházásokért felelős kormánybiztos",
@@ -539,26 +517,15 @@
     "notable_context": "Új Puskás Stadion, Tüskecsarnok, Dagály és kiemelt fővárosi fejlesztések"
   },
   {
-    "person": "Papcsák Ferenc",
+    "person": "Gottfried Péter",
     "category": "Kormánybiztos / biztos",
-    "office": "elszámoltatási és korrupcióellenes kormánybiztos (2010), zuglói polgármester, OGY-képviselő",
-    "institution": "ME / OGY",
-    "meetings_count": 3,
+    "office": "a miniszterelnök európai uniós főtanácsadója",
+    "institution": "Miniszterelnökség",
+    "meetings_count": 4,
     "mentions_count": 4,
-    "years_active": "2010",
-    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
-    "notable_context": "2010 nyarán elszámoltatási kormánybiztosi előterjesztések"
-  },
-  {
-    "person": "Selmeczi Gabriella",
-    "category": "Kormánybiztos / biztos",
-    "office": "nyugdíjvédelmi miniszterelnöki megbízott, Fidesz-szóvivő",
-    "institution": "ME / OGY",
-    "meetings_count": 3,
-    "mentions_count": 4,
-    "years_active": "2010–2011",
+    "years_active": "2010–2012",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "A magánnyugdíjpénztári tagok állami nyugdíjrendszerbe való visszalépésének kommunikációja"
+    "notable_context": "EU-s költségvetési keret (MFF), gazdasági kormányzás és tanácsadói testület"
   },
   {
     "person": "Balsai István",
@@ -572,6 +539,17 @@
     "notable_context": "Jelentés a 2006. őszi tömegoszlatások vizsgálatáról"
   },
   {
+    "person": "Selmeczi Gabriella",
+    "category": "Kormánybiztos / biztos",
+    "office": "nyugdíjvédelmi miniszterelnöki megbízott, Fidesz-szóvivő",
+    "institution": "ME / OGY",
+    "meetings_count": 3,
+    "mentions_count": 3,
+    "years_active": "2011",
+    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
+    "notable_context": "A magánnyugdíjpénztári tagok állami nyugdíjrendszerbe való visszalépésének kommunikációja"
+  },
+  {
     "person": "Andrew G. Vajna",
     "category": "Kormánybiztos / biztos",
     "office": "a magyar filmipar megújításáért felelős kormánybiztos",
@@ -583,6 +561,17 @@
     "notable_context": "A Magyar Nemzeti Filmalap létrehozása és a filmipari támogatási rendszer átalakítása"
   },
   {
+    "person": "Papcsák Ferenc",
+    "category": "Kormánybiztos / biztos",
+    "office": "elszámoltatási és korrupcióellenes kormánybiztos (2010), zuglói polgármester, OGY-képviselő",
+    "institution": "ME / OGY",
+    "meetings_count": 2,
+    "mentions_count": 2,
+    "years_active": "2010",
+    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
+    "notable_context": "2010 nyarán elszámoltatási kormánybiztosi előterjesztések"
+  },
+  {
     "person": "Robák Ferenc",
     "category": "Kormánybiztos / biztos",
     "office": "az EU-elnökség operatív előkészítéséért és lebonyolításáért felelős kormánybiztos",
@@ -590,7 +579,7 @@
     "meetings_count": 2,
     "mentions_count": 2,
     "years_active": "2010",
-    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
+    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
     "notable_context": "A 2011. első félévi magyar EU-elnökség logisztikai és szervezési kormánybiztosa"
   },
   {
@@ -600,20 +589,9 @@
     "institution": "NEFMI / NFM",
     "meetings_count": 2,
     "mentions_count": 2,
-    "years_active": "2011",
+    "years_active": "2010–2012",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
     "notable_context": "A Puskás Ferenc Stadion és kiemelt sportlétesítmények előkészítése"
-  },
-  {
-    "person": "Zumbok Ferenc",
-    "category": "Kormánybiztos / biztos",
-    "office": "a budai Várnegyed és a Várkert Bazár megújításáért felelős kormánybiztos",
-    "institution": "KIM / ME",
-    "meetings_count": 1,
-    "mentions_count": 2,
-    "years_active": "2011",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "A Várkert Bazár és a budai Várnegyed rekonstrukciója"
   },
   {
     "person": "Bakondi György",
@@ -636,17 +614,6 @@
     "years_active": "2012",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
     "notable_context": "Miniszteri biztosi kinevezés és uniós környezet-/energiapolitika"
-  },
-  {
-    "person": "Barsiné Pataki Etelka",
-    "category": "Kormánybiztos / biztos",
-    "office": "az EU Duna Régió Stratégiáért felelős kormánybiztos",
-    "institution": "KÜM",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years_active": "2010",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "A 2011-es magyar EU-elnökség kiemelt Duna-stratégiájának kormánybiztosa"
   },
   {
     "person": "Baán László",
@@ -704,17 +671,6 @@
     "notable_context": "A bős–nagymarosi vízlépcsőrendszerrel kapcsolatos nemzetközi jogi tárgyalások"
   },
   {
-    "person": "Székely László",
-    "category": "Kormánybiztos / biztos",
-    "office": "az új Polgári Törvénykönyv kodifikációjáért felelős miniszteri biztos",
-    "institution": "KIM",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years_active": "2012",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Az új Ptk. koncepciójának és normaszövegének bemutatása a Kormány előtt"
-  },
-  {
     "person": "Teplán István",
     "category": "Kormánybiztos / biztos",
     "office": "miniszteri biztos",
@@ -735,6 +691,17 @@
     "years_active": "2012",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
     "notable_context": "Baranya/Ormánság térségfejlesztése napirendi meghívottként"
+  },
+  {
+    "person": "Zumbok Ferenc",
+    "category": "Kormánybiztos / biztos",
+    "office": "a budai Várnegyed és a Várkert Bazár megújításáért felelős kormánybiztos",
+    "institution": "KIM / ME",
+    "meetings_count": 1,
+    "mentions_count": 1,
+    "years_active": "2011",
+    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
+    "notable_context": "A Várkert Bazár és a budai Várnegyed rekonstrukciója"
   },
   {
     "person": "Ókovács Szilveszter",
@@ -913,28 +880,6 @@
     "notable_context": "A vörösiszap-katasztrófa utáni rendkívüli kormányülések meghívottja"
   },
   {
-    "person": "Rogán Antal",
-    "category": "Képviselő / önkormányzati vezető",
-    "office": "az OGY Gazdasági és Informatikai Bizottságának elnöke, majd Fidesz-frakcióvezető (2012. jún.–), V. ker. polgármester",
-    "institution": "OGY / Fidesz",
-    "meetings_count": 3,
-    "mentions_count": 3,
-    "years_active": "2010–2012",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Gazdasági, banki és devizahiteles parlamenti indítványok, majd frakcióvezető"
-  },
-  {
-    "person": "Ékes József",
-    "category": "Képviselő / önkormányzati vezető",
-    "office": "Ajka térségi országgyűlési képviselő",
-    "institution": "OGY",
-    "meetings_count": 2,
-    "mentions_count": 3,
-    "years_active": "2010",
-    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
-    "notable_context": "Az ajkai/kolontári vörösiszap-katasztrófa helyszíni tapasztalatainak ismertetése"
-  },
-  {
     "person": "Pesti Imre",
     "category": "Képviselő / önkormányzati vezető",
     "office": "Budapest Főváros Kormányhivatalát vezető kormánymegbízott, OGY-képviselő",
@@ -946,26 +891,26 @@
     "notable_context": "Fővárosi kormányhivatal felállítása és regionális fejlesztési tanács"
   },
   {
-    "person": "Bánki Erik",
+    "person": "Rogán Antal",
     "category": "Képviselő / önkormányzati vezető",
-    "office": "az OGY Sport- és Turisztikai Bizottságának elnöke, majd EP-képviselő",
-    "institution": "OGY / EP",
-    "meetings_count": 1,
+    "office": "az OGY Gazdasági és Informatikai Bizottságának elnöke, majd Fidesz-frakcióvezető (2012. jún.–), V. ker. polgármester",
+    "institution": "OGY / Fidesz",
+    "meetings_count": 2,
     "mentions_count": 2,
-    "years_active": "2010",
+    "years_active": "2010–2012",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Turisztikai és költségvetési módosító indítványok"
+    "notable_context": "Gazdasági, banki és devizahiteles parlamenti indítványok, majd frakcióvezető"
   },
   {
-    "person": "Gyopáros Alpár",
+    "person": "Ékes József",
     "category": "Képviselő / önkormányzati vezető",
-    "office": "Csornai országgyűlési képviselő",
+    "office": "Ajka térségi országgyűlési képviselő",
     "institution": "OGY",
-    "meetings_count": 1,
+    "meetings_count": 2,
     "mentions_count": 2,
     "years_active": "2010",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Önkormányzati idegenforgalmi adóval kapcsolatos módosító javaslatok"
+    "role_in_minutes": "Címlapi résztvevő / helyettes és szöveges említés",
+    "notable_context": "Az ajkai/kolontári vörösiszap-katasztrófa helyszíni tapasztalatainak ismertetése"
   },
   {
     "person": "Varga József",
@@ -979,6 +924,17 @@
     "notable_context": "Költségvetési módosító indítvány véleményezése"
   },
   {
+    "person": "Bánki Erik",
+    "category": "Képviselő / önkormányzati vezető",
+    "office": "az OGY Sport- és Turisztikai Bizottságának elnöke, majd EP-képviselő",
+    "institution": "OGY / EP",
+    "meetings_count": 1,
+    "mentions_count": 1,
+    "years_active": "2010",
+    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
+    "notable_context": "Turisztikai és költségvetési módosító indítványok"
+  },
+  {
     "person": "Bóka István",
     "category": "Képviselő / önkormányzati vezető",
     "office": "Balatonfüred polgármestere, országgyűlési képviselő",
@@ -990,15 +946,15 @@
     "notable_context": "Költségvetési és balatoni fejlesztési módosító indítványok"
   },
   {
-    "person": "Kara Ákos",
+    "person": "Gyopáros Alpár",
     "category": "Képviselő / önkormányzati vezető",
-    "office": "Győr térségi országgyűlési képviselő",
+    "office": "Csornai országgyűlési képviselő",
     "institution": "OGY",
     "meetings_count": 1,
     "mentions_count": 1,
     "years_active": "2010",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Önkormányzati és idegenforgalmi adóval kapcsolatos módosító javaslatok"
+    "notable_context": "Önkormányzati idegenforgalmi adóval kapcsolatos módosító javaslatok"
   },
   {
     "person": "Kerényi János",
@@ -1032,17 +988,6 @@
     "years_active": "2011",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
     "notable_context": "Regionális fejlesztési tanácsi tagság"
-  },
-  {
-    "person": "Láng Zsolt",
-    "category": "Képviselő / önkormányzati vezető",
-    "office": "Budapest II. kerület polgármestere, országgyűlési képviselő",
-    "institution": "OGY",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years_active": "2012",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Önkormányzati törvénymódosító indítvány"
   },
   {
     "person": "Michl József",
@@ -1122,17 +1067,6 @@
     "notable_context": "Kuratóriumi tagság és térségi önkormányzati ügyek"
   },
   {
-    "person": "Szájer József",
-    "category": "Képviselő / önkormányzati vezető",
-    "office": "európai parlamenti képviselő, az Alaptörvény Szövegezési Bizottságának vezetője",
-    "institution": "EP / Fidesz",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years_active": "2010",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "EU-ügyek és az új Alaptörvény előkészítése"
-  },
-  {
     "person": "Vinnai Győző",
     "category": "Képviselő / önkormányzati vezető",
     "office": "Szabolcs-Szatmár-Bereg megyei kormánymegbízott, OGY-képviselő",
@@ -1188,17 +1122,6 @@
     "notable_context": "A miniszterelnöki gazdasági tanácsadó testület meghívottja a kormányülésen"
   },
   {
-    "person": "Lámfalussy Sándor",
-    "category": "Gazdasági / tudományos szereplő",
-    "office": "nemzetközi közgazdász, „az euró atyja”",
-    "institution": "Nemzetközi pénzügyek",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years_active": "2010",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Eurózóna-válság és gazdaságpolitikai konzultációk"
-  },
-  {
     "person": "Parragh László",
     "category": "Gazdasági / tudományos szereplő",
     "office": "a Magyar Kereskedelmi és Iparkamara (MKIK) elnöke",
@@ -1252,27 +1175,5 @@
     "years_active": "2010",
     "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
     "notable_context": "Gazdaságpolitikai tanácsadói konzultáció meghívottja"
-  },
-  {
-    "person": "Olli Rehn",
-    "category": "Külföldi / EU-politikus",
-    "office": "az Európai Bizottság gazdasági és pénzügyi biztosa",
-    "institution": "Európai Bizottság",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years_active": "2010",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "Túlzottdeficit-eljárás (EDP), konvergenciaprogram és hiánycél-egyeztetések"
-  },
-  {
-    "person": "Radimir Čačić",
-    "category": "Külföldi / EU-politikus",
-    "office": "Horvátország első miniszterelnök-helyettese és gazdasági minisztere",
-    "institution": "Horvátország",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years_active": "2012",
-    "role_in_minutes": "Napirendi meghívott / jegyzőkönyvi említés",
-    "notable_context": "MOL–INA ügy és a kaposvári közlekedési bírósági ítélet következményei (2012. nov.)"
   }
 ]

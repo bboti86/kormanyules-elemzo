@@ -23,12 +23,11 @@ from elemzes.extract_deep_analytics import (
     split_into_agenda_blocks,
 )
 
+from elemzes.ocr_edition import get_edition_paths
+
+EDITION, FULL_OCR_GZ, ELEMZES_DIR, DATA_OUT_DIR, ASSETS_DIR, _ = get_edition_paths()
 REPO_DIR = Path(__file__).resolve().parent.parent
-ELEMZES_DIR = REPO_DIR / "elemzes"
 DOCS_DIR = REPO_DIR / "docs"
-ASSETS_DIR = DOCS_DIR / "assets"
-DATA_OUT_DIR = DOCS_DIR / "data"
-FULL_OCR_GZ = REPO_DIR / "data" / "kormanyulesek_2010_2012_full_ocr.json.gz"
 SCRATCH_MANIFEST = REPO_DIR / "data" / "manifest.json"
 
 

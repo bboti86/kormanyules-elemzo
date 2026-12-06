@@ -25,10 +25,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from elemzes.extract_presenters import classify_clause_to_role, strip_accents
+from elemzes.ocr_edition import get_edition_paths
 
+EDITION, FULL_OCR_GZ, ELEMZES_DIR, _, _, _ = get_edition_paths()
 REPO_DIR = Path(__file__).resolve().parent.parent
-ELEMZES_DIR = Path(__file__).resolve().parent
-FULL_OCR_GZ = REPO_DIR / "data" / "kormanyulesek_2010_2012_full_ocr.json.gz"
 TEMAK_CSV = ELEMZES_DIR / "kormanyulesek_2010_2012_temak.csv"
 
 
@@ -562,6 +562,7 @@ def main() -> None:
         cell["pages"] += len(m["pages"])
 
     # --- CSV-k kiírása ---
+    ELEMZES_DIR.mkdir(parents=True, exist_ok=True)
     # 1A
     rows_1a = [
         {"year": yr, "quarter": q, "domain": dom, "count": cnt}

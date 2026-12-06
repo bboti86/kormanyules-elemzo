@@ -18,7 +18,9 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-elemzes_dir <- "elemzes"
+args <- commandArgs(trailingOnly = TRUE)
+elemzes_dir <- if (length(args) >= 1) args[1] else "elemzes"
+dir.create(elemzes_dir, recursive = TRUE, showWarnings = FALSE)
 
 base_editorial_theme <- function(base_size = 10.8) {
   theme_minimal(base_size = base_size, base_family = "sans") +
@@ -712,7 +714,7 @@ fig_4d <- (p4d_left | (p4d_top_right / p4d_bot_right + plot_layout(heights = c(1
   plot_annotation(
     title = "Visszatérő kulcstémák, tárcánkénti elfogadási fegyelem és rendkívüli hétvégi ülések (2010–2012)",
     subtitle = "Az igazságügyi kódexek (229 pont, 97 ülésen), az adóügyek (153 pont) és a kormányhivatalok/járások (150 pont) vezetik a toplistát",
-    caption = "Forrás: Kormányülések összefoglalói (kormany.hu), 2 508 strukturált napirendi blokk szöveges elemzése.",
+    caption = paste0("Forrás: Kormányülések összefoglalói (kormany.hu), strukturált napirendi blokkok szöveges elemzése (", ifelse(grepl("v2", elemzes_dir), "v2 AI-lektorált OCR", "v1 eredeti OCR"), ")."),
     theme = base_editorial_theme(11)
   )
 

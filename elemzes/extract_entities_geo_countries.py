@@ -26,12 +26,12 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from elemzes.ocr_edition import get_edition_paths
+
+EDITION, CORPUS_V2_GZ, ELEMZES_DIR, DOCS_DATA_DIR, _, _ = get_edition_paths()
 REPO_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_DIR / "data"
-ELEMZES_DIR = REPO_DIR / "elemzes"
-DOCS_DATA_DIR = REPO_DIR / "docs" / "data"
 
-CORPUS_V2_GZ = DATA_DIR / "kormanyulesek_2010_2012_ai_javitott_v2.json.gz"
 COUNTIES_GEOJSON = DATA_DIR / "hungary_counties_gadm41.geojson"
 SETTLEMENTS_GAZETTEER_GZ = DATA_DIR / "hungary_settlements_gazetteer.json.gz"
 

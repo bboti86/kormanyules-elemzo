@@ -23,11 +23,12 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from elemzes.ocr_edition import get_edition_paths
+
+EDITION, FULL_OCR_GZ, ELEMZES_OUT_DIR, _, _, OUT_STRUCTURED_JSON = get_edition_paths()
 REPO_DIR = Path(__file__).resolve().parent.parent
-FULL_OCR_GZ = REPO_DIR / "data" / "kormanyulesek_2010_2012_full_ocr.json.gz"
-OUT_MATRIX_CSV = Path(__file__).resolve().parent / "kormanytagok_ulesenkent.csv"
-OUT_SUMMARY_CSV = Path(__file__).resolve().parent / "kormanytagok_osszesito.csv"
-OUT_STRUCTURED_JSON = REPO_DIR / "data" / "structured_meetings_2010_2012.json"
+OUT_MATRIX_CSV = ELEMZES_OUT_DIR / "kormanytagok_ulesenkent.csv"
+OUT_SUMMARY_CSV = ELEMZES_OUT_DIR / "kormanytagok_osszesito.csv"
 
 
 def strip_accents(s: str) -> str:

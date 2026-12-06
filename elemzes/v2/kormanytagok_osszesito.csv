@@ -1,0 +1,18 @@
+member_key,person,office,member_label,tenure_start,tenure_end,meetings_in_office,solo_total,joint_total,all_total
+navracsics_kim,Navracsics Tibor,közigazgatási és igazságügyi miniszter,Navracsics Tibor – közigazgatási és igazságügyi min.,2010-05-29,2012-12-31,126,542,179,721
+matolcsy_ngm,Matolcsy György,nemzetgazdasági miniszter,Matolcsy György – nemzetgazdasági miniszter,2010-05-29,2012-12-31,126,502,148,650
+fellegi_nfm,Fellegi Tamás,nemzeti fejlesztési miniszter,Fellegi Tamás – nemzeti fejlesztési miniszter,2010-05-29,2011-12-14,77,204,78,282
+pinter_bm,Pintér Sándor,belügyminiszter,Pintér Sándor – belügyminiszter,2010-05-29,2012-12-31,126,191,63,254
+rethelyi_nefmi,Réthelyi Miklós,nemzeti erőforrás miniszter,Réthelyi Miklós – nemzeti erőforrás miniszter,2010-05-29,2012-05-13,99,197,53,250
+nemethne_nfm,Németh Lászlóné,nemzeti fejlesztési miniszter,Németh Lászlóné – nemzeti fejlesztési miniszter,2011-12-15,2012-12-31,49,207,20,227
+fazekas_vm,Fazekas Sándor,vidékfejlesztési miniszter,Fazekas Sándor – vidékfejlesztési miniszter,2010-05-29,2012-12-31,126,153,44,197
+martonyi_kum,Martonyi János,külügyminiszter,Martonyi János – külügyminiszter,2010-05-29,2012-12-31,126,138,58,196
+balog_emmi,Balog Zoltán,emberi erőforrások minisztere,Balog Zoltán – emberi erőforrások minisztere,2012-05-14,2012-12-31,27,135,10,145
+hende_hm,Hende Csaba,honvédelmi miniszter,Hende Csaba – honvédelmi miniszter,2010-05-29,2012-12-31,126,36,13,49
+kormanybiztos_egyeb,Kormánybiztosok / egyéb,"kormánybiztos, miniszterelnöki biztos, egyéb",Kormánybiztosok / egyéb előterjesztők,2010-05-29,2012-12-31,126,37,4,41
+semjen_tnm,Semjén Zsolt,"miniszterelnök-helyettes, tárca nélküli miniszter","Semjén Zsolt – miniszterelnök-h., tárca nélküli min.",2010-05-29,2012-12-31,126,19,4,23
+orban_pm,Orbán Viktor,miniszterelnök,Orbán Viktor – miniszterelnök,2010-05-29,2012-12-31,126,3,4,7
+varga_me,Varga Mihály,Miniszterelnökséget vezető államtitkár,Varga Mihály – Miniszterelnökséget vez. államtitkár,2010-05-29,2012-06-01,101,1,4,5
+lazar_me,Lázár János,Miniszterelnökséget vezető államtitkár,Lázár János – Miniszterelnökséget vez. államtitkár,2012-06-02,2012-12-31,25,4,0,4
+varga_tnm,Varga Mihály,tárca nélküli miniszter (pénzügyi szervezetek),Varga Mihály – tárca nélküli miniszter,2012-06-02,2012-12-31,25,3,0,3
+fellegi_tnm,Fellegi Tamás,tárca nélküli miniszter (pénzügyi szervezetek),Fellegi Tamás – tárca nélküli miniszter,2011-12-15,2012-06-01,24,1,0,1

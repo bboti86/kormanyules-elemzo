@@ -50,11 +50,11 @@ from elemzes.extract_deep_analytics import (
 )
 from elemzes.extract_presenters import classify_clause_to_role
 
+from elemzes.ocr_edition import get_edition_paths
+
+EDITION, FULL_OCR_GZ, ELEMZES_DIR, DOCS_DATA_DIR, _, _ = get_edition_paths()
 REPO_DIR = Path(__file__).resolve().parent.parent
-ELEMZES_DIR = REPO_DIR / "elemzes"
 DATA_DIR = REPO_DIR / "data"
-DOCS_DATA_DIR = REPO_DIR / "docs" / "data"
-FULL_OCR_GZ = DATA_DIR / "kormanyulesek_2010_2012_full_ocr.json.gz"
 
 HU_MONTHS = {
     "januar": 1,

@@ -16,8 +16,11 @@ suppressPackageStartupMessages({
   library(svglite)
 })
 
-out_dir <- "elemzes"
+args <- commandArgs(trailingOnly = TRUE)
+out_dir <- if (length(args) >= 1) args[1] else "elemzes"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+is_v2 <- grepl("v2", out_dir)
+ed_tag <- if (is_v2) "v2 nagy felbontású + AI-lektorált OCR" else "v1 eredeti (98 DPI) OCR"
 
 save_both <- function(plot_obj, stem, w, h) {
   png_p <- file.path(out_dir, paste0(stem, ".png"))
@@ -31,12 +34,12 @@ save_both <- function(plot_obj, stem, w, h) {
   cat(sprintf("[✓] Mentve: %s (%.1f x %.1f in)\n", png_p, w, h))
 }
 
-base_caption <- "Forrás: kormany.hu – Kormányülések összefoglalói (2010–2012, 126 ülés)  |  Feldolgozás: Tesseract OCR + R (ggplot2, viridis, patchwork)"
+base_caption <- paste0("Forrás: kormany.hu – Kormányülések összefoglalói (2010–2012, 126 ülés)  |  Adatforrás: ", ed_tag)
 
 # ==============================================================================
 # 1A. TÉMÁK MEGOSZLÁSA SZAKTERÜLETENKÉNT ÉS IDŐBELI DINAMIKÁJA
 # ==============================================================================
-df_1a <- read_csv("elemzes/stat_1a_temakorok.csv", show_col_types = FALSE)
+df_1a <- read_csv(file.path(out_dir, "stat_1a_temakorok.csv"), show_col_types = FALSE)
 
 dom_order <- df_1a %>%
   group_by(domain) %>%
@@ -108,7 +111,7 @@ p_1a_right <- ggplot(df_1a_yr, aes(x = count, y = domain_rev, fill = factor(year
 fig_1a <- (p_1a_left + p_1a_right + plot_layout(widths = c(1.35, 1.25))) +
   plot_annotation(
     title = "1A. Témák megoszlása szakterületenként és időbeli dinamikája (2010–2012)",
-    subtitle = "Az államigazgatási/alkotmányozási és a gazdasági/költségvetési témák adják a napirend több mint 56%-át (n = 2 508 napirendi blokk)",
+    subtitle = sprintf("Az államigazgatási/alkotmányozási és a gazdasági/költségvetési témák adják a napirend gerincét (n = %s napirendi blokk)", format(sum(df_1a$count), big.mark = " ")),
     caption = base_caption,
     theme = theme(
       plot.background = element_rect(fill = "#f8fafc", color = NA),
@@ -126,7 +129,7 @@ save_both(fig_1a, "fig_1a_temakorok_dinamika", 16.5, 8.6)
 # ==============================================================================
 # 1B. DÖNTÉSTÍPUSOK ALAKULÁSA (2010–2012)
 # ==============================================================================
-df_1b <- read_csv("elemzes/stat_1b_dontestipusok.csv", show_col_types = FALSE)
+df_1b <- read_csv(file.path(out_dir, "stat_1b_dontestipusok.csv"), show_col_types = FALSE)
 
 dec_levels <- c(
   "Módosítás nélkül elfogadta",
@@ -216,7 +219,7 @@ save_both(fig_1b, "fig_1b_dontestipusok", 16.0, 8.0)
 # ==============================================================================
 # 2A. TÁRCÁK AKTIVITÁSA ÉS TÁRCAKÖZI EGYÜTTMŰKÖDÉSI / EGYEZTETÉSI MÁTRIX
 # ==============================================================================
-df_2a <- read_csv("elemzes/stat_2a_tarcak_aktivitas.csv", show_col_types = FALSE) %>%
+df_2a <- read_csv(file.path(out_dir, "stat_2a_tarcak_aktivitas.csv"), show_col_types = FALSE) %>%
   filter(ministry != "Kormánybiztosok / egyéb")
 
 m_order <- df_2a %>% arrange(desc(total_count)) %>% pull(ministry)
@@ -269,7 +272,7 @@ p_2a_left <- ggplot(df_2a_long, aes(x = cnt, y = ministry_rev, fill = type)) +
     legend.position = "bottom"
   )
 
-df_2a_mat <- read_csv("elemzes/stat_2a_tarcakozi_matrix.csv", show_col_types = FALSE) %>%
+df_2a_mat <- read_csv(file.path(out_dir, "stat_2a_tarcakozi_matrix.csv"), show_col_types = FALSE) %>%
   filter(ministry_a %in% m_order & ministry_b %in% m_order) %>%
   mutate(
     ministry_a = factor(ministry_a, levels = m_order),
@@ -339,7 +342,7 @@ save_both(fig_2a, "fig_2a_tarcak_aktivitas_es_egyeztetes", 16.5, 8.2)
 # ==============================================================================
 # 2B. JELENLÉTI ÉS IDŐTARTAM-MINTÁZATOK (VIOLIN PLOT + NAPSZAKI SÁVOK)
 # ==============================================================================
-df_2b <- read_csv("elemzes/stat_2b_jelenlet_idotartam.csv", show_col_types = FALSE) %>%
+df_2b <- read_csv(file.path(out_dir, "stat_2b_jelenlet_idotartam.csv"), show_col_types = FALSE) %>%
   mutate(
     start_date = as.Date(start_date),
     has_duration = as.logical(has_duration),
@@ -469,7 +472,7 @@ save_both(fig_2b, "fig_2b_jelenlet_es_idotartam", 16.0, 9.6)
 # ==============================================================================
 # 3A. KIEMELT PÉNZÜGYI ÉS INTÉZMÉNYI REFORMÜGYEK IDŐVONALA (2010–2012)
 # ==============================================================================
-df_3a <- read_csv("elemzes/stat_3a_kiemelt_ugyek.csv", show_col_types = FALSE) %>%
+df_3a <- read_csv(file.path(out_dir, "stat_3a_kiemelt_ugyek.csv"), show_col_types = FALSE) %>%
   mutate(start_date = as.Date(start_date))
 
 ft_totals <- df_3a %>%
@@ -573,7 +576,7 @@ save_both(fig_3a, "fig_3a_kiemelt_ugyek_idovonala", 17.0, 10.4)
 # ==============================================================================
 # 3B. INTENZITÁSI HŐTÉRKÉP (HÓNAP × ÉV, 2010–2012)
 # ==============================================================================
-df_3b <- read_csv("elemzes/stat_3b_honap_ev_hoterkep.csv", show_col_types = FALSE)
+df_3b <- read_csv(file.path(out_dir, "stat_3b_honap_ev_hoterkep.csv"), show_col_types = FALSE)
 
 hu_m_names <- c(
   "Jan.", "Febr.", "Márc.", "Ápr.", "Máj.", "Jún.",

@@ -36,12 +36,12 @@ from elemzes.extract_deep_analytics import (
     split_into_agenda_blocks,
 )
 
-REPO_DIR = Path(__file__).resolve().parent.parent
-ELEMZES_DIR = REPO_DIR / "elemzes"
-DATA_DIR = REPO_DIR / "data"
-DOCS_DATA_DIR = REPO_DIR / "docs" / "data"
+from elemzes.ocr_edition import get_edition_paths
 
-FULL_OCR_GZ = DATA_DIR / "kormanyulesek_2010_2012_full_ocr.json.gz"
+EDITION, FULL_OCR_GZ, ELEMZES_DIR, DOCS_DATA_DIR, _, _ = get_edition_paths()
+REPO_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = REPO_DIR / "data"
+
 HIRES_COVER_JSON = DATA_DIR / "cover_hires_ocr.json"
 REMUNERATION_JSON = DATA_DIR / "orban_kormany_javadalmazas_2010_2026.json"
 TOPICS_CSV = ELEMZES_DIR / "kormanyulesek_2010_2012_temak.csv"

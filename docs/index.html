@@ -28,7 +28,13 @@
       <div class="reading-progress-bar" id="reading-progress-bar"></div>
     </div>
     <div class="nav-inner">
-      <a href="#top" class="nav-brand" id="nav-brand-link">Kormányülés-elemző · 2010–2012</a>
+      <div class="nav-brand-group">
+        <a href="#top" class="nav-brand" id="nav-brand-link">Kormányülés-elemző · 2010–2012</a>
+        <div class="nav-ocr-pill" id="nav-ocr-switch" role="group" aria-label="Gyors OCR adatforrás-váltó">
+          <button type="button" class="nav-ocr-btn active" data-ocr-edition="v1" aria-pressed="true">Sima OCR</button>
+          <button type="button" class="nav-ocr-btn" data-ocr-edition="v2" aria-pressed="false">AI-javított OCR</button>
+        </div>
+      </div>
       <div class="nav-links" id="nav-links-container">
         <a href="#bevezeto" class="nav-link">Háttér</a>
         <a href="#idovonal" class="nav-link">I. Ritmus</a>
@@ -46,6 +52,35 @@
   <!-- Editorial Hero Header -->
   <header class="hero" id="top">
     <div class="hero-inner">
+
+      <!-- Nagy központi adatforrás-kapcsoló: Sima OCR (v1) vs. AI-feljavított OCR (v2) -->
+      <div class="ocr-switch-banner" id="ocr-edition-banner" role="region" aria-label="OCR adatforrás kiválasztása">
+        <div class="ocr-switch-header">
+          <span class="ocr-switch-eyebrow">ADATFORRÁS-VÁLTÓ · MIND A 19 DIAGRAM ÉS 4 INTERAKTÍV TÁBLÁZAT ÉLŐBEN FRISSÜL</span>
+        </div>
+        <div class="ocr-switch-track" role="group" aria-label="Váltás a sima OCR és az AI-feljavított OCR között">
+          <button type="button" class="ocr-switch-btn active" data-ocr-edition="v1" aria-pressed="true" id="btn-edition-v1">
+            <span class="ocr-btn-top">
+              <span class="ocr-btn-dot"></span>
+              <span class="ocr-btn-title">Sima OCR adatforrás (v1)</span>
+              <span class="ocr-btn-tag">Érintetlen alap</span>
+            </span>
+            <span class="ocr-btn-desc">Eredeti 98 DPI Tesseract karakterfelismerés kézi vagy AI-utókorrekció nélkül (2 885 téma · 2 508 blokk · 107 személy)</span>
+          </button>
+          <button type="button" class="ocr-switch-btn" data-ocr-edition="v2" aria-pressed="false" id="btn-edition-v2">
+            <span class="ocr-btn-top">
+              <span class="ocr-btn-dot"></span>
+              <span class="ocr-btn-title">AI-feljavított OCR adatforrás (v2)</span>
+              <span class="ocr-btn-tag ocr-btn-tag-ai">Újraolvasott + AI</span>
+            </span>
+            <span class="ocr-btn-desc">185–200 DPI + pecsétszűrés + 90 erősen vízjeles oldal képi újraolvasása + 2 640 AI-javítás (2 976 téma · 2 585 blokk · 116 személy)</span>
+          </button>
+        </div>
+        <div class="ocr-switch-status" id="ocr-edition-status">
+          Aktív nézet: <strong>Sima OCR (v1 · eredeti 98 DPI alapszöveg)</strong> — ugyanezek a diagramok egyetlen kattintással átválthatók az AI-feljavított <code>v2</code> adatforrásra.
+        </div>
+      </div>
+
       <p class="hero-kicker">Adatújságírás és szövegbányászat · Második Orbán-kormány (2010–2012)</p>
       <h1>A zárt ajtók mögött: 126 magyar kormányülés nyilvánosságra hozott összefoglalóinak elemzése</h1>
       <p class="hero-lead">
@@ -62,15 +97,15 @@
         </div>
         <div class="kpi-item">
           <div class="kpi-value">1 041</div>
-          <div class="kpi-label">feldolgozott érdemi jegyzőkönyvi oldal<br />(2,01 millió karakter OCR-szöveg)</div>
+          <div class="kpi-label" data-v1="feldolgozott érdemi jegyzőkönyvi oldal<br />(2,01 millió karakter · 98 DPI sima OCR)" data-v2="feldolgozott érdemi jegyzőkönyvi oldal<br />(2,06 millió karakter · 200 DPI + 90 képi átirat)">feldolgozott érdemi jegyzőkönyvi oldal<br />(2,01 millió karakter · 98 DPI sima OCR)</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-value">2 885</div>
-          <div class="kpi-label">tárgyalt napirendi téma és alpont<br />(évről évre növekvő terheléssel)</div>
+          <div class="kpi-value" data-v1="2 885" data-v2="2 976">2 885</div>
+          <div class="kpi-label" data-v1="tárgyalt napirendi téma és alpont<br />(2 508 strukturált napirendi blokk)" data-v2="tárgyalt napirendi téma és alpont<br />(2 585 strukturált napirendi blokk, +91 téma)">tárgyalt napirendi téma és alpont<br />(2 508 strukturált napirendi blokk)</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-value">2 614</div>
-          <div class="kpi-label">miniszteri előterjesztés<br />(2 323 egyéni + 291 tárcaközi közös)</div>
+          <div class="kpi-value" data-v1="2 614" data-v2="2 677">2 614</div>
+          <div class="kpi-label" data-v1="miniszteri előterjesztés<br />(2 323 egyéni + 291 tárcaközi közös)" data-v2="miniszteri előterjesztés<br />(2 373 egyéni + 304 tárcaközi közös)">miniszteri előterjesztés<br />(2 323 egyéni + 291 tárcaközi közös)</div>
         </div>
       </div>
     </div>
@@ -1054,12 +1089,13 @@
           figyelme; és mely külföldi államok kerültek szóba a tárgyalóasztalnál.
         </p>
 
-        <h3>1. Ki kicsoda a 2010–2012-es kormányüléseken? (116 személy tisztséggel és szerepkörrel)</h3>
+        <h3 data-v1="1. Ki kicsoda a 2010–2012-es kormányüléseken? (107 felismert személy a sima OCR-ben)" data-v2="1. Ki kicsoda a 2010–2012-es kormányüléseken? (116 személy tisztséggel az AI-javított OCR-ben)">1. Ki kicsoda a 2010–2012-es kormányüléseken? (107 felismert személy a sima OCR-ben)</h3>
         <p>
-          Az alábbi kereshető és szerepkör szerint szűrhető prozopográfiai adattár az összes azonosított, valós kortárs
-          szereplőt (<strong>116 főt</strong>: 13 kormánytagot, 34 államtitkárt és szóvivőt, 21 kormánybiztost és miniszteri
-          biztost, 12 közjogi méltóságot és független intézményvezetőt, 25 országgyűlési/EP-képviselőt és polgármestert,
-          9 gazdasági-tudományos szereplőt, valamint 2 külföldi/uniós politikust) sorolja fel a 2010–2012 közötti
+          Az alábbi kereshető és szerepkör szerint szűrhető prozopográfiai adattár az aktuálisan kiválasztott OCR-kiadásban
+          azonosított valós kortárs szereplőket (<strong data-v1="107 főt a sima v1 OCR-ben" data-v2="mind a 116 főt az AI-feljavított v2 OCR-ben">107 főt a sima v1 OCR-ben</strong>:
+          kormánytagokat, államtitkárokat és szóvivőket, kormánybiztosokat és miniszteri
+          biztosokat, közjogi méltóságokat és független intézményvezetőket, országgyűlési/EP-képviselőket és polgármestereket,
+          gazdasági-tudományos szereplőket, valamint külföldi/uniós politikusokat) sorolja fel a 2010–2012 közötti
           tisztségükkel és jellemző ügykörükkel. <em>(A történelmi intézmény- és programnévadókat – mint Széll Kálmán,
           Magyary Zoltán, Klebelsberg Kunó, Baross Gábor vagy Liszt Ferenc – különválasztottuk és kiszűrtük, hogy a lista
           kizárólag valódi szereplőket tartalmazzon.)</em>
@@ -1073,7 +1109,7 @@
             type="search"
             id="who-search-input"
             class="search-input"
-            placeholder="Keresés névre, tisztségre, tárcára vagy témára (pl. kormánybiztos, jegybank, Vajna, Vékás, vörösiszap)..."
+            placeholder="Keresés névre, tisztségre, tárcára vagy témára (pl. kormánybiztos, jegybank, Vajna, Barsiné, Vékás)..."
             aria-label="Keresés a Ki kicsoda táblázatban"
           />
           <select id="who-category-select" class="select-input" aria-label="Szűrés szerepkör szerint">
@@ -1111,10 +1147,10 @@
       </div>
 
       <div class="prose-block">
-        <h3>2. Földrajzi nevek és Magyarország-hőtérkép (88 hazai település)</h3>
+        <h3 data-v1="2. Földrajzi nevek és Magyarország-hőtérkép (90 hazai település a sima OCR-ben)" data-v2="2. Földrajzi nevek és Magyarország-hőtérkép (88 hazai település az AI-javított OCR-ben)">2. Földrajzi nevek és Magyarország-hőtérkép (90 hazai település a sima OCR-ben)</h3>
         <p>
           Miután minden jegyzőkönyv végéről eltávolítottuk a formális <em>„Budapest, 2010–2012. ...”</em> keltezési
-          sorokat, és kiszűrtük a személynevekkel vagy közszavakkal egybeeső faluneveket, <strong>88 magyarországi város
+          sorokat, és kiszűrtük a személynevekkel vagy közszavakkal egybeeső faluneveket, <strong data-v1="90" data-v2="88">90</strong> <strong>magyarországi város
           és község</strong> tartalmi említését azonosítottuk GPS-koordinátákkal. A megyehatárokkal ellátott
           <strong>hőtérkép-réteg (heatmap overlay)</strong> pontosan kirajzolja a korszak kormányzati gócpontjait:
           <strong>Budapest (191 tartalmi említés, 70 ülésen)</strong> és agglomerációja (<strong>Gödöllő</strong> – kihelyezett
@@ -1135,7 +1171,7 @@
             <button type="button" class="btn-chip btn-primary-chip" data-zoom-src="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.png" data-zoom-title="18. ábra – Magyarország földrajzi említési hőtérképe (heatmap overlay) és a top 20 település">Nagyítás</button>
             <a class="btn-chip" href="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.svg" download>SVG</a>
             <a class="btn-chip" href="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.png" download>PNG</a>
-            <a class="btn-chip" href="assets/stat_7b_magyar_telepulesek.csv" download>Település CSV (88 db)</a>
+            <a class="btn-chip" href="assets/stat_7b_magyar_telepulesek.csv" download>Település CSV</a>
           </div>
         </div>
         <div class="figure-img-wrap" data-zoom-src="assets/fig_7a_magyarorszag_foldrajzi_hoterkep.png" data-zoom-title="18. ábra – Magyarország földrajzi említési hőtérképe (heatmap overlay) és a top 20 település">

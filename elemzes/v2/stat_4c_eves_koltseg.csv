@@ -1,0 +1,4 @@
+year,meetings_count,measured_meetings,total_hours,avg_hours_per_meeting,ministers_gov_gross_huf,ministers_total_gross_huf,ministers_employer_huf,all_gov_gross_huf,all_total_gross_huf,all_employer_huf,counterfactual_2026_employer_huf,avg_meeting_employer_huf,ksh_avg_gross_monthly_huf,equiv_avg_worker_years
+2010,31,9,129.6,4.18,7276525,8182893,10392272,11574816,12934005,16426185,57713186,529877,202525,5.3
+2011,48,48,282.9,5.89,15321142,17209634,21856233,26473658,29659360,37667388,132147957,784737,213094,11.6
+2012,47,47,368.0,7.83,22828028,25858662,32840499,35392656,39678115,50391206,178094438,1072153,223060,14.8

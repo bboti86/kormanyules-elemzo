@@ -1,24 +1,24 @@
 [
   {
-    "country": "Románia",
-    "iso3": "ROU",
-    "region": "Szomszédos országok",
-    "meetings_count": 13,
-    "mentions_count": 13,
-    "years": "2010, 2011, 2012",
-    "key_topics": "Schengeni csatlakozás támogatása, M43/Nagylak autópálya-kapcsolat, határon túli ügyek",
-    "sample_context": "hoz a Bolgár Köztársaság és Románia Eurőpai Unióhoz való csatlakozásának figyelembe",
-    "rank": 1
-  },
-  {
     "country": "Németország",
     "iso3": "DEU",
     "region": "EU és Nyugat-Európa",
-    "meetings_count": 12,
-    "mentions_count": 15,
+    "meetings_count": 13,
+    "mentions_count": 16,
     "years": "2010, 2011, 2012",
     "key_topics": "Járműipari nagyberuházások (Audi, Mercedes, Bosch), uniós gazdasági kormányzás",
     "sample_context": "számolót készít arról, hogy Németország és Szlovákia milyen beszerzési ár alapján jut 3",
+    "rank": 1
+  },
+  {
+    "country": "Románia",
+    "iso3": "ROU",
+    "region": "Szomszédos országok",
+    "meetings_count": 12,
+    "mentions_count": 12,
+    "years": "2010, 2011, 2012",
+    "key_topics": "Schengeni csatlakozás támogatása, M43/Nagylak autópálya-kapcsolat, határon túli ügyek",
+    "sample_context": "hoz a Bolgár Köztársaság és Románia Európai Unióhoz való csatlakozásának figyelembe",
     "rank": 2
   },
   {
@@ -33,48 +33,37 @@
     "rank": 3
   },
   {
-    "country": "Horvátország",
-    "iso3": "HRV",
-    "region": "Szomszédos országok",
-    "meetings_count": 10,
-    "mentions_count": 12,
-    "years": "2010, 2011, 2012",
-    "key_topics": "EU-csatlakozási szerződés lezárása a magyar elnökség alatt, határátkelők, MOL–INA",
-    "sample_context": "r Köztársaság Kormánya és a Horvát Köztársaság Kormánya között a közös államhatárt keresztező",
-    "rank": 4
-  },
-  {
     "country": "Amerikai Egyesült Államok (USA)",
     "iso3": "USA",
     "region": "Amerika és Óceánia",
-    "meetings_count": 8,
-    "mentions_count": 8,
+    "meetings_count": 11,
+    "mentions_count": 11,
     "years": "2010, 2011, 2012",
     "key_topics": "EU–USA légiközlekedési és adatmegállapodások, Smithsonian Folklife Festival, diplomácia",
-    "sample_context": "én és 30-án aláír e z rikái Egyesült Államok, másrészről az Európai Közössé Ia j 9égiközleke",
+    "sample_context": "aláíi ús czNGS daz gherikfi Egyesült Államok, másrészről az Európai Közösségfhés Keadállarke",
+    "rank": 4
+  },
+  {
+    "country": "Horvátország",
+    "iso3": "HRV",
+    "region": "Szomszédos országok",
+    "meetings_count": 9,
+    "mentions_count": 10,
+    "years": "2010, 2011, 2012",
+    "key_topics": "EU-csatlakozási szerződés lezárása a magyar elnökség alatt, határátkelők, MOL–INA",
+    "sample_context": "r Köztársaság Kormánya és a Horvát Köztársaság Kormánya között a közös államhatárt keresztező",
     "rank": 5
   },
   {
-    "country": "Bulgária",
-    "iso3": "BGR",
-    "region": "Közép- és Kelet-Európa (V4 / Balkán)",
-    "meetings_count": 6,
-    "mentions_count": 7,
-    "years": "2010, 2011",
-    "key_topics": "Schengeni csatlakozás előmozdítása a 2011-es magyar EU-elnökség alatt, Duna-stratégia",
-    "sample_context": "társulási megállapodáshoz a Bolgár Köztársaság és Románia Eurőpai Unióhoz való csatlakozásának",
-    "rank": 6
-  },
-  {
-    "country": "Svájc",
-    "iso3": "CHE",
+    "country": "Franciaország",
+    "iso3": "FRA",
     "region": "EU és Nyugat-Európa",
     "meetings_count": 6,
-    "mentions_count": 7,
+    "mentions_count": 6,
     "years": "2010, 2011, 2012",
-    "key_topics": "Svájci–Magyar Együttműködési Program és adóügyi megállapodások (CHF devizahitelek mellett)",
-    "sample_context": "ben. 6 17. Előterjesztés a Svájci-Magyar Együttműködési Program végrehajtási rendjéről szóló 237/2008.",
-    "rank": 7
+    "key_topics": "EU-s költségvetési és agrárpolitikai (KAP) tárgyalások, kötelezettségszegési párhuzamok",
+    "sample_context": "Kormány döntött arról, hogy Franciaország tekint. attókábbi ltal tett ígéretet a Kormány",
+    "rank": 6
   },
   {
     "country": "Oroszország",
@@ -84,8 +73,8 @@
     "mentions_count": 6,
     "years": "2010, 2011, 2012",
     "key_topics": "Moszkvai gazdasági és energetikai tárgyalások (Szurgutnyeftyegaz/MOL, gázszállítás)",
-    "sample_context": "ter tájékoztatta a Kormányt moszkvai tárgyalásairól. A nemzetgazdasági miniszter a",
-    "rank": 8
+    "sample_context": "ter tájékoztatta a Kormányt moszkvai tárgyalásairól. A nemzetgazdasági miniszter a s",
+    "rank": 7
   },
   {
     "country": "Szerbia",
@@ -95,8 +84,30 @@
     "mentions_count": 6,
     "years": "2010, 2011, 2012",
     "key_topics": "EU-stabilizációs megállapodás, Ásotthalom–Királyhalom határátkelő, vajdasági támogatások",
-    "sample_context": "ékoztatót hallgatott meg. A szerb féllel több miniszter részvételével megrendezett ma",
+    "sample_context": "ékoztatót hallgatott meg. A szerb féllel több miniszter eF IN dözett magaS szintű tal",
+    "rank": 8
+  },
+  {
+    "country": "Bulgária",
+    "iso3": "BGR",
+    "region": "Közép- és Kelet-Európa (V4 / Balkán)",
+    "meetings_count": 5,
+    "mentions_count": 6,
+    "years": "2010, 2011",
+    "key_topics": "Schengeni csatlakozás előmozdítása a 2011-es magyar EU-elnökség alatt, Duna-stratégia",
+    "sample_context": "társulási megállapodáshoz a Bolgár Köztársaság és Románia Európai Unióhoz való csatlakozásának",
     "rank": 9
+  },
+  {
+    "country": "Svájc",
+    "iso3": "CHE",
+    "region": "EU és Nyugat-Európa",
+    "meetings_count": 5,
+    "mentions_count": 6,
+    "years": "2010, 2011, 2012",
+    "key_topics": "Svájci–Magyar Együttműködési Program és adóügyi megállapodások (CHF devizahitelek mellett)",
+    "sample_context": "ében. 6 17. Előterjesztés a Svájci-Magyar Együttműködési Program végrehajtási rendjéről szóló 237/2008.",
+    "rank": 10
   },
   {
     "country": "Vatikán (Apostoli Szentszék)",
@@ -107,17 +118,6 @@
     "years": "2010, 2012",
     "key_topics": "A vatikáni szerződés (1997) módosítása és egyházi felsőoktatási/finanszírozási megállapodás",
     "sample_context": "e. 8 F/ A Kormány döntött a vatikáni tárgyalások során Magyarországot képviselő dele",
-    "rank": 10
-  },
-  {
-    "country": "Franciaország",
-    "iso3": "FRA",
-    "region": "EU és Nyugat-Európa",
-    "meetings_count": 5,
-    "mentions_count": 5,
-    "years": "2010, 2011, 2012",
-    "key_topics": "EU-s költségvetési és agrárpolitikai (KAP) tárgyalások, kötelezettségszegési párhuzamok",
-    "sample_context": "Kormány döntött arról, hogy Franciaország ekint atáhább ltal tett ígéretet a Kormány nem",
     "rank": 11
   },
   {
@@ -139,19 +139,8 @@
     "mentions_count": 5,
     "years": "2010, 2012",
     "key_topics": "Magyar Honvédség tartományi újjáépítési csoport (PRT) és ISAF katonai szerepvállalás",
-    "sample_context": ". zsak 24. Előterjesztés az afganisztáni Nemzetközi Bis i K ű \" (ISAF) műveleteiben tört",
+    "sample_context": "ERO a) 24. Előterjesztés az afganisztáni Nemzetközi Biztópsági rerüű Ő, (SAF) műveleteib",
     "rank": 13
-  },
-  {
-    "country": "Kína",
-    "iso3": "CHN",
-    "region": "Ázsia és Távol-Kelet",
-    "meetings_count": 4,
-    "mentions_count": 4,
-    "years": "2010, 2011",
-    "key_topics": "Keleti nyitás, kínai miniszterelnöki látogatás, pénzügyi és vasúti/logisztikai megállapodások",
-    "sample_context": "etében fontos célpont lehet Kína, ahol a mostani gyakorlattól eltérően a magyar",
-    "rank": 14
   },
   {
     "country": "Ukrajna",
@@ -161,8 +150,8 @@
     "mentions_count": 4,
     "years": "2011, 2012",
     "key_topics": "Közúti és vasúti határforgalmi megállapodások, tiszai árvízvédelem, kárpátaljai ügyek",
-    "sample_context": "at: jelentés a kárpátaljai, ukrajnai választókerületekkel összefüggő kérgésükemi Fel",
-    "rank": 15
+    "sample_context": "at: jelentés a kárpátaljai, ukrajnai választókerületekkel összefüggő kéri (en mé CSZ",
+    "rank": 14
   },
   {
     "country": "Belgium",
@@ -173,17 +162,28 @@
     "years": "2010, 2011, 2012",
     "key_topics": "Spanyol–belga–magyar EU-elnökségi trió (2010–2011) átadás-átvétele",
     "sample_context": "i Unió 2010. második félévi belga elnökségi programjáról és az ahhoz kapcsolódó magyar áll",
+    "rank": 15
+  },
+  {
+    "country": "Koszovó",
+    "iso3": "XKX",
+    "region": "Közép- és Kelet-Európa (V4 / Balkán)",
+    "meetings_count": 3,
+    "mentions_count": 3,
+    "years": "2012",
+    "key_topics": "Koszovó feletti magaslégtér ellenőrzése (HungaroControl / NATO megbízás) és békefenntartás",
+    "sample_context": "rfgány röggxítette, ftag? a koszovói magas légtér — ellenőrzésa — vonatkozásában — k",
     "rank": 16
   },
   {
-    "country": "Norvégia",
-    "iso3": "NOR",
-    "region": "EU és Nyugat-Európa",
-    "meetings_count": 2,
-    "mentions_count": 6,
-    "years": "2011",
-    "key_topics": "Norvég Finanszírozási Mechanizmus és EGT-alapok kétoldalú megállapodásai",
-    "sample_context": "lta. ég b2) Előterjesztés a Norvég Királyság és a Magyar Köztársaság között a Norvég Finansz",
+    "country": "Kína",
+    "iso3": "CHN",
+    "region": "Ázsia és Távol-Kelet",
+    "meetings_count": 3,
+    "mentions_count": 3,
+    "years": "2010, 2011",
+    "key_topics": "Keleti nyitás, kínai miniszterelnöki látogatás, pénzügyi és vasúti/logisztikai megállapodások",
+    "sample_context": "etében fontos célpont lehet Kína, ahol a mostani gyakorlattól eltérően a magyar",
     "rank": 17
   },
   {
@@ -194,7 +194,7 @@
     "mentions_count": 2,
     "years": "2010, 2012",
     "key_topics": "Határ menti közlekedési kapcsolatok, Rába-védelem, banki és kétoldalú egyeztetések",
-    "sample_context": "ar Köztársaság Kormánya, az Osztrák Köztársaság Kormánya és a Szlovén Köztársaság Kormánya köz",
+    "sample_context": "ar Köztársaság Kormánya, az Osztrák Köztársaság Kormánya és a Szlovén Köztársaság Kormánya közö",
     "rank": 18
   },
   {
@@ -205,8 +205,19 @@
     "mentions_count": 2,
     "years": "2010, 2012",
     "key_topics": "Keleti nyitás, energetikai együttműködés (AGRl) és EU–Azerbajdzsán partnerség",
-    "sample_context": "pai össögek Hg s másrészről Azerbajdzsán közötti Partnerségi és Együttműködési Mehállapo",
+    "sample_context": "sségek XNSENN Xs másrészről Azerbajdzsán közötti Partnerségi és Együttműködési Mehállapo",
     "rank": 19
+  },
+  {
+    "country": "Csehország",
+    "iso3": "CZE",
+    "region": "Közép- és Kelet-Európa (V4 / Balkán)",
+    "meetings_count": 2,
+    "mentions_count": 2,
+    "years": "2011, 2012",
+    "key_topics": "Minősített adatok cseréjéről és kölcsönös védelméről szóló egyezmény, V4-koordináció",
+    "sample_context": "a Gé SZÁJ töfdensekkel való cseh kormányzati megállapodás alapján javasolható, rar Kigán",
+    "rank": 20
   },
   {
     "country": "Egyiptom",
@@ -216,8 +227,8 @@
     "mentions_count": 2,
     "years": "2011",
     "key_topics": "Az egyiptomi magyar buszbaleset áldozatainak hazaszállítása és arab tavasz konzuli védelem",
-    "sample_context": "erelnö yettes ismertette az egyiptomi kopt keresztények helyzeténe ön 18 g ár 1",
-    "rank": 20
+    "sample_context": "relnöl yettes ismertette az egyiptomi kopt keresztények helyzetén. jj üt. Budai 4 ár",
+    "rank": 21
   },
   {
     "country": "Izland",
@@ -228,7 +239,7 @@
     "years": "2011",
     "key_topics": "EGT Finanszírozási Mechanizmus (Izland, Liechtenstein, Norvégia) és EU-csatlakozási tárgyalás",
     "sample_context": "negá égy ág Mint ölgséséről Izland, a Liechtensteini Hercegség, a Norvég Királyság",
-    "rank": 21
+    "rank": 22
   },
   {
     "country": "Izrael",
@@ -238,8 +249,8 @@
     "mentions_count": 2,
     "years": "2012",
     "key_topics": "Kétoldalú tudományos, oktatási és biztonságpolitikai egyeztetések",
-    "sample_context": "elmi miniszter beszámolt az izraeli-palesztin konfliktus kapcsán kialakult diplomác",
-    "rank": 22
+    "sample_context": "SDL miniszter beszámolt az izraeli-palesztin konfliktus kapcsán kialag) h e: cMldl",
+    "rank": 23
   },
   {
     "country": "Japán",
@@ -250,17 +261,6 @@
     "years": "2011",
     "key_topics": "Ipari befektetések (Suzuki) és önkormányzati „japán hitel” konstrukciók vizsgálata",
     "sample_context": "árpalota részére nyújtott , japán hitel\" kérdését. Budapest, 2011. augusztus 17.",
-    "rank": 23
-  },
-  {
-    "country": "Koszovó",
-    "iso3": "XKX",
-    "region": "Közép- és Kelet-Európa (V4 / Balkán)",
-    "meetings_count": 2,
-    "mentions_count": 2,
-    "years": "2012",
-    "key_topics": "Koszovó feletti magaslégtér ellenőrzése (HungaroControl / NATO megbízás) és békefenntartás",
-    "sample_context": "yalta. 18. Előterjesztés a Koszovói feletti magaslégtér megnyitásában való magyar t",
     "rank": 24
   },
   {
@@ -271,7 +271,7 @@
     "mentions_count": 2,
     "years": "2011, 2012",
     "key_topics": "Visegrádi Négyek (V4) együttműködés és a 2011. második félévi lengyel EU-elnökség",
-    "sample_context": "igályságáa 0 A ztámáadág, a Lengyel Köztársaság, a Portugál Köztársaság, Románia Malovélk kell",
+    "sample_context": "gs ez Osztán Küztámsagág, a Lengyel Köztársaság, a Portugál Köztársaság, RomániaX 4 italovéj ás",
     "rank": 25
   },
   {
@@ -282,8 +282,19 @@
     "mentions_count": 2,
     "years": "2011",
     "key_topics": "EGT Finanszírozási Mechanizmus megállapodásai",
-    "sample_context": "g Mint ölgséséről Izland, a Liechtensteini Hercegség, a Norvég Királyság és másrészről a M",
+    "sample_context": "g Mint ölgséséről Izland, a Liechtensteini Hercegség, a Norvég Királyság és Alésrész rül,",
     "rank": 26
+  },
+  {
+    "country": "Norvégia",
+    "iso3": "NOR",
+    "region": "EU és Nyugat-Európa",
+    "meetings_count": 2,
+    "mentions_count": 2,
+    "years": "2011",
+    "key_topics": "Norvég Finanszírozási Mechanizmus és EGT-alapok kétoldalú megállapodásai",
+    "sample_context": "Liechtensteini Hercegség, a Norvég Királyság és Alésrész rül, Mághar Kíöztátdaság között az",
+    "rank": 27
   },
   {
     "country": "Spanyolország",
@@ -294,7 +305,7 @@
     "years": "2010, 2011",
     "key_topics": "Spanyol–belga–magyar EU-elnökségi trió és eurózóna-hiányeljárások",
     "sample_context": "n elhangzott, hogy jelenleg Spanyolország és Franciaország ellen — kötelezettségszegési e",
-    "rank": 27
+    "rank": 28
   },
   {
     "country": "Szlovénia",
@@ -304,8 +315,8 @@
     "mentions_count": 2,
     "years": "2010, 2011",
     "key_topics": "Felsőszölnök–Kétvölgy és rábavidéki határkapcsolatok, közös légtér/infrastruktúra",
-    "sample_context": "Köztársaság Kormánya és a Szlovén Köztársaság Kormánya közötti, Dolga Vason Rendészeti Együtt",
-    "rank": 28
+    "sample_context": "k Köztársaság Kormánya és a Szlovén Köztársaság Kormánya közötti, Dolga Vason Rendészeti Együtt",
+    "rank": 29
   },
   {
     "country": "Albánia",
@@ -316,7 +327,7 @@
     "years": "2010",
     "key_topics": "Nyugat-balkáni EU-stabilizációs és társulási megállapodás",
     "sample_context": "tagállamaik, másrészről az Albán Köztársaságsközötti stabilizációs és társulási megállapodáshoz a Bo",
-    "rank": 29
+    "rank": 30
   },
   {
     "country": "Ciprus",
@@ -327,17 +338,6 @@
     "years": "2012",
     "key_topics": "2012. második félévi ciprusi EU-elnökség és többoldalú egyezmények",
     "sample_context": "sztés a 2012 második félévi ciprusi EU-elnökség alatt a magyar érdekek szempontjáb",
-    "rank": 30
-  },
-  {
-    "country": "Csehország",
-    "iso3": "CZE",
-    "region": "Közép- és Kelet-Európa (V4 / Balkán)",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years": "2011",
-    "key_topics": "Minősített adatok cseréjéről és kölcsönös védelméről szóló egyezmény, V4-koordináció",
-    "sample_context": "a Gé SZÁJ töfdensekkel való cseh kormányzati megállapodás alapján javasolható, rar Kigán",
     "rank": 31
   },
   {
@@ -359,7 +359,7 @@
     "mentions_count": 1,
     "years": "2011",
     "key_topics": "EU–Koreai Köztársaság szabadkereskedelmi egyezmény és ipari befektetések (Hankook)",
-    "sample_context": "a K ég lamai, másrészről a Koreai Köztársaság közötti keres e egy ű Sről szóló Keretmegállapo",
+    "sample_context": "az K. é lamai, másrészről a Koreai Köztársaság közötti keresi lel egy űl! sről szóló Keretmegá",
     "rank": 33
   },
   {
@@ -370,7 +370,7 @@
     "mentions_count": 1,
     "years": "2011",
     "key_topics": "EU-tagállami nemzetközi szerződések",
-    "sample_context": "J, a Szlovák Köztársaság, a Finn Köztársaság, a Svéd Király, Nygaátan és SÉGZDk-Írország Egy",
+    "sample_context": "E, a Szlovák Köztársaság, a Finn Köztársaság, a Svéd Királygék, ? SA Ghtantigi ÉS SÉSZEk-Íro",
     "rank": 34
   },
   {
@@ -385,17 +385,6 @@
     "rank": 35
   },
   {
-    "country": "Görögország",
-    "iso3": "GRC",
-    "region": "EU és Nyugat-Európa",
-    "meetings_count": 1,
-    "mentions_count": 1,
-    "years": "2011",
-    "key_topics": "Eurózóna-adósságválság és uniós pénzügyi mentőcsomagok hatása",
-    "sample_context": "ében a Kormány megvitatta a görög válságföszeléséi ago e alátazott , uniós javaslatot. k",
-    "rank": 36
-  },
-  {
     "country": "Lettország",
     "iso3": "LVA",
     "region": "Közép- és Kelet-Európa (V4 / Balkán)",
@@ -403,8 +392,8 @@
     "mentions_count": 1,
     "years": "2011",
     "key_topics": "EU-tagállami többoldalú megállapodások",
-    "sample_context": "úi tság, ,i Köztársaság, a Lett Köztársaság, a Litván Köztárságúg, a Mű b She ég, a Magyar",
-    "rank": 37
+    "sample_context": "49 ie iprasz Köztársaság, a Lett Köztársaság, a Litván Köztársálúg, a Siztmabkíga VBBk egség",
+    "rank": 36
   },
   {
     "country": "Litvánia",
@@ -414,8 +403,8 @@
     "mentions_count": 1,
     "years": "2011",
     "key_topics": "EU-tagállami többoldalú megállapodások és 2011-es elnökségi együttműködés",
-    "sample_context": "aság, a Lett Köztársaság, a Litván Köztárságúg, a Mű b She ég, a Magyar Köztársaság, a Máltai",
-    "rank": 38
+    "sample_context": "aság, a Lett Köztársaság, a Litván Köztársálúg, a Siztmabkíga VBBk egség, a Magyar Köztársaság",
+    "rank": 37
   },
   {
     "country": "Mexikó",
@@ -425,8 +414,8 @@
     "mentions_count": 1,
     "years": "2011",
     "key_topics": "EU–Mexikó gazdasági partnerségi és koordinációs megállapodás",
-    "sample_context": "ai Közösség és t ő észrőf a Mexikói Egyesült Allamok közötti gazdasági, partnersé o",
-    "rank": 39
+    "sample_context": "Atmh AAS ia JT Bhászi 97 a Mexikói Egyesült Államok közötti gazdasági, partnerségt",
+    "rank": 38
   },
   {
     "country": "Olaszország",
@@ -437,7 +426,7 @@
     "years": "2010",
     "key_topics": "EU-tagállami nemzetközi egyezmények és eurózóna-válságkezelés",
     "sample_context": "ogok Európai Bíróságának az olaszországi állami iskolákkal kapcsolatos keresztállítási t",
-    "rank": 40
+    "rank": 39
   },
   {
     "country": "Portugália",
@@ -447,8 +436,8 @@
     "mentions_count": 1,
     "years": "2011",
     "key_topics": "EU-s többoldalú megállapodások és eurózóna pénzügyi stabilitás",
-    "sample_context": "g, a Lengyel Köztársaság, a Portugál Köztársaság, Románia Malovélk kell A J, a Szlovák Köztársas",
-    "rank": 41
+    "sample_context": "g, a Lengyel Köztársaság, a Portugál Köztársaság, RomániaX 4 italovéj ási 39 E, a Szlovák Köztár",
+    "rank": 40
   },
   {
     "country": "Svédország",
@@ -458,8 +447,8 @@
     "mentions_count": 1,
     "years": "2011",
     "key_topics": "Gripen vadászrepülőgép-lízing és EU-tagállami szerződések",
-    "sample_context": "aság, a Finn Köztársaság, a Svéd Király, Nygaátan és SÉGZDk-Írország Egyesült Királyság",
-    "rank": 42
+    "sample_context": "aság, a Finn Köztársaság, a Svéd Királygék, ? SA Ghtantigi ÉS SÉSZEk-Írország Egyesült Kir",
+    "rank": 41
   },
   {
     "country": "Szíria",
@@ -470,6 +459,17 @@
     "years": "2012",
     "key_topics": "A szíriai polgárháborús válság nemzetközi és konzuli biztonsági áttekintése (2012)",
     "sample_context": "k A Kormány áttekintette a Szíria kapcsán kialakult nemzetközi helyzetet és annak",
+    "rank": 42
+  },
+  {
+    "country": "Írország",
+    "iso3": "IRL",
+    "region": "EU és Nyugat-Európa",
+    "meetings_count": 1,
+    "mentions_count": 1,
+    "years": "2011",
+    "key_topics": "Európai pénzügyi stabilitási mechanizmus és EU-tagállami egyezmények",
+    "sample_context": "k, ? SA Ghtantigi ÉS SÉSZEk-Írország Egyesült Királysága (az Európai Unió tagállamai",
     "rank": 43
   },
   {
@@ -480,7 +480,7 @@
     "mentions_count": 1,
     "years": "2012",
     "key_topics": "Magyarország és Új-Zéland közötti ideiglenes munkavállalási (Working Holiday) egyezmény",
-    "sample_context": "a Magyarország Kormánya és Új-Zéland Kormánya között az ideiglenesen munkát vállaló",
+    "sample_context": "a Magyarország Kormánya és Új-Zéland Kormáriya között az ideiglenesen munkát vállaló",
     "rank": 44
   }
 ]

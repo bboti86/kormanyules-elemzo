@@ -17,7 +17,10 @@ suppressPackageStartupMessages({
 })
 
 sf::sf_use_s2(FALSE)
-elemzes_dir <- "elemzes"
+args <- commandArgs(trailingOnly = TRUE)
+elemzes_dir <- if (length(args) >= 1) args[1] else "elemzes"
+dir.create(elemzes_dir, recursive = TRUE, showWarnings = FALSE)
+ed_tag <- if (grepl("v2", elemzes_dir)) "v2 nagy felbontású + AI-lektorált korpusz" else "v1 eredeti (98 DPI) OCR-korpusz"
 
 base_editorial_theme <- function(base_size = 10.5) {
   theme_minimal(base_size = base_size, base_family = "sans") +
@@ -181,7 +184,7 @@ fig_7a <- (p7a_map | p7a_right) +
   plot_annotation(
     title = "Hol járt a kormány figyelme? Magyarországi települések említési hőtérképe (2010–2012)",
     subtitle = "Budapest mellett a vörösiszap-katasztrófa (Kolontár, Devecser, Ajka), a borsodi árvíz (Felsőzsolca), a Hortobágy, Debrecen, Tokaj és a nyugati ipari/kastélypontok rajzolnak gócpontot",
-    caption = "Forrás: Kormányülések összefoglalói (v2 AI-javított korpusz, 2010–2012) + GeoNames HU koordináták és GADM 4.1 megyehatárok. Az aláírás előtti keltezési sorok ('Budapest, 201x.') kiszűrve.",
+    caption = paste0("Forrás: Kormányülések összefoglalói (", ed_tag, ", 2010–2012) + GeoNames HU koordináták és GADM 4.1 megyehatárok. A 'Budapest, 201x.' keltezési sorok kiszűrve."),
     theme = base_editorial_theme(11.0)
   )
 
@@ -340,7 +343,7 @@ fig_7b <- (p7b_map | p7b_right) +
   plot_annotation(
     title = "Külpolitikai horizont: Magyarországon kívül említett külföldi országok a kormányüléseken (2010–2012)",
     subtitle = "A 2011-es EU-elnökség (horvát csatlakozás, román/bolgár Schengen), a szomszédságpolitika, az USA/Oroszország/Kína trió és az ISAF-misszió rajzolódik ki",
-    caption = "Forrás: Kormányülések összefoglalói (v2 AI-javított korpusz, 2010–2012, 126 ülés). A teljes országlista a weboldal kereshető táblázatában és a stat_7c_kulfoldi_orszagok.csv fájlban érhető el.",
+    caption = paste0("Forrás: Kormányülések összefoglalói (", ed_tag, ", 2010–2012, 126 ülés). A teljes országlista a weboldal kereshető táblázatában és a stat_7c_kulfoldi_orszagok.csv fájlban érhető el."),
     theme = base_editorial_theme(11.0)
   )
 

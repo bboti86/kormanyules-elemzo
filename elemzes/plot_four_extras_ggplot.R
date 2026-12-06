@@ -18,7 +18,9 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-elemzes_dir <- "elemzes"
+args <- commandArgs(trailingOnly = TRUE)
+elemzes_dir <- if (length(args) >= 1) args[1] else "elemzes"
+dir.create(elemzes_dir, recursive = TRUE, showWarnings = FALSE)
 
 base_editorial_theme <- function(base_size = 10.6) {
   theme_minimal(base_size = base_size, base_family = "sans") +
@@ -252,7 +254,7 @@ p5b_tl <- ggplot(leg_plot_df, aes(x = share_pct, y = year, fill = instrument_tie
   ) +
   scale_x_continuous(labels = function(x) paste0(x, "%"), expand = expansion(mult = c(0, 0.02))) +
   labs(
-    title = "A) A 2 508 napirendi blokk jogforrási szerkezete",
+    title = sprintf("A) A %s napirendi blokk jogforrási szerkezete", format(sum(leg_df$count), big.mark = " ")),
     subtitle = "A napirend 61,4%-a a Közlönyben meg nem jelenő belső állásfoglalás vagy jelentés",
     x = "Megoszlás a napirendi pontok között (%)",
     y = NULL
@@ -440,7 +442,7 @@ fig_5b <- ((p5b_tl / p5b_bl) | p5b_right) +
   plot_annotation(
     title = "A nyilvánosság rétegei: Magyar Közlöny vs. belső döntések és zárt ('2000/3000-es') határozatok",
     subtitle = "Míg a törvényjavaslatok és rendeletek a napirend 19,3%-át tették ki, a stratégiai műkincs-, bank-, Richter- és E.ON-ügyletek 3000-es zárt határozatokban dőltek el",
-    caption = "Forrás: Kormányülések összefoglalói (2010–2012, 126 ülés, 2 508 napirendi blokk). A 'Natura 2000' környezetvédelmi hivatkozások és tanévszámok szigorúan kiszűrve.",
+    caption = sprintf("Forrás: Kormányülések összefoglalói (2010–2012, 126 ülés, %s napirendi blokk; %s). A 'Natura 2000' hivatkozások kiszűrve.", format(sum(leg_df$count), big.mark = " "), ifelse(grepl("v2", elemzes_dir), "v2 AI-lektorált OCR", "v1 eredeti OCR")),
     theme = base_editorial_theme(11.0)
   )
 
@@ -820,7 +822,7 @@ fig_5d <- (p5d_left | (p5d_rt / p5d_rb)) +
   plot_layout(widths = c(1.10, 1.12)) +
   plot_annotation(
     title = "Milliárdok a zárt ajtók mögött: a jegyzőkönyvekben szereplő forintösszegek szövegbányászata",
-    subtitle = "61 számszerűsített napirendi blokk az 50 millió Ft-os átcsoportosításoktól az 578 Mrd Ft-os közlekedési adósságátvállalásig és a 750 Mrd Ft-os EU-keretig",
+    subtitle = sprintf("%d számszerűsített napirendi blokk az 50 millió Ft-os átcsoportosításoktól az 578 Mrd Ft-os közlekedési adósságátvállalásig és a 750 Mrd Ft-os EU-keretig", nrow(bud_items)),
     caption = "Forrás: Kormányülések összefoglalói (2010–2012, 126 ülés) – 'millió Ft' és 'milliárd Ft / Mrd Ft' kifejezések szövegbányászata (deviza- és létszámadatok kiszűrve).",
     theme = base_editorial_theme(11.0)
   )

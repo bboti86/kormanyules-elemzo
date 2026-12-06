@@ -1,0 +1,10 @@
+ministry,monetized_items_count,operational_items_le100bn,macro_items_gt100bn,median_m_huf,operational_sum_bn_huf,macro_sum_bn_huf,max_single_bn_huf
+NFM,19,18,1,5000.0,137.1,3000.0,3000.0
+NGM,16,11,5,25750.0,211.91,2317.0,625.0
+KIM,13,11,2,1000.0,112.5,485.0,360.0
+NEFMI/EMMI,7,7,0,1000.0,36.32,0.0,25.0
+VM,3,3,0,600.0,5.1,0.0,4.0
+BM,2,2,0,450.0,0.9,0.0,0.7
+KÜM,2,2,0,16000.0,32.0,0.0,25.0
+HM,1,1,0,6000.0,6.0,0.0,6.0
+ME / TNM,1,1,0,400.0,0.4,0.0,0.4

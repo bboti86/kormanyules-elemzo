@@ -364,18 +364,6 @@
     });
   }
 
-  fetch('data/meetings_explorer.json')
-    .then((res) => res.json())
-    .then((data) => {
-      allMeetings = Array.isArray(data) ? data : [];
-      applyFilters();
-    })
-    .catch(() => {
-      if (summaryEl) {
-        summaryEl.textContent = 'Nem sikerült betölteni a kereső adatfájlját.';
-      }
-    });
-
   /* ------------------------------------------------------------------------
      5. Interaktív 'Ki kicsoda' személyi adattár
      ------------------------------------------------------------------------ */
@@ -457,18 +445,8 @@
     });
   }
 
-  fetch('data/who_is_who.json')
-    .then((res) => res.json())
-    .then((data) => {
-      allWho = Array.isArray(data) ? data : [];
-      renderWho();
-    })
-    .catch(() => {
-      if (whoSummary) whoSummary.textContent = 'Nem sikerült betölteni a Ki kicsoda adatfájlt.';
-    });
-
   /* ------------------------------------------------------------------------
-     6. Interaktív Magyarországi Településtáblázat (88 település)
+     6. Interaktív Magyarországi Településtáblázat
      ------------------------------------------------------------------------ */
   const placesSearch = document.getElementById('places-search-input');
   const placesCounty = document.getElementById('places-county-select');
@@ -476,6 +454,21 @@
   const placesSummary = document.getElementById('places-results-summary');
   const placesTbody = document.getElementById('places-table-tbody');
   let allPlaces = [];
+
+  function populateCountyDropdown(counties) {
+    if (!placesCounty) return;
+    const prevVal = placesCounty.value || 'all';
+    placesCounty.innerHTML = '<option value="all">Minden megye és Budapest</option>';
+    let stillExists = false;
+    (counties || []).forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = c.county;
+      opt.textContent = c.county + ' (' + c.places_count + ' település)';
+      if (c.county === prevVal) stillExists = true;
+      placesCounty.appendChild(opt);
+    });
+    placesCounty.value = stillExists ? prevVal : 'all';
+  }
 
   function renderPlaces() {
     if (!placesTbody) return;
@@ -524,24 +517,6 @@
       renderPlaces();
     });
   }
-
-  fetch('data/hungary_places.json')
-    .then((res) => res.json())
-    .then((data) => {
-      allPlaces = data && Array.isArray(data.places) ? data.places : [];
-      if (placesCounty && data && Array.isArray(data.counties)) {
-        data.counties.forEach((c) => {
-          const opt = document.createElement('option');
-          opt.value = c.county;
-          opt.textContent = c.county + ' (' + c.places_count + ' település)';
-          placesCounty.appendChild(opt);
-        });
-      }
-      renderPlaces();
-    })
-    .catch(() => {
-      if (placesSummary) placesSummary.textContent = 'Nem sikerült betölteni a településlistát.';
-    });
 
   /* ------------------------------------------------------------------------
      7. Interaktív Külföldi Országok Táblázata (44 állam)
@@ -609,13 +584,159 @@
     });
   }
 
-  fetch('data/foreign_countries.json')
-    .then((res) => res.json())
-    .then((data) => {
-      allCountries = Array.isArray(data) ? data : [];
-      renderCountries();
-    })
-    .catch(() => {
-      if (countriesSummary) countriesSummary.textContent = 'Nem sikerült betölteni az országlistát.';
+  /* ------------------------------------------------------------------------
+     8. Globális Adatforrás-kapcsoló: Sima OCR (v1) <-> AI-feljavított OCR (v2)
+        Mind a 19 diagram, letöltési link, KPI és 4 interaktív táblázat váltása
+     ------------------------------------------------------------------------ */
+  const editionButtons = Array.from(document.querySelectorAll('[data-ocr-edition]'));
+  const editionStatusEl = document.getElementById('ocr-edition-status');
+  const editionCache = {};
+  let currentEdition = 'v1';
+
+  function rewriteAssetUrl(url, edition) {
+    if (!url) return url;
+    const targetPrefix = edition === 'v2' ? 'assets_v2/' : 'assets/';
+    return url.replace(/^assets(?:_v2)?\//, targetPrefix);
+  }
+
+  function loadEditionDatasets(edition) {
+    if (editionCache[edition]) {
+      applyEditionData(editionCache[edition]);
+      return;
+    }
+    const dataPrefix = edition === 'v2' ? 'data_v2/' : 'data/';
+    Promise.all([
+      fetch(dataPrefix + 'meetings_explorer.json').then((r) => r.json()),
+      fetch(dataPrefix + 'who_is_who.json').then((r) => r.json()),
+      fetch(dataPrefix + 'hungary_places.json').then((r) => r.json()),
+      fetch(dataPrefix + 'foreign_countries.json').then((r) => r.json()),
+    ])
+      .then(([explorerData, whoData, placesData, countriesData]) => {
+        const bundle = {
+          meetings: Array.isArray(explorerData) ? explorerData : [],
+          who: Array.isArray(whoData) ? whoData : [],
+          places: placesData && Array.isArray(placesData.places) ? placesData.places : [],
+          counties: placesData && Array.isArray(placesData.counties) ? placesData.counties : [],
+          countries: Array.isArray(countriesData) ? countriesData : [],
+        };
+        editionCache[edition] = bundle;
+        if (currentEdition === edition) {
+          applyEditionData(bundle);
+        }
+      })
+      .catch(() => {
+        if (summaryEl) summaryEl.textContent = 'Nem sikerült betölteni a kereső adatfájlját.';
+      });
+  }
+
+  function applyEditionData(bundle) {
+    allMeetings = bundle.meetings;
+    applyFilters();
+
+    allWho = bundle.who;
+    renderWho();
+
+    allPlaces = bundle.places;
+    populateCountyDropdown(bundle.counties);
+    renderPlaces();
+
+    allCountries = bundle.countries;
+    renderCountries();
+  }
+
+  function setOcrEdition(edition, persist) {
+    const ed = edition === 'v2' ? 'v2' : 'v1';
+    currentEdition = ed;
+    document.body.setAttribute('data-active-ocr', ed);
+
+    // 1. Gombok aktív állapota (Hero nagy kapcsoló + Sticky sáv gyorskapcsoló)
+    editionButtons.forEach((btn) => {
+      const isAct = btn.getAttribute('data-ocr-edition') === ed;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
     });
+
+    // 2. Státuszsor frissítése a Hero kapcsoló alatt
+    if (editionStatusEl) {
+      if (ed === 'v2') {
+        editionStatusEl.innerHTML =
+          'Aktív nézet: <strong>AI-feljavított OCR (v2 · 185–200 DPI + 90 képi oldalrekonstrukció + AI-lektorálás)</strong> — mind a 19 diagram, letölthető CSV és keresőtáblázat a javított adatforrásból töltődik be.';
+      } else {
+        editionStatusEl.innerHTML =
+          'Aktív nézet: <strong>Sima OCR (v1 · eredeti 98 DPI alapszöveg)</strong> — ugyanezek a diagramok egyetlen kattintással átválthatók az AI-feljavított <code>v2</code> adatforrásra.';
+      }
+    }
+
+    // 3. Mind a 19 diagram képforrása (img src), nagyítás (data-zoom-src) és letöltőgombok (SVG/PNG/CSV)
+    document.querySelectorAll('.figure-card img').forEach((img) => {
+      const curSrc = img.getAttribute('src');
+      const nextSrc = rewriteAssetUrl(curSrc, ed);
+      if (nextSrc && nextSrc !== curSrc) {
+        img.setAttribute('src', nextSrc);
+      }
+    });
+
+    document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+      const curZ = el.getAttribute('data-zoom-src');
+      const nextZ = rewriteAssetUrl(curZ, ed);
+      if (nextZ && nextZ !== curZ) {
+        el.setAttribute('data-zoom-src', nextZ);
+      }
+    });
+
+    document.querySelectorAll('a[href^="assets/"], a[href^="assets_v2/"]').forEach((a) => {
+      const curH = a.getAttribute('href');
+      const nextH = rewriteAssetUrl(curH, ed);
+      if (nextH && nextH !== curH) {
+        a.setAttribute('href', nextH);
+      }
+    });
+
+    if (lightbox && lightbox.classList.contains('open') && lightboxImg) {
+      const curLb = lightboxImg.getAttribute('src');
+      if (curLb) lightboxImg.setAttribute('src', rewriteAssetUrl(curLb, ed));
+    }
+
+    // 4. KPI-kártyák és dinamikus szöveges jelzőszámok frissítése
+    document.querySelectorAll('[data-v1][data-v2]').forEach((el) => {
+      el.innerHTML = el.getAttribute(ed === 'v2' ? 'data-v2' : 'data-v1') || '';
+    });
+
+    // 5. URL-paraméter / sessionStorage frissítése oldalújratöltés nélkül
+    if (persist) {
+      try {
+        sessionStorage.setItem('korm_ocr_edition', ed);
+        const url = new URL(window.location.href);
+        if (ed === 'v2') {
+          url.searchParams.set('ocr', 'v2');
+        } else {
+          url.searchParams.delete('ocr');
+        }
+        window.history.replaceState({}, '', url.toString());
+      } catch (_) {}
+    }
+
+    // 6. Interaktív táblázatok és kereső adatforrásának betöltése
+    loadEditionDatasets(ed);
+  }
+
+  editionButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetEd = btn.getAttribute('data-ocr-edition') || 'v1';
+      setOcrEdition(targetEd, true);
+    });
+  });
+
+  // Kezdeti állapot meghatározása (?ocr=v2 vagy sessionStorage, alapértelmezett: v1 Sima OCR)
+  let initialEdition = 'v1';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('ocr') === 'v2') {
+      initialEdition = 'v2';
+    } else if (sessionStorage.getItem('korm_ocr_edition') === 'v2') {
+      initialEdition = 'v2';
+    }
+  } catch (_) {}
+
+  setOcrEdition(initialEdition, false);
 })();
