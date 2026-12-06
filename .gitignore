@@ -34,6 +34,7 @@ Thumbs.db
 .idea/
 .vscode/
 .ocr_checkpoints/
+.ocr_checkpoints_v2/
 
 # SQLite ideiglenes WAL/SHM fájlok
 *.sqlite-shm

@@ -1,0 +1,694 @@
+{
+  "version": "v2_ai_javitott",
+  "original_v1_preserved": "kormanyulesek_2010_2012_full_ocr.json.gz",
+  "hires_v2_corpus": "kormanyulesek_2010_2012_hires_ocr_v2.json.gz",
+  "ai_corrected_v2_corpus": "kormanyulesek_2010_2012_ai_javitott_v2.json.gz",
+  "v2_sqlite_db": "kormanyulesek_v2.sqlite",
+  "summary": {
+    "meetings_count": 126,
+    "pages_count": 1041,
+    "visually_reconstructed_pages": 90,
+    "distinct_ai_phrase_rules": 2652,
+    "v1_98dpi_garbled_lines": 1072,
+    "v2_185dpi_raw_garbled_lines": 894,
+    "v2_ai_corrected_garbled_lines": 336,
+    "garbled_lines_reduction_pct": 68.7,
+    "total_logged_improvements": 2640
+  },
+  "by_category": [
+    {
+      "category": "Tisztségek, minisztériumok és intézménynevek javítása",
+      "count": 1054
+    },
+    {
+      "category": "Személynevek javítása (miniszterek, államtitkárok, meghívottak)",
+      "count": 699
+    },
+    {
+      "category": "Nagy felbontású (185–200 DPI) OCR nyereség (megtisztult sorok)",
+      "count": 410
+    },
+    {
+      "category": "Egyértelmű OCR-betűhibák javítása",
+      "count": 154
+    },
+    {
+      "category": "Vízjel alatti kifejezések AI-helyreállítása",
+      "count": 135
+    },
+    {
+      "category": "Jogszabályi hivatkozások és ügyviteli formulák javítása",
+      "count": 94
+    },
+    {
+      "category": "AI vizuális oldal-rekonstrukció (szkenről újraolvasott oldal)",
+      "count": 90
+    },
+    {
+      "category": "Ceruzás irattári számok és széljegyzet-zajok szűrése",
+      "count": 4
+    }
+  ],
+  "sample_corrections": [
+    {
+      "meeting_index": 1,
+      "date_label": "2010-05-31",
+      "pdf_page": 1,
+      "category": "szemelynev",
+      "before_snippet": "Gál András ipvente",
+      "after_snippet": "Gál András Levente"
+    },
+    {
+      "meeting_index": 1,
+      "date_label": "2010-05-31",
+      "pdf_page": 1,
+      "category": "szemelynev",
+      "before_snippet": "Fellegi Tamágy",
+      "after_snippet": "Fellegi Tamás"
+    },
+    {
+      "meeting_index": 1,
+      "date_label": "2010-05-31",
+      "pdf_page": 1,
+      "category": "szemelynev",
+      "before_snippet": "Kováli ögltánz",
+      "after_snippet": "Kovács Zoltán"
+    },
+    {
+      "meeting_index": 1,
+      "date_label": "2010-05-31",
+      "pdf_page": 2,
+      "category": "ocr_hiba",
+      "before_snippet": "tájákoztágíást.",
+      "after_snippet": "tájékoztatást."
+    },
+    {
+      "meeting_index": 2,
+      "date_label": "2010-06-05",
+      "pdf_page": 3,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "nemzstüketeszsáhíminiszter",
+      "after_snippet": "nemzeti fejlesztési miniszter"
+    },
+    {
+      "meeting_index": 2,
+      "date_label": "2010-06-05",
+      "pdf_page": 3,
+      "category": "szemelynev",
+      "before_snippet": "Martonyjgtáttagi",
+      "after_snippet": "Martonyi János"
+    },
+    {
+      "meeting_index": 2,
+      "date_label": "2010-06-05",
+      "pdf_page": 3,
+      "category": "szemelynev",
+      "before_snippet": "Fazelgásízájtdor",
+      "after_snippet": "Fazekas Sándor"
+    },
+    {
+      "meeting_index": 2,
+      "date_label": "2010-06-05",
+      "pdf_page": 3,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "belügumittáziot",
+      "after_snippet": "belügyminiszter"
+    },
+    {
+      "meeting_index": 2,
+      "date_label": "2010-06-05",
+      "pdf_page": 3,
+      "category": "szemelynev",
+      "before_snippet": "Hende Csabadh,",
+      "after_snippet": "Hende Csaba"
+    },
+    {
+      "meeting_index": 3,
+      "date_label": "2010-06-06..07",
+      "pdf_page": 5,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "nemzőgöthilesstés miniszter",
+      "after_snippet": "nemzeti fejlesztési miniszter"
+    },
+    {
+      "meeting_index": 3,
+      "date_label": "2010-06-06..07",
+      "pdf_page": 5,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "nekizetsáztasáyi minfézter",
+      "after_snippet": "nemzetgazdasági miniszter"
+    },
+    {
+      "meeting_index": 3,
+      "date_label": "2010-06-06..07",
+      "pdf_page": 5,
+      "category": "szemelynev",
+      "before_snippet": "Gál Andrágfhevéséső",
+      "after_snippet": "Gál András Levente"
+    },
+    {
+      "meeting_index": 3,
+      "date_label": "2010-06-06..07",
+      "pdf_page": 5,
+      "category": "szemelynev",
+      "before_snippet": "Nasztóziőts HÖLGY",
+      "after_snippet": "Naszvadi György"
+    },
+    {
+      "meeting_index": 3,
+      "date_label": "2010-06-06..07",
+      "pdf_page": 5,
+      "category": "szemelynev",
+      "before_snippet": "Fazekas Sárjdhar",
+      "after_snippet": "Fazekas Sándor"
+    },
+    {
+      "meeting_index": 3,
+      "date_label": "2010-06-06..07",
+      "pdf_page": 5,
+      "category": "szemelynev",
+      "before_snippet": "Szijjáttó PEgéh",
+      "after_snippet": "Szijjártó Péter"
+    },
+    {
+      "meeting_index": 3,
+      "date_label": "2010-06-06..07",
+      "pdf_page": 6,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "2 1. Kormányzati tényfeltárás állása (Jelentés a kormányzati átadás-átvételről) Előterjesztő: közigazgatási és igazságügyi miniszter, Miniszterelnöksé",
+      "after_snippet": "2 1. Kormányzati tényfeltárás állása (Jelentés a kormányzati átadás-átvételről) Előterjesztő: közigazgatási és igazságügyi miniszter, Miniszterelnöksé"
+    },
+    {
+      "meeting_index": 4,
+      "date_label": "2010-06-09",
+      "pdf_page": 9,
+      "category": "szemelynev",
+      "before_snippet": "Gál Andüőb ÉVE Közigazgatási",
+      "after_snippet": "Gál András Levente Közigazgatási"
+    },
+    {
+      "meeting_index": 4,
+      "date_label": "2010-06-09",
+      "pdf_page": 9,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "SAbelüssíműthiszter",
+      "after_snippet": "belügyminiszter"
+    },
+    {
+      "meeting_index": 4,
+      "date_label": "2010-06-09",
+      "pdf_page": 9,
+      "category": "szemelynev",
+      "before_snippet": "Fazekas S$titkor",
+      "after_snippet": "Fazekas Sándor"
+    },
+    {
+      "meeting_index": 4,
+      "date_label": "2010-06-09",
+      "pdf_page": 9,
+      "category": "szemelynev",
+      "before_snippet": "Kovika zataom",
+      "after_snippet": "Kovács Zoltán"
+    },
+    {
+      "meeting_index": 4,
+      "date_label": "2010-06-09",
+      "pdf_page": 10,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "2 1. Jelentés az árvízi védekezéssel kapcsolatos intézkedésekről Előterjesztő: belügyminiszter A Kormány a jelentést elfogadta. A Kormány döntött az á",
+      "after_snippet": "2 1. Jelentés az árvízi védekezéssel kapcsolatos intézkedésekről Előterjesztő: belügyminiszter A Kormány a jelentést elfogadta. A Kormány döntött az á"
+    },
+    {
+      "meeting_index": 5,
+      "date_label": "2010-06-15",
+      "pdf_page": 11,
+      "category": "szemelynev",
+      "before_snippet": "Nagy Annasöm kormányszóvivő",
+      "after_snippet": "Nagy Anna kormányszóvivő"
+    },
+    {
+      "meeting_index": 5,
+      "date_label": "2010-06-15",
+      "pdf_page": 11,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "fejlesztőáííiniszter",
+      "after_snippet": "fejlesztési miniszter"
+    },
+    {
+      "meeting_index": 5,
+      "date_label": "2010-06-15",
+      "pdf_page": 11,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "belügynélhisíte",
+      "after_snippet": "belügyminiszter"
+    },
+    {
+      "meeting_index": 5,
+      "date_label": "2010-06-15",
+      "pdf_page": 11,
+      "category": "szemelynev",
+      "before_snippet": "Fellegi Tamág,",
+      "after_snippet": "Fellegi Tamás"
+    },
+    {
+      "meeting_index": 5,
+      "date_label": "2010-06-15",
+      "pdf_page": 11,
+      "category": "szemelynev",
+      "before_snippet": "Ángyáty TÖZBB",
+      "after_snippet": "Ángyán József"
+    },
+    {
+      "meeting_index": 5,
+      "date_label": "2010-06-15",
+      "pdf_page": 12,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "Napirend előtt Martonyi János tájékoztatta a Kormányt a kirgiz-üzbég válságról. Matolcsy György tájékoztatást adott a Kormány számára az ECOFIN Task F",
+      "after_snippet": "2 Napirend előtt Martonyi János tájékoztatta a Kormányt a kirgiz-üzbég válságról. Matolcsy György tájékoztatást adott a Kormány számára az ECOFIN Task"
+    },
+    {
+      "meeting_index": 5,
+      "date_label": "2010-06-15",
+      "pdf_page": 14,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "4 pénzbüntetést kizáróan kerülne alkalmazásra. B/ Előterjesztés a májusi és júniusi árvizek, illetve a rendkívüli csapadékmennyiség következtében a kö",
+      "after_snippet": "4 pénzbüntetést kizáróan kerülne alkalmazásra. B/ Előterjesztés a májusi és júniusi árvizek, illetve a rendkívüli csapadékmennyiség következtében a kö"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 17,
+      "category": "szemelynev",
+      "before_snippet": "Miszvadit ött NemMedjeazdasági Minisztérium",
+      "after_snippet": "Naszvadi György Nemzetgazdasági Minisztérium"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 17,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "SZözigazgatási és Igazságügyi Minisztérium",
+      "after_snippet": "Közigazgatási és Igazságügyi Minisztérium"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 17,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "ejlesztésíííhiniszter",
+      "after_snippet": "fejlesztési miniszter"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 17,
+      "category": "szemelynev",
+      "before_snippet": "Gál Andrábeveties?",
+      "after_snippet": "Gál András Levente"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 17,
+      "category": "szemelynev",
+      "before_snippet": "Réthelyi Mikló,",
+      "after_snippet": "Réthelyi Miklós"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 18,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "2 Napirend előtt A külügyminiszter beszámolt az Egyesült Államokban tett látogatásáról. A külügyminiszter feljegyzést készít a miniszterelnök számára ",
+      "after_snippet": "2 Napirend előtt A külügyminiszter beszámolt az Egyesült Államokban tett látogatásáról. A külügyminiszter feljegyzést készít a miniszterelnök számára "
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 19,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "3 d) Előterjesztés a jövedéki adóról és a jövedéki termékek forgalmazásának különös szabályairól szóló 2003. évi CXXVII. törvény Kormányprogramhoz kap",
+      "after_snippet": "3 d) Előterjesztés a jövedéki adóról és a jövedéki termékek forgalmazásának különös szabályairól szóló 2003. évi CXXVII. törvény Kormányprogramhoz kap"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 20,
+      "category": "jogszabaly",
+      "before_snippet": "jogállásárólíós gizdáikogítsá\nszóló 2008. évi CV. törvény",
+      "after_snippet": "jogállásáról és gazdálkodásáról\nszóló 2008. évi CV. törvény"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 20,
+      "category": "jogszabaly",
+      "before_snippet": "1992. évi XXXVIII. törvénfSzegtb;",
+      "after_snippet": "1992. évi XXXVIII. törvény és egyéb"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 21,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "5 tájékoztatót a miniszterelnök részére a 29 pont megvalósulásáról 2010. július 22-ig. 3. Előterjesztés a Magyar Köztársaság 2009. évi költségvetéséne",
+      "after_snippet": "5 tájékoztatót a miniszterelnök részére a 29 pont megvalósulásáról 2010. július 22-ig. 3. Előterjesztés a Magyar Köztársaság 2009. évi költségvetéséne"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 23,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "közigazgatási és igazgágügytinisztésggjekoztas Kormányt",
+      "after_snippet": "közigazgatási és igazságügyi miniszter tájékoztatta a Kormányt"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 23,
+      "category": "ocr_hiba",
+      "before_snippet": "gázártámogatásY rendszert",
+      "after_snippet": "gázártámogatási rendszert"
+    },
+    {
+      "meeting_index": 6,
+      "date_label": "2010-06-30",
+      "pdf_page": 23,
+      "category": "ocr_hiba",
+      "before_snippet": "meg kel! vizsgálni",
+      "after_snippet": "meg kell vizsgálni"
+    },
+    {
+      "meeting_index": 7,
+      "date_label": "2010-07-07",
+      "pdf_page": 25,
+      "category": "szemelynev",
+      "before_snippet": "vötijártöstáher S gintézyrelnöki biztos",
+      "after_snippet": "Szijjártó Péter miniszterelnöki biztos"
+    },
+    {
+      "meeting_index": 7,
+      "date_label": "2010-07-07",
+      "pdf_page": 25,
+      "category": "jogszabaly",
+      "before_snippet": "Az 1992. évi LXIII. törvény 19\"A. §-a",
+      "after_snippet": "Az 1992. évi LXIII. törvény 19/A. §-a"
+    },
+    {
+      "meeting_index": 7,
+      "date_label": "2010-07-07",
+      "pdf_page": 25,
+      "category": "szemelynev",
+      "before_snippet": "Gál ÁRRSSÉgyeüts jZzigazgatási",
+      "after_snippet": "Gál András Levente Közigazgatási"
+    },
+    {
+      "meeting_index": 7,
+      "date_label": "2010-07-07",
+      "pdf_page": 25,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "nemzőigbzttemásb jinisztögján,",
+      "after_snippet": "nemzetgazdasági miniszter"
+    },
+    {
+      "meeting_index": 7,
+      "date_label": "2010-07-07",
+      "pdf_page": 25,
+      "category": "szemelynev",
+      "before_snippet": "Kövésszöpűsim GMR ösbazgatási",
+      "after_snippet": "Kovács Zoltán Közigazgatási"
+    },
+    {
+      "meeting_index": 7,
+      "date_label": "2010-07-07",
+      "pdf_page": 25,
+      "category": "szemelynev",
+      "before_snippet": "Fazekas Sápéty",
+      "after_snippet": "Fazekas Sándor"
+    },
+    {
+      "meeting_index": 7,
+      "date_label": "2010-07-07",
+      "pdf_page": 26,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "2 1. Tájékoztató az Országgyűlés 2010. évi nyári rendkívüli ülésszakáról Előterjesztő: közigazgatási és igazságügyi miniszter A Kormány a tájékoztatót",
+      "after_snippet": "2 1. Tájékoztató az Országgyűlés 2010. évi nyári rendkívüli ülésszakáról Előterjesztő: közigazgatási és igazságügyi miniszter A Kormány a tájékoztatót"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 29,
+      "category": "szemelynev",
+      "before_snippet": "gétjártóstzáter S zinzterelnöki biztos",
+      "after_snippet": "Szijjártó Péter miniszterelnöki biztos"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 29,
+      "category": "szemelynev",
+      "before_snippet": "Gál ARRASÉSNEOhs Zözigazgatási",
+      "after_snippet": "Gál András Levente Közigazgatási"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 29,
+      "category": "szemelynev",
+      "before_snippet": "Fazekas Sápdíny",
+      "after_snippet": "Fazekas Sándor"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 29,
+      "category": "szemelynev",
+      "before_snippet": "Varga Mátiálg",
+      "after_snippet": "Varga Mihály"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 30,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "Előterjesztő: kövígazgatási és igazságügyi miniszter",
+      "after_snippet": "Előterjesztő: közigazgatási és igazságügyi miniszter"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 30,
+      "category": "jogszabaly",
+      "before_snippet": "274/2006. (XII. 23.£RÓhu. ren Ngdrú fűsításáról",
+      "after_snippet": "274/2006. (XII. 23.) Korm. rendelet módosításáról"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 30,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "nemzeti fejlesztési rtűlsöter",
+      "after_snippet": "nemzeti fejlesztési miniszter"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 30,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "vigálfej KÉgteai minisztög",
+      "after_snippet": "vidékfejlesztési miniszter"
+    },
+    {
+      "meeting_index": 8,
+      "date_label": "2010-07-14",
+      "pdf_page": 30,
+      "category": "ocr_hiba",
+      "before_snippet": "tartalmi gövetelményeiről",
+      "after_snippet": "tartalmi követelményeiről"
+    },
+    {
+      "meeting_index": 9,
+      "date_label": "2010-07-20",
+      "pdf_page": 33,
+      "category": "szemelynev",
+      "before_snippet": "Szijjágtenpekééne Tfh zteralnőki biztos",
+      "after_snippet": "Szijjártó Péter miniszterelnöki biztos"
+    },
+    {
+      "meeting_index": 9,
+      "date_label": "2010-07-20",
+      "pdf_page": 33,
+      "category": "szemelynev",
+      "before_snippet": "Kovács SZOT h. GXözigazgatási",
+      "after_snippet": "Kovács Zoltán Közigazgatási"
+    },
+    {
+      "meeting_index": 9,
+      "date_label": "2010-07-20",
+      "pdf_page": 33,
+      "category": "szemelynev",
+      "before_snippet": "Gál AndráStByentész",
+      "after_snippet": "Gál András Levente"
+    },
+    {
+      "meeting_index": 9,
+      "date_label": "2010-07-20",
+      "pdf_page": 33,
+      "category": "szemelynev",
+      "before_snippet": "Fazekas Ságéb,",
+      "after_snippet": "Fazekas Sándor"
+    },
+    {
+      "meeting_index": 9,
+      "date_label": "2010-07-20",
+      "pdf_page": 34,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "nemzeti erőforrás\nminiszter",
+      "after_snippet": "nemzeti erőforrás miniszter"
+    },
+    {
+      "meeting_index": 9,
+      "date_label": "2010-07-20",
+      "pdf_page": 37,
+      "category": "ocr_hiba",
+      "before_snippet": "minél telicsebb körű",
+      "after_snippet": "minél teljesebb körű"
+    },
+    {
+      "meeting_index": 9,
+      "date_label": "2010-07-20",
+      "pdf_page": 37,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "nemzetgazdasági\nminiszter",
+      "after_snippet": "nemzetgazdasági miniszter"
+    },
+    {
+      "meeting_index": 10,
+      "date_label": "2010-07-28",
+      "pdf_page": 39,
+      "category": "szemelynev",
+      "before_snippet": "Naszv KIDEYALOY a Memzetgazdasági Minisztérium",
+      "after_snippet": "Naszvadi György Nemzetgazdasági Minisztérium"
+    },
+    {
+      "meeting_index": 10,
+      "date_label": "2010-07-28",
+      "pdf_page": 39,
+      "category": "szemelynev",
+      "before_snippet": "Halász Játtéj, S Nemzeti Erőforrás",
+      "after_snippet": "Halász János Nemzeti Erőforrás"
+    },
+    {
+      "meeting_index": 10,
+      "date_label": "2010-07-28",
+      "pdf_page": 39,
+      "category": "szemelynev",
+      "before_snippet": "Kovács Zoltásss",
+      "after_snippet": "Kovács Zoltán"
+    },
+    {
+      "meeting_index": 10,
+      "date_label": "2010-07-28",
+      "pdf_page": 39,
+      "category": "szemelynev",
+      "before_snippet": "Fazekas Sándhr",
+      "after_snippet": "Fazekas Sándor"
+    },
+    {
+      "meeting_index": 10,
+      "date_label": "2010-07-28",
+      "pdf_page": 40,
+      "category": "vizjel_ai_oldal_olvasas",
+      "before_snippet": "2 Napirend előtt mietente Ész kormányülés a nyári időszakban is. A következő kormányülésre augusztus 11-én kerül sor, szükség esetén konzultáció tartá",
+      "after_snippet": "2 Napirend előtt Hetente lesz kormányülés a nyári időszakban is. A következő kormányülésre augusztus 11-én kerül sor, szükség esetén konzultáció tartá"
+    },
+    {
+      "meeting_index": 11,
+      "date_label": "2010-08-11",
+      "pdf_page": 43,
+      "category": "szemelynev",
+      "before_snippet": "Robákógféyeses ua, Görmánybiztos",
+      "after_snippet": "Robák Ferenc kormánybiztos"
+    },
+    {
+      "meeting_index": 11,
+      "date_label": "2010-08-11",
+      "pdf_page": 43,
+      "category": "szemelynev",
+      "before_snippet": "Papcsák Féféne \"SE kormánybiztos",
+      "after_snippet": "Papcsák Ferenc kormánybiztos"
+    },
+    {
+      "meeting_index": 11,
+      "date_label": "2010-08-11",
+      "pdf_page": 43,
+      "category": "szemelynev",
+      "before_snippet": "Cséfalvay Zol jé",
+      "after_snippet": "Cséfalvay Zoltán"
+    },
+    {
+      "meeting_index": 11,
+      "date_label": "2010-08-11",
+      "pdf_page": 45,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "Előterjesztő .\"Nűghék fejlesztési miniszter",
+      "after_snippet": "Előterjesztő: vidékfejlesztési miniszter"
+    },
+    {
+      "meeting_index": 11,
+      "date_label": "2010-08-11",
+      "pdf_page": 47,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "Államtitkári Ertekezletre",
+      "after_snippet": "Államtitkári Értekezletre"
+    },
+    {
+      "meeting_index": 12,
+      "date_label": "2010-08-24",
+      "pdf_page": 49,
+      "category": "szemelynev",
+      "before_snippet": "GASTtte Sötentee koz) tazgatási",
+      "after_snippet": "Gál András Levente Közigazgatási"
+    },
+    {
+      "meeting_index": 12,
+      "date_label": "2010-08-24",
+      "pdf_page": 49,
+      "category": "szemelynev",
+      "before_snippet": "fömács Söhan ii Közígözgatási",
+      "after_snippet": "Kovács Zoltán Közigazgatási"
+    },
+    {
+      "meeting_index": 12,
+      "date_label": "2010-08-24",
+      "pdf_page": 49,
+      "category": "szemelynev",
+      "before_snippet": "Nagy Anfigsn 5 kormányszóvivő",
+      "after_snippet": "Nagy Anna kormányszóvivő"
+    },
+    {
+      "meeting_index": 12,
+      "date_label": "2010-08-24",
+      "pdf_page": 49,
+      "category": "szemelynev",
+      "before_snippet": "Matolcsy Györgélh",
+      "after_snippet": "Matolcsy György"
+    },
+    {
+      "meeting_index": 12,
+      "date_label": "2010-08-24",
+      "pdf_page": 49,
+      "category": "szemelynev",
+      "before_snippet": "Szijjégib PStáBa",
+      "after_snippet": "Szijjártó Péter"
+    },
+    {
+      "meeting_index": 12,
+      "date_label": "2010-08-24",
+      "pdf_page": 50,
+      "category": "tisztseg_intezmeny",
+      "before_snippet": "nemzeti fejlesztésrfátuis7Féngair",
+      "after_snippet": "nemzeti fejlesztési miniszter"
+    }
+  ]
+}

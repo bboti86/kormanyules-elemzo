@@ -2,12 +2,13 @@
 
 Ez a mappa egy **Model Context Protocol (MCP)** szervert tartalmaz, amelyen keresztül bármely MCP-kompatibilis AI-asszisztens (**Claude Desktop, Claude Code, Cursor, VS Code Copilot, Antigravity, Windsurf** stb.) közvetlenül lekérdezheti a feldolgozott 2010–2012. évi magyar kormányülési adatbázist (`data/kormanyulesek.sqlite`).
 
-## Mit tud a szerver? (13 MCP Tool + 2 Resource)
+## Mit tud a szerver? (14 MCP Tool + 2 Resource)
 
 | MCP Tool neve | Mit csinál? |
 | :--- | :--- |
 | `overview_summary` | Teljes áttekintés a korpuszról (126 ülés, 1 041 oldal, 2 885 téma, éves bérköltségek, leghosszabb/legrövidebb ülés, 29 SQL tábla). |
-| `search_meetings_fulltext` | Teljes szöveges **SQLite FTS5** (+ ékezetfüggetlen tartalék) keresés a 2,01 millió karakteres OCR-szövegben, szövegkörnyezeti idézetekkel. |
+| `search_meetings_fulltext` | Teljes szöveges **SQLite FTS5** (+ ékezetfüggetlen tartalék) keresés az eredeti (`v1`) OCR-szövegben. |
+| `search_meetings_v2_corrected` | Teljes szöveges **SQLite FTS5** keresés a párhuzamos, nagy felbontású (`185–200 DPI`) és **AI-lektorált (`v2`)** szövegváltozatban (`data/kormanyulesek_v2.sqlite` – javított nevekkel és 90 szkenről újraolvasott vízjeles oldallal). |
 | `get_meeting_details` | Egy konkrét kormányülés (`1..126` sorszám vagy `YYYY-MM-DD` dátum) összes adata: óra-perces idősáv, jelenléti ív, helyettesítések, bérköltség, előterjesztések és opcionálisan a teljes szöveg. |
 | `query_cabinet_member_stats` | Kormánytagok (személy és tisztség szerint) egyéni/közös előterjesztései, jelenléti %-a, részidős távozásai, hiányzásai és ülésezési bérköltsége. |
 | `query_substitutions` | Miniszterhelyettesítések: kit, ki, hányszor és pontosan mely dátumokon pótolt (teljes ülésen vagy ülés közbeni váltással). |

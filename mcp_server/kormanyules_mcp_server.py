@@ -31,6 +31,9 @@ REPO_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = Path(
     os.environ.get("KORMANYULES_DB_PATH", str(REPO_DIR / "data" / "kormanyulesek.sqlite"))
 )
+DEFAULT_V2_DB_PATH = Path(
+    os.environ.get("KORMANYULES_V2_DB_PATH", str(REPO_DIR / "data" / "kormanyulesek_v2.sqlite"))
+)
 
 
 def _strip_accents(text: str) -> str:
@@ -513,6 +516,74 @@ def tool_query_budget_allocations(
     }
 
 
+def tool_search_meetings_v2_corrected(
+    query: str,
+    year: int | None = None,
+    limit: int = 15,
+) -> dict[str, Any]:
+    """Keresés a párhuzamos, nagy felbontású (185–200 DPI) és AI-lektorált v2 szövegkorpuszban (kormanyulesek_v2.sqlite), összevetve a v1-gyel."""
+    q = (query or "").strip()
+    if not q:
+        return {"error": "Adj meg egy nem üres keresőkifejezést (query)."}
+    if not DEFAULT_V2_DB_PATH.exists():
+        return {"error": f"A v2 adatbázis még nem található: {DEFAULT_V2_DB_PATH}"}
+    safe_limit = max(1, min(50, int(limit)))
+    with _connect_ro(DEFAULT_V2_DB_PATH) as conn:
+        fts_tokens = [re.sub(r'["\'()*^:]', " ", tok).strip() for tok in q.split() if tok.strip()]
+        fts_expr = " AND ".join(f'"{t}"*' for t in fts_tokens if t)
+        results: list[dict[str, Any]] = []
+        if fts_expr:
+            sql = """
+                SELECT
+                    m.id, m.year, m.date_label, m.title, m.page_count,
+                    m.visually_reconstructed_pages, m.v1_garbled_lines, m.v2_garbled_lines,
+                    snippet(meetings_v2_fts, 2, '«', '»', ' … ', 36) AS excerpt_v2
+                FROM meetings_v2_fts
+                JOIN meetings_v2 m ON m.id = meetings_v2_fts.rowid
+                WHERE meetings_v2_fts MATCH ?
+            """
+            params: list[Any] = [fts_expr]
+            if year is not None:
+                sql += " AND m.year = ?"
+                params.append(int(year))
+            sql += " ORDER BY bm25(meetings_v2_fts) LIMIT ?"
+            params.append(safe_limit)
+            try:
+                results = _rows_to_dicts(conn.execute(sql, params).fetchall())
+            except sqlite3.OperationalError:
+                results = []
+        if not results:
+            nq = _strip_accents(q)
+            sql_fb = "SELECT id, year, date_label, title, page_count, visually_reconstructed_pages, full_text_v2 FROM meetings_v2 WHERE NORM_HU(full_text_v2) LIKE ?"
+            p_fb: list[Any] = [f"%{nq}%"]
+            if year is not None:
+                sql_fb += " AND year = ?"
+                p_fb.append(int(year))
+            sql_fb += " ORDER BY id LIMIT ?"
+            p_fb.append(safe_limit)
+            for r in conn.execute(sql_fb, p_fb).fetchall():
+                txt = r["full_text_v2"] or ""
+                pos = _strip_accents(txt).find(nq)
+                snip = re.sub(r"\s+", " ", txt[max(0, pos - 120) : pos + 200]) if pos != -1 else txt[:220]
+                results.append(
+                    {
+                        "id": r["id"],
+                        "year": r["year"],
+                        "date_label": r["date_label"],
+                        "title": r["title"],
+                        "visually_reconstructed_pages": r["visually_reconstructed_pages"],
+                        "excerpt_v2": snip,
+                    }
+                )
+    return {
+        "edition": "v2_ai_javitott_185_200dpi (az eredeti v1 változatlanul megőrizve)",
+        "query": q,
+        "year_filter": year,
+        "count": len(results),
+        "results": results,
+    }
+
+
 def tool_run_readonly_sql(sql: str) -> dict[str, Any]:
     """Csak olvasható SQL SELECT lekérdezés futtatása a kormanyulesek.sqlite adatbázison."""
     cleaned = (sql or "").strip()
@@ -541,11 +612,9 @@ def build_fastmcp_server():
         "kormanyules-elemzo-2010-2012",
         instructions=(
             "Magyar kormányülések nyilvánosságra hozott összefoglalóinak (2010–2012, 126 ülés) "
-            "teljes szöveges és statisztikai adatbázisa. Használd az eszközöket kulcsszavas "
-            "kereséshez, konkrét ülések, miniszteri előterjesztések, jelenlétek, helyettesítések, "
-            "külső meghívottak, adófizetői bérköltségek, határidő-szigor ('azonnal'), zárt "
-            "('2000/3000-es') kormányhatározatok, 'Napirend előtt' szóbeli tájékoztatók és "
-            "jegyzőkönyvi milliárdos forrásdöntések pontos lekérdezéséhez."
+            "teljes szöveges és statisztikai adatbázisa. Az eredeti v1 korpusz mellett elérhető a "
+            "párhuzamos, nagy felbontású (185–200 DPI) + AI-lektorált v2 szövegváltozat is "
+            "(search_meetings_v2_corrected)."
         ),
     )
 
@@ -553,9 +622,13 @@ def build_fastmcp_server():
     def overview_summary() -> str:
         return json.dumps(tool_overview_summary(), ensure_ascii=False, indent=2)
 
-    @mcp.tool(description="Teljes szöveges (FTS5 + ékezetfüggetlen) keresés a 126 kormányülés jegyzőkönyveiben szövegkörnyezeti idézetekkel.")
+    @mcp.tool(description="Teljes szöveges (FTS5 + ékezetfüggetlen) keresés az eredeti (v1) 126 kormányülési jegyzőkönyvben.")
     def search_meetings_fulltext(query: str, year: int | None = None, limit: int = 15) -> str:
         return json.dumps(tool_search_meetings_fulltext(query=query, year=year, limit=limit), ensure_ascii=False, indent=2)
+
+    @mcp.tool(description="Teljes szöveges keresés a párhuzamos, nagy felbontású (185–200 DPI) és AI-lektorált v2 szövegváltozatban (javított nevekkel és szkenről újraolvasott vízjeles oldalakkal).")
+    def search_meetings_v2_corrected(query: str, year: int | None = None, limit: int = 15) -> str:
+        return json.dumps(tool_search_meetings_v2_corrected(query=query, year=year, limit=limit), ensure_ascii=False, indent=2)
 
     @mcp.tool(description="Egy konkrét kormányülés (1..126 sorszám vagy YYYY-MM-DD dátum) összes adata, jelenléti íve, előterjesztései, helyettesítései és bérköltsége.")
     def get_meeting_details(meeting_id_or_date: str, include_full_text: bool = False) -> str:
@@ -627,11 +700,24 @@ STDLIB_TOOLS = [
     },
     {
         "name": "search_meetings_fulltext",
-        "description": "Teljes szöveges keresés a 126 kormányülés jegyzőkönyveiben.",
+        "description": "Teljes szöveges keresés az eredeti (v1) 126 kormányülési jegyzőkönyvben.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "query": {"type": "string", "description": "Keresett kulcsszó vagy kifejezés"},
+                "year": {"type": "integer", "description": "Opcionális évszám szűrő (2010, 2011 vagy 2012)"},
+                "limit": {"type": "integer", "default": 15},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "search_meetings_v2_corrected",
+        "description": "Teljes szöveges keresés a párhuzamos, nagy felbontású (185–200 DPI) + AI-lektorált v2 korpuszban.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Keresett kulcsszó vagy személynév"},
                 "year": {"type": "integer", "description": "Opcionális évszám szűrő (2010, 2011 vagy 2012)"},
                 "limit": {"type": "integer", "default": 15},
             },
@@ -753,6 +839,9 @@ STDLIB_TOOLS = [
 TOOL_DISPATCH = {
     "overview_summary": lambda args: tool_overview_summary(),
     "search_meetings_fulltext": lambda args: tool_search_meetings_fulltext(
+        query=args["query"], year=args.get("year"), limit=args.get("limit", 15)
+    ),
+    "search_meetings_v2_corrected": lambda args: tool_search_meetings_v2_corrected(
         query=args["query"], year=args.get("year"), limit=args.get("limit", 15)
     ),
     "get_meeting_details": lambda args: tool_get_meeting_details(
@@ -898,7 +987,9 @@ def main() -> None:
         cl = tool_query_closed_decisions_and_instruments("3000")
         pa = tool_query_preagenda_briefings("Matolcsy")
         ba = tool_query_budget_allocations(min_bn_huf=100)
-        print("[✓] MCP self-test sikeres (mind a 13 MCP eszköz üzemkész)!")
+        v1_bar = tool_search_meetings_fulltext("Barsiné")
+        v2_bar = tool_search_meetings_v2_corrected("Barsiné")
+        print("[✓] MCP self-test sikeres (mind a 14 MCP eszköz üzemkész)!")
         print("  - Ülések száma:", ov["totals"]["meetings_count"], "| SQL táblák:", len(ov["available_tables"]))
         print("  - 'szerencsejáték' találatok (2012):", sr["count"], "db -> első:", sr["results"][0]["date_label"])
         print("  - #115 ülés idősávja:", mt["start_clock"], "–", mt["end_clock"])
@@ -909,6 +1000,7 @@ def main() -> None:
         print("  - 3000-es zárt határozatok:", cl["matching_closed_items_count"], "db")
         print("  - Matolcsy 'Napirend előtt' megszólalások:", pa["matching_interventions_count"], "db")
         print("  - >=100 Mrd Ft költségvetési tételek:", ba["matching_items_count"], "db")
+        print(f"  - 'Barsiné' keresés: v1={v1_bar['count']} találat -> v2 (AI-javított)={v2_bar['count']} találat!")
         return
 
     if args.stdlib_stdio:

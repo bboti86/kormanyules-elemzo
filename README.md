@@ -65,6 +65,8 @@ kormanyules-elemzo/
 │   ├── extract_deep_analytics.py    #   szakterület, döntéstípus, időtartam, jelenlét, kulcsügyek
 │   ├── extract_extremes_and_costs.py #  rekordok, helyettesítések, meghívottak és bérköltségek
 │   ├── extract_four_extras.py       #   határidők, zárt 2000/3000-es határozatok, napirend előtt, milliárdok
+│   ├── hires_ocr_v2_pipeline.py     #   párhuzamos v2 nagy felbontású (185–200 DPI + Gauss) OCR
+│   ├── build_ai_corrected_v2.py     #   párhuzamos v2 AI-lektorált korpusz és kormanyulesek_v2.sqlite építő
 │   ├── build_sqlite_db.py           #   SQLite + FTS5 teljes szöveges és analitikai adatbázis (29 tábla)
 │   ├── build_web_data.py            #   ábrák és kereső-adatok másolása a docs/ alá
 │   ├── plot_idovonal_ggplot.R       #   1. ábra
@@ -72,19 +74,25 @@ kormanyules-elemzo/
 │   ├── plot_deep_analytics_ggplot.R #   2., 5–9. ábra
 │   ├── plot_extremes_and_costs_ggplot.R # 10–13. ábra
 │   ├── plot_four_extras_ggplot.R    #   14–17. ábra
+│   ├── plot_ocr_v2_comparison_ggplot.R  # v1 vs. v2 OCR minőség-összevető ábra
 │   ├── *.png / *.svg / *.csv        #   generált ábrák és statisztikai táblák
 │   └── README.md
 ├── mcp_server/                      # AI / Model Context Protocol (MCP) szerver
-│   ├── kormanyules_mcp_server.py    #   13 lekérdező tool + 2 resource (FastMCP + stdlib fallback)
+│   ├── kormanyules_mcp_server.py    #   14 lekérdező tool + 2 resource (v1 + párhuzamos v2 keresés)
 │   ├── requirements.txt
 │   └── README.md
-├── data/                            # Feldolgozott adattermékek
-│   ├── kormanyulesek_2010_2012_full_ocr.json.gz  # teljes OCR-korpusz oldalanként
-│   ├── cover_hires_ocr.json                      # 200 DPI címlapi OCR-korpusz
-│   ├── structured_meetings_2010_2012.json        # strukturált ülés- és napirendi adatok
-│   ├── orban_kormany_javadalmazas_2010_2026.json # törvényi illetmények és KSH átlagbérek (2010–2026)
-│   ├── kormanyulesek.sqlite                      # SQLite FTS5 adatbázis (kereséshez és az MCP szerverhez)
-│   └── manifest.json                             # forrás-PDF-ek listája és URL-jei
+├── data/                            # Feldolgozott adattermékek (v1 érintetlen + párhuzamos v2 kiadás)
+│   ├── kormanyulesek_2010_2012_full_ocr.json.gz       # v1: eredeti (98 DPI) teljes OCR-korpusz
+│   ├── kormanyulesek_2010_2012_hires_ocr_v2.json.gz   # v2 nyers: 185–200 DPI + Gauss-pecsétszűrt OCR
+│   ├── kormanyulesek_2010_2012_ai_javitott_v2.json.gz # v2 AI-javított: 90 képi oldalrekonstrukció + 2 640 javítás
+│   ├── ai_visual_and_lexical_patches_v2.json          # tételes AI-lektori szabálykészlet és képi oldalátiratok
+│   ├── ocr_javitasi_naplo_v2.json                     # v1 -> v2 változásnapló és statisztika
+│   ├── cover_hires_ocr.json                           # 200 DPI címlapi OCR-korpusz
+│   ├── structured_meetings_2010_2012.json             # strukturált ülés- és napirendi adatok (v1)
+│   ├── orban_kormany_javadalmazas_2010_2026.json      # törvényi illetmények és KSH átlagbérek (2010–2026)
+│   ├── kormanyulesek.sqlite                           # v1 SQLite FTS5 adatbázis
+│   ├── kormanyulesek_v2.sqlite                        # v2 AI-javított SQLite FTS5 adatbázis
+│   └── manifest.json                                  # forrás-PDF-ek listája és URL-jei
 ├── docs/                            # GitHub Pages weboldal
 │   ├── index.html · index.css · app.js
 │   ├── assets/                      #   17 ábra (PNG/SVG) és összes CSV adattábla
